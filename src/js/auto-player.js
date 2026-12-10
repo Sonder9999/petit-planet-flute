@@ -142,10 +142,13 @@
         window.fluteInstrument?.releaseExternal(ev.key, AUTO_OWNER, false);
         activeReleases.delete(ev.key);
       }
-      window.fluteInstrument?.pressExternal(ev.key, AUTO_OWNER);
-      const visualHold = Math.max(55, Math.min(ev.durationMs, 1800));
+      const isHold = ev.kind === "hold" || ev.durationMs >= 260;
+      window.fluteInstrument?.pressExternal(ev.key, AUTO_OWNER, isHold);
+      const holdMs = isHold
+        ? Math.max(260, ev.durationMs)
+        : Math.max(55, Math.min(ev.durationMs, 180));
       activeReleases.set(ev.key, {
-        releaseAtMs: ev.timeMs + visualHold,
+        releaseAtMs: ev.timeMs + holdMs,
         token: ++releaseTokenSeq,
       });
       if (ev.lyric) showLyric(ev.lyric);

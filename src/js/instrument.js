@@ -438,15 +438,17 @@
     return notes.find(n => n.pitch === raw) || null;
   }
 
-  function pressExternal(codeOrKey, owner) {
+  function pressExternal(codeOrKey, owner, sustain = false) {
     const note = resolveNote(codeOrKey);
     if (!note) return false;
     finishReplay(true);
-    if (!press(note, owner, "auto")) return false;
+    const input = press(note, owner, "auto", sustain);
+    if (!input) return false;
+    const play = () => audio.play(note, undefined, sustain && note.heldBy.get(owner) === input);
     if (!audio.activating && audio.context?.state === "running" && note.buffer) {
-      audio.play(note);
+      play();
     } else {
-      audio.enable().then(() => audio.play(note)).catch(showAudioError);
+      audio.enable().then(play).catch(showAudioError);
     }
     return true;
   }
