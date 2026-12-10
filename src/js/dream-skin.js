@@ -1,13 +1,9 @@
 "use strict";
 
-// Dream ("静思浮梦") music playfield & effects renderer.
-// Faithfully ported from BetterPetitPlanet C# rendering pipeline:
-//   - MusicPlayfieldGeometry (1920 design canvas proportions & 7-lane anchors)
-//   - MusicBackgroundRenderer & PlayfieldTrackRenderer (cached Dream arches, guides, judgement line, points, keycaps)
-//   - MusicPlayfieldDrawing & MusicHoldBeamTexture & MusicSyncRibbon (hold beams, chord sync ribbons, tap/hold sprites)
-//   - MusicEffectTimeline (chart-driven head + hold-tail triggers; free-play wall-clock fallback)
-//   - HoldEffectRenderer & DreamHoldParticles (10-layer normal + additive hold particles)
-//   - HitBurstEffectRenderer (64-frame 60fps WebP sprite atlas)
+// Dream ("静思浮梦") music effects renderer — ported from BetterPetitPlanet.
+// Renders strictly the falling notes, hold beams, chord sync ribbons,
+// 10-layer continuous hold particles, and 64-frame 60fps hit bursts over the
+// user's wallpaper and native flute keys (never hides keys or draws a background overlay).
 (() => {
   if (!window.fluteEffects) return;
 
@@ -19,7 +15,7 @@
   const CODE_TO_LANE = new Map(LANE_KEYS.map((k, i) => [`Key${k}`, i]));
   const KEY_TO_LANE = new Map(LANE_KEYS.map((k, i) => [k, i]));
 
-  // Exact MusicPlayfieldGeometry.DefaultAnchorX (normalized to 2560 design width)
+  // Fallback normalized lane anchors when the user hides the flute keys via the top "琴键" toggle
   const DEFAULT_ANCHOR_X = [
     598 / 2560,
     826 / 2560,
@@ -40,7 +36,6 @@
 
   const FALL_DURATION_MS = 1450;
   const CHORD_WINDOW_MS = 12;
-  const BG_OPACITY = 0.44; // Translucent Dream stage veil preserving user wallpaper
 
   // Exact DreamHoldParticles.cs 10-layer schedule
   const HOLD_STYLES = [
@@ -160,9 +155,6 @@
   let active = false;
   let canvas = null;
   let ctx = null;
-  let staticCanvas = null;
-  let staticCtx = null;
-  let staticDirty = true;
 
   let stageEl = null;
   let keyboardEl = null;
@@ -175,7 +167,7 @@
   let layoutDirty = true;
   let lastLayoutMeasureMs = 0;
 
-  // Playfield geometry (aligned with BetterPetitPlanet 1920x1080 design canvas)
+  // Playfield geometry aligned 1:1 to the 7 flute key centers
   const laneX = new Float64Array(7);
   let judgeY = 600;
   let spawnY = 0;
@@ -198,11 +190,6 @@
   let noteTapImg = null;
   let noteHoldImg = null;
   let beamCanvas = null;
-  let bgLightImg = null;
-  let bgGradientImg = null;
-  let bgArchImg = null;
-  let bgWingImg = null;
-  let bgBottomImg = null;
   const tintedHoldMap = new Map();
 
   function loadImageDecoded(url) {
@@ -299,11 +286,6 @@
     return off;
   }
 
-  function markStaticDirty() {
-    staticDirty = true;
-    if (active) wakeLoop();
-  }
-
   function ensureAssetsLoaded() {
     if (assetsStarted) return;
     assetsStarted = true;
@@ -323,13 +305,6 @@
     loadImageDecoded(`${ASSET_BASE}note-hold.png`)
       .then(bmp => { noteHoldImg = bmp; })
       .catch(err => console.warn("[dream-skin] note-hold load failed:", err));
-
-    // Dream stage background arches & glow
-    loadImageDecoded(`${ASSET_BASE}bg/bg-light.png`).then(b => { bgLightImg = b; markStaticDirty(); }).catch(() => {});
-    loadImageDecoded(`${ASSET_BASE}bg/bg-gradient.png`).then(b => { bgGradientImg = b; markStaticDirty(); }).catch(() => {});
-    loadImageDecoded(`${ASSET_BASE}bg/bg-arch.webp`).then(b => { bgArchImg = b; markStaticDirty(); }).catch(() => {});
-    loadImageDecoded(`${ASSET_BASE}bg/bg-wing.webp`).then(b => { bgWingImg = b; markStaticDirty(); }).catch(() => {});
-    loadImageDecoded(`${ASSET_BASE}bg/bg-bottom.png`).then(b => { bgBottomImg = b; markStaticDirty(); }).catch(() => {});
 
     for (const name of ["glow", "clover", "ring", "dot", "star"]) {
       loadImageDecoded(`${ASSET_BASE}hold/${name}.png`)
@@ -358,9 +333,6 @@
     stageEl.append(canvas);
     ctx = canvas.getContext("2d", { alpha: true });
 
-    staticCanvas = document.createElement("canvas");
-    staticCtx = staticCanvas.getContext("2d", { alpha: true });
-
     window.addEventListener("resize", markLayoutDirty, { passive: true });
     if (keyboardEl) {
       keyboardEl.addEventListener("transitionend", markLayoutDirty);
@@ -370,7 +342,6 @@
 
   function markLayoutDirty() {
     layoutDirty = true;
-    staticDirty = true;
     if (active) wakeLoop();
   }
 
@@ -394,23 +365,19 @@
       dpr = nextDpr;
       canvas.width = Math.round(cssWidth * dpr);
       canvas.height = Math.round(cssHeight * dpr);
-      staticCanvas.width = canvas.width;
-      staticCanvas.height = canvas.height;
-      staticDirty = true;
     }
 
-    // Align lanes with the 7 interactive .note discs when visible so mouse/touch hits match 1:1
-    if (discEls.length === 7 && keyboardEl && !keyboardEl.hidden) {
+    const keysSection = document.getElementById("instrument-keys");
+    const keysVisible = Boolean(discEls.length === 7 && keysSection && !keysSection.hidden && keyboardEl && !keyboardEl.hidden);
+
+    if (keysVisible) {
       let sumY = 0;
       for (let i = 0; i < 7; i++) {
         const r = discEls[i].getBoundingClientRect();
         laneX[i] = r.left - stageRect.left + r.width / 2;
         sumY += r.top - stageRect.top + r.height / 2;
       }
-      const nextJudgeY = sumY / 7;
-      if (Math.abs(nextJudgeY - judgeY) > 0.5) staticDirty = true;
-      judgeY = nextJudgeY;
-      // Match BetterPetitPlanet 1920 design scale based on actual lane spacing (~169.5px @ 1920)
+      judgeY = sumY / 7;
       const laneSpacing = (laneX[6] - laneX[0]) / 6;
       designScale = Math.max(0.45, Math.min(1.15, laneSpacing / 169.5));
     } else {
@@ -424,173 +391,6 @@
     spawnY = 0;
   }
 
-  // ==================== Static Layer (MusicBackgroundRenderer + PlayfieldTrackRenderer) ====================
-  function rebuildStaticLayer() {
-    if (!staticCtx || cssWidth <= 0 || cssHeight <= 0) return;
-    staticDirty = false;
-    const s = staticCtx;
-    s.setTransform(dpr, 0, 0, dpr, 0, 0);
-    s.clearRect(0, 0, cssWidth, cssHeight);
-
-    const scale = designScale;
-
-    // 1. Translucent Dream arch & light veil (MusicBackgroundRenderer.Draw)
-    s.save();
-    s.globalAlpha = BG_OPACITY;
-    if (bgLightImg) {
-      s.drawImage(bgLightImg, 0, 0, cssWidth, cssHeight);
-    }
-    if (bgGradientImg) {
-      s.save();
-      s.globalAlpha = BG_OPACITY * 0.85;
-      s.drawImage(bgGradientImg, 0, 0, cssWidth, cssHeight);
-      s.restore();
-    }
-    if (bgArchImg) {
-      const archScale = 0.78 * scale;
-      const midW = bgArchImg.width * archScale;
-      const midH = bgArchImg.height * archScale;
-      const wingW = bgWingImg ? bgWingImg.width * archScale : 0;
-      const wingH = bgWingImg ? bgWingImg.height * archScale : 0;
-      const bottom = cssHeight + 48 * scale;
-      const center = cssWidth / 2;
-
-      // Left half
-      s.drawImage(bgArchImg, center - midW, bottom - midH, midW, midH);
-      if (bgWingImg && wingW > 1) {
-        for (let x = center - midW; x > -wingW; x -= wingW) {
-          s.drawImage(bgWingImg, x - wingW, bottom - wingH, wingW, wingH);
-        }
-      }
-      // Mirrored right half
-      s.save();
-      s.translate(center, 0);
-      s.scale(-1, 1);
-      s.translate(-center, 0);
-      s.drawImage(bgArchImg, center - midW, bottom - midH, midW, midH);
-      if (bgWingImg && wingW > 1) {
-        for (let x = center - midW; x > -wingW; x -= wingW) {
-          s.drawImage(bgWingImg, x - wingW, bottom - wingH, wingW, wingH);
-        }
-      }
-      s.restore();
-    }
-    if (bgBottomImg) {
-      s.save();
-      s.globalCompositeOperation = "lighter";
-      s.globalAlpha = BG_OPACITY * 0.42;
-      s.drawImage(bgBottomImg, 0, cssHeight * 0.45, cssWidth, cssHeight * 0.55);
-      s.restore();
-    }
-    s.restore();
-
-    // 2. Vertical lane guides (PlayfieldTrackRenderer.DrawTracks)
-    for (let i = 0; i < 7; i++) {
-      const x = laneX[i];
-      const isCenter = i === 3;
-      const grad = s.createLinearGradient(0, spawnY, 0, judgeY);
-      grad.addColorStop(0.0, "rgba(180, 245, 224, 0.0)");
-      grad.addColorStop(0.25, isCenter ? "rgba(180, 245, 224, 0.28)" : "rgba(180, 245, 224, 0.16)");
-      grad.addColorStop(1.0, isCenter ? "rgba(215, 255, 242, 0.48)" : "rgba(215, 255, 242, 0.30)");
-      s.strokeStyle = grad;
-      s.lineWidth = Math.max(1, (isCenter ? 2.2 : 1.5) * scale);
-      s.beginPath();
-      s.moveTo(x, spawnY);
-      s.lineTo(x, judgeY);
-      s.stroke();
-    }
-
-    // 3. Continuous luminous horizontal judgement line (PlayfieldTrackRenderer)
-    const minX = laneX[0] - 90 * scale;
-    const maxX = laneX[6] + 90 * scale;
-    const barGrad = s.createLinearGradient(minX, 0, maxX, 0);
-    barGrad.addColorStop(0.0, "rgba(255, 255, 255, 0.0)");
-    barGrad.addColorStop(0.06, "rgba(255, 255, 255, 0.90)");
-    barGrad.addColorStop(0.94, "rgba(255, 255, 255, 0.90)");
-    barGrad.addColorStop(1.0, "rgba(255, 255, 255, 0.0)");
-    s.strokeStyle = barGrad;
-    s.lineWidth = Math.max(2, 3 * scale);
-    s.beginPath();
-    s.moveTo(minX, judgeY);
-    s.lineTo(maxX, judgeY);
-    s.stroke();
-  }
-
-  // Exact PlayfieldTrackRenderer.DrawJudgePoints
-  function drawJudgePoints() {
-    const scale = designScale;
-    const outerR = 18 * scale;
-    const innerR = 13 * scale;
-
-    ctx.save();
-    for (let i = 0; i < 7; i++) {
-      const x = laneX[i];
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.46)";
-      ctx.lineWidth = Math.max(1, 1.5 * scale);
-      ctx.beginPath();
-      ctx.arc(x, judgeY, outerR, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.fillStyle = "rgba(255, 255, 255, 0.96)";
-      ctx.beginPath();
-      ctx.arc(x, judgeY, innerR, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
-  }
-
-  // Exact PlayfieldTrackRenderer.DrawLabels (clean Genshin keycaps + auto/manual halo)
-  function drawKeyLabels() {
-    if (keyboardEl && keyboardEl.hidden) return;
-    const scale = designScale;
-    const fontSize = Math.max(13, Math.round(28 * scale));
-    const centerY = judgeY + 56 * scale;
-    const boxW = Math.max(28, 46 * scale);
-    const boxH = Math.max(24, 38 * scale);
-    const radius = Math.max(5, 8 * scale);
-
-    ctx.save();
-    ctx.font = `700 ${fontSize}px Nunito, "Segoe UI", "Microsoft YaHei UI", sans-serif`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-
-    for (let i = 0; i < 7; i++) {
-      const key = LANE_KEYS[i];
-      const x = laneX[i];
-      const rx = x - boxW / 2;
-      const ry = centerY - boxH / 2;
-      const isActive = activeKeysUnion.has(key);
-      const isManual = activeManualKeys.has(key);
-
-      if (isActive) {
-        const inflate = 3.5 * scale;
-        ctx.fillStyle = isManual ? "rgba(120, 210, 255, 0.36)" : "rgba(126, 227, 196, 0.42)";
-        roundRectPath(rx - inflate, ry - inflate, boxW + inflate * 2, boxH + inflate * 2, radius + 2 * scale);
-        ctx.fill();
-
-        ctx.fillStyle = "rgba(255, 255, 255, 0.96)";
-        ctx.strokeStyle = isManual ? "rgba(120, 210, 255, 0.72)" : "rgba(126, 227, 196, 0.78)";
-        ctx.lineWidth = Math.max(1.2, 1.6 * scale);
-        roundRectPath(rx, ry, boxW, boxH, radius);
-        ctx.fill();
-        ctx.stroke();
-      } else {
-        ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
-        roundRectPath(rx, ry, boxW, boxH, radius);
-        ctx.fill();
-      }
-
-      ctx.fillStyle = "#2b3b36";
-      ctx.fillText(key, x, centerY + 0.5);
-    }
-    ctx.restore();
-  }
-
-  function roundRectPath(x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.roundRect(x, y, w, h, r);
-  }
-
   // ==================== Notes, Hold Beams, Sync Ribbons (MusicPlayfieldDrawing) ====================
   function timeToY(noteTimeMs, displayTimeMs) {
     const remaining = noteTimeMs - displayTimeMs;
@@ -602,7 +402,6 @@
     visibleBuf.length = 0;
     if (!events?.length) return visibleBuf;
 
-    // Monotonic binary search with 8s lookback for long hold notes
     const searchTime = minTimeMs - 8000;
     let lo = 0;
     let hi = events.length;
@@ -890,13 +689,9 @@
 
     measureLayout(false);
     if (cssWidth <= 0 || cssHeight <= 0) return;
-    if (staticDirty) rebuildStaticLayer();
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, cssWidth, cssHeight);
-
-    // Layer 1: Static Dream arches, lane guides, judgement bar
-    ctx.drawImage(staticCanvas, 0, 0, cssWidth, cssHeight);
 
     const state = window.fluteAutoPlayer?.getState?.();
     const isPlaying = Boolean(state?.playing);
@@ -921,15 +716,12 @@
       ATLAS_DURATION_MS
     );
 
-    // Layer 2: Hold beams & chord sync ribbons
+    // Layer 1: Hold beams & chord sync ribbons
     if (visibleNotes.length > 0) {
       drawBeamsAndSyncRibbons(visibleNotes, displayTime);
     }
 
-    // Layer 3: Judgement points
-    drawJudgePoints();
-
-    // Layer 4: Continuous 10-layer hold particles (BELOW note sprites, ABOVE hold beams)
+    // Layer 2: Continuous 10-layer hold particles (BELOW note sprites, ABOVE hold beams)
     if (useSongClock) {
       holdingNotesBuf.length = 0;
       for (let i = 0; i < visibleNotes.length; i++) {
@@ -953,14 +745,13 @@
       }
     }
 
-    // Layer 5: Tap & hold note sprites (ABOVE hold particles)
+    // Layer 3: Tap & hold note sprites (ABOVE hold particles)
     if (visibleNotes.length > 0) {
       drawNoteSprites(visibleNotes, displayTime);
     }
 
-    // Layer 6: 64-frame 60fps hit burst atlas + Genshin keycaps
+    // Layer 4: 64-frame 60fps hit burst atlas
     drawHitBursts(effectTime);
-    drawKeyLabels();
 
     if (isPlaying || effectTimeline.hits.length > 0 || activeKeysUnion.size > 0) {
       rafId = requestAnimationFrame(renderFrame);
@@ -999,7 +790,6 @@
         canvas.hidden = false;
         effectTimeline.clear();
         measureLayout(true);
-        staticDirty = true;
         wakeLoop();
       }
     },

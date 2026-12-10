@@ -232,9 +232,7 @@ kbd {
 
 .note[aria-pressed="true"] small { color: #ffe4a1; }
 
-/* Dream skin ("静思浮梦") overlay canvas — hides clashing beige flute discs so
-   the authentic BetterPetitPlanet Dream playfield renders cleanly while keeping
-   the 7 .note buttons 100% interactive for mouse/touch clicks and glides. */
+/* Transparent effects overlay canvas (flute keys remain controlled solely by #keys-toggle) */
 .fx-canvas {
   position: absolute;
   inset: 0;
@@ -242,17 +240,6 @@ kbd {
   width: 100%;
   height: 100%;
   pointer-events: none;
-}
-
-:root[data-effect-skin="dream"] .score-lines,
-:root[data-effect-skin="dream"] .ornament {
-  opacity: 0;
-  pointer-events: none;
-}
-
-:root[data-effect-skin="dream"] .note .disc,
-:root[data-effect-skin="dream"] .note kbd {
-  opacity: 0;
 }
 
 .wave {
