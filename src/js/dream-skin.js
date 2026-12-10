@@ -697,14 +697,16 @@
 
     const state = window.fluteAutoPlayer?.getState?.();
     const isPlaying = Boolean(state?.playing);
+    const autoPlayEnabled = state?.autoPlayEnabled !== false;
     const events = state?.timeline?.events || null;
     const hasChart = Boolean(events?.length);
     const useSongClock = hasChart && isPlaying;
+    const useChartEffects = useSongClock && autoPlayEnabled;
     const displayTime = state?.positionMs || 0;
-    const effectTime = useSongClock ? displayTime : nowMs;
+    const effectTime = useChartEffects ? displayTime : nowMs;
 
     syncActiveKeyUnion();
-    if (!useSongClock && pendingFreeBurstKeys.size > 0) {
+    if (!useChartEffects && pendingFreeBurstKeys.size > 0) {
       for (const k of pendingFreeBurstKeys) activeKeysUnion.add(k);
     }
 
@@ -712,11 +714,11 @@
       ? collectVisibleNotes(events, displayTime - ATLAS_DURATION_MS, displayTime + FALL_DURATION_MS)
       : [];
 
-    // Update exact MusicEffectTimeline (chart-driven when playing; free-play hit burst otherwise)
+    // Update exact MusicEffectTimeline (chart-driven during auto-play; manual hit burst otherwise)
     effectTimeline.update(
       activeKeysUnion,
-      useSongClock ? visibleNotes : [],
-      useSongClock,
+      useChartEffects ? visibleNotes : [],
+      useChartEffects,
       effectTime,
       ATLAS_DURATION_MS
     );
@@ -728,7 +730,7 @@
     }
 
     // Layer 2: Continuous 10-layer hold particles (BELOW note sprites, ABOVE hold beams)
-    if (useSongClock) {
+    if (useChartEffects) {
       holdingNotesBuf.length = 0;
       for (let i = 0; i < visibleNotes.length; i++) {
         const note = visibleNotes[i];
@@ -779,9 +781,10 @@
 
   window.addEventListener("flute:playback-state", event => {
     if (!active) return;
-    if (event?.detail?.playing) {
+    const autoPlayEnabled = window.fluteAutoPlayer?.getState?.()?.autoPlayEnabled !== false;
+    if (event?.detail?.playing && autoPlayEnabled) {
       freeHoldStartMs.clear();
-    } else {
+    } else if (!event?.detail?.playing) {
       activeAutoKeys.clear();
       if (event?.detail?.positionMs === 0) effectTimeline.clear();
     }

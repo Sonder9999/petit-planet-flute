@@ -18,6 +18,7 @@
   const speedVal = byId("auto-speed-val");
   const speedRange = byId("auto-speed-range");
   const speedPopVal = byId("auto-speed-pop-val");
+  const autoModeBtn = byId("auto-play-mode-btn");
   const importBtn = byId("auto-import-btn");
   const scorePicker = byId("score-picker");
   const lyricBanner = byId("lyric-banner");
@@ -30,6 +31,7 @@
   const midiAlgoLabel = byId("midi-algo-label");
   const midiAlgoMenu = byId("midi-algo-menu");
   const MIDI_ALGO_STORAGE_KEY = "petit-planet-midi-algorithm";
+  const AUTO_PLAY_MODE_STORAGE_KEY = "petit-planet-auto-play-enabled";
 
   const AUTO_OWNER = Symbol("auto-player");
 
@@ -39,6 +41,14 @@
   let timeline = null;
   let currentSongId = null;
   let currentLocalMidi = null; // { bytes: Uint8Array, fileName: string }
+  let autoPlayEnabled = (() => {
+    try {
+      const saved = localStorage.getItem(AUTO_PLAY_MODE_STORAGE_KEY);
+      return saved === null ? true : saved !== "false";
+    } catch {
+      return true;
+    }
+  })();
   let midiAlgorithm = (() => {
     try {
       const saved = localStorage.getItem(MIDI_ALGO_STORAGE_KEY);
@@ -89,9 +99,41 @@
     }
   }
 
+  function syncAutoModeUi() {
+    if (!autoModeBtn) return;
+    autoModeBtn.classList.toggle("active", autoPlayEnabled);
+    autoModeBtn.setAttribute("aria-pressed", String(autoPlayEnabled));
+    autoModeBtn.title = autoPlayEnabled
+      ? "自动演奏：开启（点击关闭，可跟随下落谱面手动演奏）"
+      : "自动演奏：关闭（当前为手动跟弹模式，点击开启自动演奏）";
+  }
+
+  function setAutoPlayEnabled(enabled, { silent = false, persist = true } = {}) {
+    const next = Boolean(enabled);
+    const changed = next !== autoPlayEnabled;
+    autoPlayEnabled = next;
+    if (persist) {
+      try {
+        localStorage.setItem(AUTO_PLAY_MODE_STORAGE_KEY, String(autoPlayEnabled));
+      } catch {}
+    }
+    if (!autoPlayEnabled) {
+      releaseAllHeld();
+    } else if (playing && timeline) {
+      nextEventIndex = findFirstEventIndex(positionMs);
+    }
+    syncAutoModeUi();
+    syncUiState();
+    if (changed && !silent) {
+      toast(autoPlayEnabled ? "已开启自动演奏" : "已关闭自动演奏，可跟随落键手动演奏");
+    }
+  }
+
   function syncUiState() {
     playBtn.setAttribute("aria-pressed", String(playing));
-    playBtn.title = playing ? "暂停自动演奏" : "开始自动演奏";
+    playBtn.title = playing
+      ? "暂停演奏"
+      : (autoPlayEnabled ? "开始自动演奏" : "开始跟弹（手动演奏）");
     eqBars.classList.toggle("playing", playing);
 
     const total = timeline?.totalDurationMs || 0;
@@ -135,24 +177,26 @@
       }
     }
 
-    // 2. Trigger all due notes
+    // 2. Trigger all due notes (only auto-press keys when autoPlayEnabled is on)
     const events = timeline.events;
     while (nextEventIndex < events.length && events[nextEventIndex].timeMs <= positionMs) {
       const ev = events[nextEventIndex++];
-      // If same key is still held, release cleanly first so re-press fires attack
-      if (activeReleases.has(ev.key)) {
-        window.fluteInstrument?.releaseExternal(ev.key, AUTO_OWNER, false);
-        activeReleases.delete(ev.key);
+      if (autoPlayEnabled) {
+        // If same key is still held, release cleanly first so re-press fires attack
+        if (activeReleases.has(ev.key)) {
+          window.fluteInstrument?.releaseExternal(ev.key, AUTO_OWNER, false);
+          activeReleases.delete(ev.key);
+        }
+        const isHold = ev.kind === "hold" || ev.durationMs >= 260;
+        window.fluteInstrument?.pressExternal(ev.key, AUTO_OWNER, isHold);
+        const holdMs = isHold
+          ? Math.max(260, ev.durationMs)
+          : Math.max(55, Math.min(ev.durationMs, 180));
+        activeReleases.set(ev.key, {
+          releaseAtMs: ev.timeMs + holdMs,
+          token: ++releaseTokenSeq,
+        });
       }
-      const isHold = ev.kind === "hold" || ev.durationMs >= 260;
-      window.fluteInstrument?.pressExternal(ev.key, AUTO_OWNER, isHold);
-      const holdMs = isHold
-        ? Math.max(260, ev.durationMs)
-        : Math.max(55, Math.min(ev.durationMs, 180));
-      activeReleases.set(ev.key, {
-        releaseAtMs: ev.timeMs + holdMs,
-        token: ++releaseTokenSeq,
-      });
       if (ev.lyric) showLyric(ev.lyric);
     }
 
@@ -612,6 +656,12 @@
     window.dispatchEvent(new CustomEvent("hud:close-popovers"));
   });
 
+  if (autoModeBtn) {
+    autoModeBtn.addEventListener("click", () => {
+      setAutoPlayEnabled(!autoPlayEnabled);
+    });
+  }
+
   importBtn.addEventListener("click", () => scorePicker.click());
   scorePicker.addEventListener("change", () => {
     const file = scorePicker.files[0];
@@ -662,6 +712,7 @@
   // Let users keep listening even if switching tabs; stop only on explicit stop/pause.
 
   setSpeed(1.0);
+  syncAutoModeUi();
   syncUiState();
   renderSkinMenu();
   renderMidiAlgoMenu();
@@ -697,10 +748,11 @@
     stop: stopPlayback,
     seek: seekTo,
     setSpeed,
+    setAutoPlayEnabled,
     setMidiAlgorithm,
     getMidiAlgorithm: () => midiAlgorithm,
     importScoreFile,
     loadBuiltInSong,
-    getState: () => ({ playing, speed, positionMs, midiAlgorithm, timeline }),
+    getState: () => ({ playing, autoPlayEnabled, speed, positionMs, midiAlgorithm, timeline }),
   };
 })();
