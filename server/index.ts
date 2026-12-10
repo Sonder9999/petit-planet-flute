@@ -14,6 +14,7 @@ const FALLBACK_CONFIG = {
   defaultTheme: "system",
   defaultSpeed: 1.0,
   defaultSkin: "default",
+  defaultMidiAlgorithm: "adaptive",
   showKeys: true,
 };
 
@@ -38,6 +39,7 @@ async function loadAppConfig() {
       ? Math.min(2.0, Math.max(0.25, merged.defaultSpeed))
       : 1.0,
     defaultSkin: typeof merged.defaultSkin === "string" ? merged.defaultSkin : "default",
+    defaultMidiAlgorithm: parser.normalizeMidiAlgorithm(merged.defaultMidiAlgorithm, "adaptive"),
     showKeys: typeof merged.showKeys === "boolean" ? merged.showKeys : true,
     // Hidden feature flag: only enabled when explicitly set to true in config.json
     enableAzur: merged.enableAzur === true,
@@ -47,6 +49,8 @@ async function loadAppConfig() {
 type ScoreParserApi = {
   parseJsonScore: (input: string | object, fileName?: string) => any;
   parseMidiBytes: (buffer: Uint8Array, fileName?: string, options?: Record<string, unknown>) => any;
+  MIDI_ALGORITHMS: Array<{ id: string; name: string; label: string; description: string }>;
+  normalizeMidiAlgorithm: (raw: unknown, fallback?: string) => string;
 };
 
 const parser = (globalThis as unknown as { ScoreParser: ScoreParserApi }).ScoreParser;
@@ -64,7 +68,7 @@ const MIME_TYPES: Record<string, string> = {
   ".midi": "audio/midi",
 };
 
-async function listBuiltInSongs() {
+async function listBuiltInSongs(algorithm?: string) {
   let entries: string[] = [];
   try {
     entries = await readdir(SONGS_DIR);
@@ -72,6 +76,7 @@ async function listBuiltInSongs() {
     return [];
   }
 
+  const resolvedAlgo = parser.normalizeMidiAlgorithm(algorithm, "adaptive");
   const songs = [];
   for (const name of entries.sort()) {
     const ext = extname(name).toLowerCase();
@@ -85,7 +90,7 @@ async function listBuiltInSongs() {
         timeline = parser.parseJsonScore(text, name);
       } else {
         const bytes = new Uint8Array(await readFile(fullPath));
-        timeline = parser.parseMidiBytes(bytes, name);
+        timeline = parser.parseMidiBytes(bytes, name, { algorithm: resolvedAlgo });
       }
       songs.push({
         id,
@@ -98,6 +103,7 @@ async function listBuiltInSongs() {
         instrument: timeline.metadata.instrument,
         noteCount: timeline.noteCount,
         totalDurationMs: timeline.totalDurationMs,
+        midiStats: timeline.metadata.midiStats ?? null,
       });
     } catch (error) {
       console.warn(`[songs] skipped ${name}:`, error);
@@ -106,7 +112,7 @@ async function listBuiltInSongs() {
   return songs;
 }
 
-async function loadSongById(rawId: string) {
+async function loadSongById(rawId: string, algorithm?: string) {
   let id = rawId;
   try {
     id = decodeURIComponent(rawId);
@@ -126,7 +132,8 @@ async function loadSongById(rawId: string) {
   if (ext === ".json") {
     return parser.parseJsonScore(await readFile(fullPath, "utf8"), matched);
   }
-  return parser.parseMidiBytes(new Uint8Array(await readFile(fullPath)), matched);
+  const resolvedAlgo = parser.normalizeMidiAlgorithm(algorithm, "adaptive");
+  return parser.parseMidiBytes(new Uint8Array(await readFile(fullPath)), matched, { algorithm: resolvedAlgo });
 }
 
 function resolveStaticPath(reqPath: string) {
@@ -144,19 +151,32 @@ function resolveStaticPath(reqPath: string) {
 const app = new Elysia()
   .get("/api/health", () => ({ ok: true, service: "petit-planet-music-play", runtime: "bun+elysia" }))
   .get("/api/config", async () => loadAppConfig())
-  .get("/api/songs", async () => {
-    const songs = await listBuiltInSongs();
-    return { songs };
+  .get("/api/midi/algorithms", async () => {
+    const cfg = await loadAppConfig();
+    return {
+      default: cfg.defaultMidiAlgorithm,
+      algorithms: parser.MIDI_ALGORITHMS,
+    };
   })
-  .get("/api/songs/:id", async ({ params, set }) => {
-    const timeline = await loadSongById(params.id);
+  .get("/api/songs", async ({ query, request }) => {
+    const cfg = await loadAppConfig();
+    const rawAlgo = query.algorithm ?? new URL(request.url).searchParams.get("algorithm");
+    const algorithm = parser.normalizeMidiAlgorithm(rawAlgo, cfg.defaultMidiAlgorithm);
+    const songs = await listBuiltInSongs(algorithm);
+    return { algorithm, songs };
+  })
+  .get("/api/songs/:id", async ({ params, query, request, set }) => {
+    const cfg = await loadAppConfig();
+    const rawAlgo = query.algorithm ?? new URL(request.url).searchParams.get("algorithm");
+    const algorithm = parser.normalizeMidiAlgorithm(rawAlgo, cfg.defaultMidiAlgorithm);
+    const timeline = await loadSongById(params.id, algorithm);
     if (!timeline) {
       set.status = 404;
       return { error: "曲谱不存在" };
     }
     return timeline;
   })
-  .post("/api/parse", async ({ request, set }) => {
+  .post("/api/parse", async ({ request, query, set }) => {
     try {
       const form = await request.formData();
       const file = form.get("file");
@@ -169,8 +189,11 @@ const app = new Elysia()
         return parser.parseJsonScore(await file.text(), file.name);
       }
       if (ext === ".mid" || ext === ".midi") {
+        const cfg = await loadAppConfig();
+        const rawAlgo = form.get("algorithm") ?? query.algorithm ?? new URL(request.url).searchParams.get("algorithm");
+        const algorithm = parser.normalizeMidiAlgorithm(rawAlgo, cfg.defaultMidiAlgorithm);
         const bytes = new Uint8Array(await file.arrayBuffer());
-        return parser.parseMidiBytes(bytes, file.name);
+        return parser.parseMidiBytes(bytes, file.name, { algorithm });
       }
       set.status = 400;
       return { error: "不支持的文件格式，仅支持 .json / .mid / .midi" };
