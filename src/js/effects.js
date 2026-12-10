@@ -120,5 +120,6 @@
     listSkins,
     emitHit,
     emitRelease,
+    spawnRipple: defaultRipple,
   };
 })();

@@ -143,7 +143,7 @@
         activeReleases.delete(ev.key);
       }
       window.fluteInstrument?.pressExternal(ev.key, AUTO_OWNER);
-      const visualHold = Math.max(60, ev.durationMs || 85);
+      const visualHold = Math.max(55, Math.min(ev.durationMs, 1800));
       activeReleases.set(ev.key, {
         releaseAtMs: ev.timeMs + visualHold,
         token: ++releaseTokenSeq,

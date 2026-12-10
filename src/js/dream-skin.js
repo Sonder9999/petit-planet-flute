@@ -96,16 +96,6 @@
             this._tryAdd(note, true, tailStart, tailEligible, time, duration);
           }
         }
-      } else {
-        // Free-play uncharted keyboard/pointer feedback uses wall clock
-        for (const key of activeKeys) {
-          if (!this.previousKeys.has(key)) {
-            const laneIdx = KEY_TO_LANE.get(key);
-            if (laneIdx !== undefined) {
-              this.hits.push({ key, laneIdx, startMs: time, note: null, isTail: false });
-            }
-          }
-        }
       }
 
       for (const note of [...this.begunHolds]) {
@@ -178,7 +168,6 @@
   const activeAutoKeys = new Set();
   const activeManualKeys = new Set();
   const activeKeysUnion = new Set();
-  const freeHoldStartMs = new Map(); // key -> perfNowMs (only used in free-play mode)
   const visibleBuf = [];
   const holdingNotesBuf = [];
   const chordBuf = [];
@@ -707,7 +696,7 @@
       ? collectVisibleNotes(events, displayTime - ATLAS_DURATION_MS, displayTime + FALL_DURATION_MS)
       : [];
 
-    // Update exact MusicEffectTimeline (chart-driven when playing; wall-clock only in free-play)
+    // Update exact MusicEffectTimeline (strictly chart-driven: only fires when hitting falling notes)
     effectTimeline.update(
       activeKeysUnion,
       useSongClock ? visibleNotes : [],
@@ -721,7 +710,7 @@
       drawBeamsAndSyncRibbons(visibleNotes, displayTime);
     }
 
-    // Layer 2: Continuous 10-layer hold particles (BELOW note sprites, ABOVE hold beams)
+    // Layer 2: Continuous 10-layer hold particles (BELOW note sprites, ABOVE hold beams; chart hold notes only)
     if (useSongClock) {
       holdingNotesBuf.length = 0;
       for (let i = 0; i < visibleNotes.length; i++) {
@@ -735,14 +724,6 @@
         const note = holdingNotesBuf[i];
         drawHoldingEffectAt(KEY_TO_LANE.get(note.key), displayTime - note.timeMs);
       }
-    } else if (freeHoldStartMs.size > 0) {
-      // Free-play mode: sustain hold particles while user holds a key
-      for (const [key, startMs] of freeHoldStartMs.entries()) {
-        const laneIdx = KEY_TO_LANE.get(key);
-        if (laneIdx !== undefined) {
-          drawHoldingEffectAt(laneIdx, nowMs - startMs);
-        }
-      }
     }
 
     // Layer 3: Tap & hold note sprites (ABOVE hold particles)
@@ -753,7 +734,7 @@
     // Layer 4: 64-frame 60fps hit burst atlas
     drawHitBursts(effectTime);
 
-    if (isPlaying || effectTimeline.hits.length > 0 || activeKeysUnion.size > 0) {
+    if (isPlaying || effectTimeline.hits.length > 0) {
       rafId = requestAnimationFrame(renderFrame);
     }
   }
@@ -804,7 +785,6 @@
       activeAutoKeys.clear();
       activeManualKeys.clear();
       activeKeysUnion.clear();
-      freeHoldStartMs.clear();
       if (ctx && canvas) {
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -820,24 +800,28 @@
         activeAutoKeys.add(key);
       } else {
         activeManualKeys.add(key);
-        if (!freeHoldStartMs.has(key)) {
-          freeHoldStartMs.set(key, performance.now());
-        }
       }
-      wakeLoop();
+      if (window.fluteAutoPlayer?.getState?.()?.playing || effectTimeline.hits.length > 0) {
+        wakeLoop();
+      }
     },
 
     onRelease(relCtx) {
       if (!active) return;
+      const isPlaying = Boolean(window.fluteAutoPlayer?.getState?.()?.playing);
+      if (!isPlaying && relCtx?.ripple && relCtx?.button) {
+        window.fluteEffects.spawnRipple?.(relCtx.button);
+      }
       const key = resolveKeyFromCtx(relCtx);
       if (!key) return;
       if (relCtx?.source === "auto") {
         activeAutoKeys.delete(key);
       } else {
         activeManualKeys.delete(key);
-        freeHoldStartMs.delete(key);
       }
-      wakeLoop();
+      if (isPlaying || effectTimeline.hits.length > 0) {
+        wakeLoop();
+      }
     },
   });
 })();
