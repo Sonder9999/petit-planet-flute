@@ -25,14 +25,49 @@
     ring.addEventListener("animationend", () => ring.remove(), { once: true });
   }
 
+  const DEFAULT_HOLD_DELAY_MS = 200;
+  const DEFAULT_HOLD_INTERVAL_MS = 280;
+  const defaultHoldTimers = new Map();
+
+  function stopDefaultHold(noteEl) {
+    const entry = defaultHoldTimers.get(noteEl);
+    if (!entry) return;
+    clearTimeout(entry.delayId);
+    if (entry.intervalId) clearInterval(entry.intervalId);
+    defaultHoldTimers.delete(noteEl);
+  }
+
+  function stopAllDefaultHolds() {
+    for (const noteEl of [...defaultHoldTimers.keys()]) {
+      stopDefaultHold(noteEl);
+    }
+  }
+
   skins.set("default", {
     id: "default",
     name: "默认水波纹",
     onActivate() {},
-    onDeactivate() {},
-    onHit() {},
+    onDeactivate() {
+      stopAllDefaultHolds();
+    },
+    onHit(ctx) {
+      const button = ctx?.button;
+      if (!button) return;
+      defaultRipple(button);
+      stopDefaultHold(button);
+      const entry = { delayId: 0, intervalId: 0 };
+      entry.delayId = setTimeout(() => {
+        if (defaultHoldTimers.get(button) !== entry) return;
+        defaultRipple(button);
+        entry.intervalId = setInterval(() => {
+          if (defaultHoldTimers.get(button) !== entry) return;
+          defaultRipple(button);
+        }, DEFAULT_HOLD_INTERVAL_MS);
+      }, DEFAULT_HOLD_DELAY_MS);
+      defaultHoldTimers.set(button, entry);
+    },
     onRelease(ctx) {
-      if (ctx.ripple) defaultRipple(ctx.button);
+      if (ctx?.button) stopDefaultHold(ctx.button);
     },
   });
 
