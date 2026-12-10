@@ -27,7 +27,7 @@
         <!-- Source switcher -->
         <div class="seg-control seg-source" id="source-segments" role="radiogroup" aria-label="背景来源">
           <button type="button" class="seg-btn active" data-source="planet" role="radio" aria-checked="true">星布谷地</button>
-          <button type="button" class="seg-btn" data-source="azur" role="radio" aria-checked="false">AZUR</button>
+          <button type="button" class="seg-btn" data-source="azur" role="radio" aria-checked="false">Azur</button>
           <button type="button" class="seg-btn" data-source="custom" role="radio" aria-checked="false">自定义</button>
         </div>
 
@@ -83,11 +83,11 @@
         </button>
       </header>
 
-      <!-- Non-blocking background loading popup (auto-switches & auto-dismisses when ready) -->
+      <!-- Non-blocking background loading popup (briefly shown, auto-switches when ready) -->
       <div class="loading-toast" id="loading-toast" role="status" aria-live="polite" hidden>
         <div class="loading-spinner" id="loading-spinner" aria-hidden="true"></div>
         <div class="loading-copy">
-          <strong class="loading-title" id="loading-title">正在后台加载 AZUR 动态壁纸…</strong>
+          <strong class="loading-title" id="loading-title">正在后台加载 Azur 动态壁纸…</strong>
           <span class="loading-sub" id="loading-sub">加载完成后将自动切换</span>
         </div>
         <button id="loading-retry" class="loading-btn" type="button" hidden>重试</button>
@@ -234,16 +234,8 @@
             </div>
           </div>
 
-          <!-- Planet-only compact badge (keeps non-AZUR options hidden cleanly) -->
-          <div class="rail-section" id="planet-rail-badge">
-            <span class="source-pill" id="planet-source-label">
-              <span class="source-dot" aria-hidden="true"></span>
-              <span>星布谷地 · 动态场景</span>
-            </span>
-          </div>
-
-          <!-- Shared right-side action icon buttons (matching AZUR reference) -->
-          <div class="hud-actions">
+          <!-- Shared right-side action icon buttons (matching Azur reference) -->
+          <div class="hud-actions" id="hud-actions">
             <button id="theme-toggle" class="icon-btn" type="button" title="控制栏主题：跟随系统" aria-label="切换控制栏亮暗色模式" data-mode="system">
               <svg class="icon-theme-auto" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="8" cy="8" r="5.5"/>

@@ -8,8 +8,11 @@
   const wallpaper = byId("wallpaper");
   const picker = byId("background-picker");
 
-  // HUD root & island
+  // HUD root, island & rail
   const hud = byId("hud");
+  const hudIsland = hud.querySelector(".hud-island");
+  const hudRail = byId("hud-rail");
+  const hudActions = byId("hud-actions");
   const hudRestoreBtn = byId("hud-restore-btn");
   const sourceButtons = [...document.querySelectorAll("#source-segments .seg-btn")];
   const islandAzurGroup = byId("island-azur-group");
@@ -32,10 +35,9 @@
   // Bottom rail sections
   const azurRailControls = byId("azur-rail-controls");
   const customRailControls = byId("custom-rail-controls");
-  const planetRailBadge = byId("planet-rail-badge");
   const azurResetBtn = byId("azur-reset-btn");
 
-  // AZUR rail widgets
+  // Azur rail widgets
   const azurSpeedWrap = byId("azur-speed-wrap");
   const azurSpeedBtn = byId("azur-speed-btn");
   const azurSpeedVal = byId("azur-speed-val");
@@ -92,15 +94,25 @@
     custom: null,
   };
 
-  // Runtime state
-  let activeSource = null;       // Currently visible wallpaper source id
+  // Runtime state & keep-alive layer caches (instant switching after first load)
+  let activeSource = null;       // Currently visible source id ("planet" | "azur" | "custom")
   let activeLayer = null;        // Currently visible .wallpaper-layer DOM node
-  let activeObjectUrl = null;    // Blob URL owned by activeLayer
-  let activeAzurSend = null;     // Command bridge for active AZUR iframe
+  let activeObjectUrl = null;    // Blob URL owned by active custom layer
+  let activeAzurSend = null;     // Command bridge for active Azur iframe
   let activeAzurCamera = null;   // Tracks parallax mode for pointer forwarding
-  let pendingJob = null;         // { sourceId, controller, layer, retryFn }
+  let pendingJob = null;         // { sourceId, controller, layer }
+  let cachedAzur = null;         // { layer, send, view, controller }
+  let cachedPlanet = null;       // { layer, video }
   let fileRevision = 0;
   let userMutated = false;
+
+  // Loading toast auto-hide timer
+  let loadingToastTimer = null;
+
+  // HUD idle auto-hide state (mirrors Azur site behavior)
+  let pointerOverHud = false;
+  let hudIdleTimer = null;
+  const HUD_IDLE_MS = 2800;
 
   // ==================== IndexedDB Persistence ====================
   const database = new Promise(resolve => {
@@ -139,6 +151,57 @@
   function toast(text) {
     window.fluteInstrument?.showStatus(text);
   }
+
+  // ==================== HUD Auto-Hide on Idle ====================
+  function hasOpenPopover() {
+    return Boolean(hud.querySelector(".popover-wrap > button[aria-expanded='true']"));
+  }
+
+  function isHudFocusedInput() {
+    const el = document.activeElement;
+    return el instanceof Element && hud.contains(el) && Boolean(el.closest("input, select, textarea"));
+  }
+
+  function scheduleHudIdle(delay = HUD_IDLE_MS) {
+    clearTimeout(hudIdleTimer);
+    if (!state.hudVisible) return;
+    if (pointerOverHud || hasOpenPopover() || isHudFocusedInput()) {
+      hud.classList.remove("is-idle");
+      return;
+    }
+    hudIdleTimer = setTimeout(() => {
+      if (!state.hudVisible || pointerOverHud || hasOpenPopover() || isHudFocusedInput()) return;
+      hud.classList.add("is-idle");
+    }, delay);
+  }
+
+  function wakeHud(delay = HUD_IDLE_MS) {
+    if (!state.hudVisible) return;
+    hud.classList.remove("is-idle");
+    scheduleHudIdle(delay);
+  }
+
+  for (const bar of [hudIsland, hudRail]) {
+    bar.addEventListener("pointerenter", () => {
+      pointerOverHud = true;
+      clearTimeout(hudIdleTimer);
+      hud.classList.remove("is-idle");
+    });
+    bar.addEventListener("pointerleave", () => {
+      pointerOverHud = false;
+      scheduleHudIdle(2200);
+    });
+  }
+
+  window.addEventListener("pointermove", event => {
+    if (event.pointerType === "mouse" && state.hudVisible) {
+      wakeHud();
+    }
+  }, { passive: true });
+
+  window.addEventListener("pointerdown", () => {
+    if (state.hudVisible) wakeHud();
+  }, { passive: true });
 
   // ==================== Theme & Preferences ====================
   function resolvedTheme() {
@@ -180,7 +243,13 @@
     hud.classList.toggle("is-hidden", !state.hudVisible);
     stage.classList.toggle("hud-hidden", !state.hudVisible);
     hudRestoreBtn.hidden = state.hudVisible;
-    if (!state.hudVisible) closeAllPopovers();
+    if (!state.hudVisible) {
+      clearTimeout(hudIdleTimer);
+      hud.classList.remove("is-idle");
+      closeAllPopovers();
+    } else {
+      wakeHud();
+    }
   }
 
   function applyKeysVisibility() {
@@ -215,9 +284,8 @@
     islandAzurGroup.hidden = !isAzur;
     azurRailControls.hidden = !isAzur;
     azurResetBtn.hidden = !isAzur;
-
     customRailControls.hidden = !isCustom;
-    planetRailBadge.hidden = !isPlanet;
+    hudActions.classList.toggle("is-solo", isPlanet);
 
     if (isCustom) {
       const isPage = state.custom?.type === "page";
@@ -243,6 +311,7 @@
       if (trigger) trigger.setAttribute("aria-expanded", "false");
       if (panel) panel.hidden = true;
     }
+    scheduleHudIdle();
   }
 
   hud.addEventListener("click", event => {
@@ -257,8 +326,14 @@
     closeAllPopovers(wrap);
     panel.hidden = !willOpen;
     trigger.setAttribute("aria-expanded", String(willOpen));
-    if (willOpen && wrap.dataset.popover === "custom-url") {
-      setTimeout(() => customUrlInput.focus(), 20);
+    if (willOpen) {
+      clearTimeout(hudIdleTimer);
+      hud.classList.remove("is-idle");
+      if (wrap.dataset.popover === "custom-url") {
+        setTimeout(() => customUrlInput.focus(), 20);
+      }
+    } else {
+      scheduleHudIdle();
     }
   });
 
@@ -266,17 +341,25 @@
     if (!event.target.closest(".popover-wrap")) closeAllPopovers();
   });
 
-  // ==================== Non-blocking Loading Toast ====================
-  function showLoadingToast(title, sub, { error = false, retryFn = null } = {}) {
+  // ==================== Brief Non-blocking Loading Toast ====================
+  function showLoadingToast(title, sub, { error = false, retryFn = null, autoHideMs = 2800 } = {}) {
+    clearTimeout(loadingToastTimer);
     loadingTitle.textContent = title;
     loadingSub.textContent = sub;
     loadingToast.classList.toggle("is-error", error);
     loadingRetry.hidden = !retryFn;
     loadingRetry.onclick = retryFn ? () => retryFn() : null;
     loadingToast.hidden = false;
+
+    if (!error && autoHideMs > 0) {
+      loadingToastTimer = setTimeout(() => {
+        loadingToast.hidden = true;
+      }, autoHideMs);
+    }
   }
 
   function hideLoadingToast() {
+    clearTimeout(loadingToastTimer);
     loadingToast.hidden = true;
     loadingToast.classList.remove("is-error");
     loadingRetry.hidden = true;
@@ -301,12 +384,26 @@
     }
   });
 
-  // ==================== Layer Swapping ====================
+  // ==================== Keep-Alive Layer Swapping ====================
+  function isCachedLayer(layer) {
+    return layer && (layer === cachedAzur?.layer || layer === cachedPlanet?.layer);
+  }
+
   function commitLayer(newLayer, sourceId, { objectUrl = null, azurSend = null } = {}) {
     const previousLayer = activeLayer;
+    const previousSource = activeSource;
     const previousObjectUrl = activeObjectUrl;
 
-    newLayer.classList.remove("is-pending");
+    // Pause Azur BGM when leaving Azur so background music doesn't leak
+    if (previousSource === "azur" && sourceId !== "azur" && cachedAzur?.view?.bgm?.playing) {
+      cachedAzur.send?.("bgmToggle");
+    }
+    // Pause Planet video when leaving Planet
+    if (previousSource === "planet" && sourceId !== "planet" && cachedPlanet?.video) {
+      cachedPlanet.video.pause();
+    }
+
+    newLayer.classList.remove("is-pending", "is-parked");
     activeLayer = newLayer;
     activeObjectUrl = objectUrl;
     activeSource = sourceId;
@@ -314,13 +411,20 @@
     if (sourceId !== "azur") activeAzurCamera = null;
 
     if (previousLayer && previousLayer !== newLayer) {
-      previousLayer.style.opacity = "0";
-      setTimeout(() => {
-        if (previousLayer !== activeLayer) previousLayer.remove();
-        if (previousObjectUrl && previousObjectUrl !== activeObjectUrl) {
-          URL.revokeObjectURL(previousObjectUrl);
-        }
-      }, 420);
+      if (isCachedLayer(previousLayer)) {
+        // Park keep-alive layer in background for instant future switching
+        previousLayer.classList.add("is-parked");
+      } else {
+        previousLayer.style.opacity = "0";
+        setTimeout(() => {
+          if (previousLayer !== activeLayer && !isCachedLayer(previousLayer)) {
+            previousLayer.remove();
+          }
+          if (previousObjectUrl && previousObjectUrl !== activeObjectUrl) {
+            URL.revokeObjectURL(previousObjectUrl);
+          }
+        }, 380);
+      }
     } else if (previousObjectUrl && previousObjectUrl !== activeObjectUrl) {
       URL.revokeObjectURL(previousObjectUrl);
     }
@@ -353,7 +457,7 @@
     return media;
   }
 
-  // ==================== AZUR Controls Sync ====================
+  // ==================== Azur Controls Sync ====================
   function renderAzurSegmented(container, groupId, group) {
     const options = group?.options ?? [];
     container.hidden = !options.length;
@@ -488,13 +592,24 @@
     azurResetBtn.hidden = activeSource !== "azur" || !view.reset;
   }
 
-  // ==================== Source Loaders ====================
+  // ==================== Source Loaders (With Keep-Alive Reuse) ====================
   function loadPlanetSource({ silentIfInitial = false } = {}) {
     const source = sources.get("planet");
     if (!source) return;
 
     cancelPendingJob();
     closeAllPopovers();
+
+    // Instant switch if Planet video is already cached in memory
+    if (cachedPlanet?.layer?.isConnected) {
+      hideLoadingToast();
+      state.source = "planet";
+      commitLayer(cachedPlanet.layer, "planet");
+      cachedPlanet.video?.play?.().catch(() => {});
+      if (!silentIfInitial) saveSettings();
+      return;
+    }
+
     ensureFallbackLayer();
 
     const controller = new AbortController();
@@ -525,6 +640,7 @@
           settled = true;
           if (pendingJob === job) pendingJob = null;
           hideLoadingToast();
+          cachedPlanet = { layer, video };
           state.source = "planet";
           commitLayer(layer, "planet");
           if (hasExistingDifferent) toast("已切换至星布谷地场景");
@@ -540,7 +656,6 @@
         }, { once: true });
 
         layer.append(video);
-        // Fallback timeout in case loadeddata doesn't fire promptly
         setTimeout(finish, 3500);
       })
       .catch(fail);
@@ -569,6 +684,17 @@
 
     cancelPendingJob();
     closeAllPopovers();
+
+    // Instant switch if Azur is already loaded and parked in background!
+    if (cachedAzur?.layer?.isConnected) {
+      hideLoadingToast();
+      state.source = "azur";
+      commitLayer(cachedAzur.layer, "azur", { azurSend: cachedAzur.send });
+      if (cachedAzur.view) syncAzurView(cachedAzur.view);
+      if (!silentIfInitial) saveSettings();
+      return;
+    }
+
     ensureFallbackLayer();
 
     const controller = new AbortController();
@@ -583,8 +709,9 @@
 
     const hasExistingDifferent = activeSource && activeSource !== "azur";
     showLoadingToast(
-      "正在后台加载 AZUR 动态壁纸…",
-      hasExistingDifferent ? "当前画面保持不变，加载完成后自动切换" : "首次加载资源较大，请稍候"
+      "正在后台加载 Azur 动态壁纸…",
+      hasExistingDifferent ? "当前画面保持不变，加载完成后自动切换" : "首次加载资源较大，请稍候",
+      { autoHideMs: 2800 }
     );
 
     let committed = false;
@@ -598,16 +725,19 @@
           committed = true;
           if (pendingJob === job) pendingJob = null;
           hideLoadingToast();
+          cachedAzur = { layer, send, view, controller };
           state.source = "azur";
           commitLayer(layer, "azur", { azurSend: send });
-          if (hasExistingDifferent) toast("已切换至 AZUR 动态壁纸");
+          if (hasExistingDifferent) toast("已切换至 Azur 动态壁纸");
           if (!silentIfInitial) saveSettings();
+        } else if (cachedAzur && cachedAzur.layer === layer) {
+          cachedAzur.view = view;
         }
-        syncAzurView(view);
+        if (activeSource === "azur") syncAzurView(view);
       },
       error => {
         if (signal.aborted) return;
-        console.error("AZUR background failed:", error);
+        console.error("Azur background failed:", error);
         layer.remove();
         if (pendingJob === job) pendingJob = null;
         if (!activeSource) {
@@ -616,7 +746,7 @@
         } else {
           updateSourceButtons(activeSource);
         }
-        showLoadingToast("AZUR 动态壁纸加载失败", "网络较慢或站点不可达，当前背景已保留", {
+        showLoadingToast("Azur 动态壁纸加载失败", "网络较慢或站点不可达，当前背景已保留", {
           error: true,
           retryFn: () => loadAzurSource(),
         });
@@ -633,7 +763,14 @@
       activeSource = "custom";
       state.source = "custom";
       ensureFallbackLayer();
-      syncControlsForActiveSource();
+      if (activeLayer && isCachedLayer(activeLayer)) {
+        const fallback = document.createElement("div");
+        fallback.className = "wallpaper-layer wallpaper-fallback";
+        wallpaper.append(fallback);
+        commitLayer(fallback, "custom");
+      } else {
+        syncControlsForActiveSource();
+      }
       if (persist) saveSettings();
       if (promptIfEmpty) {
         toast("请点击下方「背景图」选择本地文件，或直接拖入图片/视频");
@@ -718,19 +855,17 @@
   }
 
   // ==================== Event Bindings ====================
-  // Source switcher
   for (const btn of sourceButtons) {
     btn.addEventListener("click", () => switchSource(btn.dataset.source));
   }
 
-  // Flute keys toggle
   keysToggle.addEventListener("click", () => {
     state.keysVisible = !state.keysVisible;
     applyKeysVisibility();
     saveSettings();
   });
 
-  // AZUR BGM play/pause & volume
+  // Azur BGM play/pause & volume
   azurPlayOrb.addEventListener("click", () => activeAzurSend?.("bgmToggle"));
   azurBgmRange.addEventListener("input", () => {
     const v = Number(azurBgmRange.value);
@@ -747,7 +882,7 @@
     azurBgmRange.dispatchEvent(new Event("input"));
   }, { passive: false });
 
-  // AZUR segmented buttons & dropdown items
+  // Azur segmented buttons & dropdown items
   hud.addEventListener("click", event => {
     const segBtn = event.target.closest("button.seg-btn[data-azur-group]");
     if (segBtn) {
@@ -761,7 +896,7 @@
     }
   });
 
-  // AZUR speed slider + wheel
+  // Azur speed slider + wheel
   azurSpeedRange.addEventListener("input", () => {
     const val = Number(azurSpeedRange.value);
     const label = val.toFixed(2) + "x";
@@ -781,10 +916,9 @@
     azurSpeedRange.dispatchEvent(new Event("input"));
   }, { passive: false });
 
-  // AZUR reset camera
   azurResetBtn.addEventListener("click", () => activeAzurSend?.("reset"));
 
-  // AZUR parallax mouse forwarding
+  // Azur parallax mouse forwarding
   stage.addEventListener("pointermove", event => {
     if (activeSource !== "azur" || activeAzurCamera !== "parallax") return;
     if (event.pointerType !== "mouse" || hud.contains(event.target)) return;

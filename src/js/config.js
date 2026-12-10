@@ -15,8 +15,8 @@ window.fluteBackgrounds = {
     },
     {
       id: "azur",
-      name: "AZUR 动态壁纸",
-      shortName: "AZUR",
+      name: "Azur 动态壁纸",
+      shortName: "Azur",
       type: "page",
       url: "https://azur-wallpaper.hodaru.com/",
       provider: "azur",
