@@ -3,13 +3,20 @@
 (() => {
   const buttons = [...document.querySelectorAll(".note")];
   const playbackGains = [1.63, 1.28, 1.23, 1.32, 1.27, 1.33, 1.21];
+  // In the recording, the long sample entered 200 ms after each short sample.
+  const sustainDelay = 0.200;
+  const sustainAttack = 0.150;
+  const sustainRelease = 0.100;
+  // The long WAVs include 8 ms beyond the loop end for resampling.
+  const sustainLoopStart = 0.360;
+  const sustainLoopPadding = 0.008;
   const notes = buttons.map((button, index) => ({
     button,
     index,
     code: button.dataset.code,
     pitch: button.dataset.pitch,
     gain: playbackGains[index],
-    heldBy: new Set(),
+    heldBy: new Map(),
   }));
   const noteByKey = new Map(notes.map(note => [note.code, note]));
 
@@ -26,6 +33,18 @@
   class FluteAudio {
     voices = new Set();
     latest = null;
+
+    async loadSustain(pitch) {
+      if (location.protocol === "file:") return null;
+      try {
+        const response = await fetch("assets/sustain/" + pitch + ".wav");
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return await this.context.decodeAudioData(await response.arrayBuffer());
+      } catch (error) {
+        console.warn("Flute sustain sample could not be loaded:", pitch, error);
+        return null;
+      }
+    }
 
     async enable() {
       if (!this.context) {
@@ -46,7 +65,10 @@
         this.ready = Promise.all(notes.map(async note => {
           const encoded = window.petitPlanetNotes[note.pitch];
           const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
-          note.buffer = await this.context.decodeAudioData(bytes.buffer);
+          [note.buffer, note.sustainBuffer] = await Promise.all([
+            this.context.decodeAudioData(bytes.buffer),
+            this.loadSustain(note.pitch),
+          ]);
         }));
       }
 
@@ -59,7 +81,7 @@
       await this.activating;
     }
 
-    play(note, when = this.context.currentTime) {
+    play(note, when = this.context.currentTime, held = false) {
       const at = Math.max(when, this.context.currentTime);
       this.fade(this.latest, at, 0.100);
 
@@ -70,40 +92,92 @@
       source.connect(volume).connect(this.output);
 
       const voice = {
+        note,
         source,
         volume,
         at,
         end: at + note.buffer.duration,
         fadeAt: Infinity,
         amplitude: note.gain,
+        sustain: null,
       };
       this.voices.add(voice);
       this.latest = voice;
       source.onended = () => {
         source.disconnect();
-        volume.disconnect();
-        this.voices.delete(voice);
-        if (this.latest === voice) this.latest = null;
+        if (!voice.sustain) this.removeVoice(voice);
       };
       source.start(at);
+      if (held && note.sustainBuffer) this.scheduleSustain(voice);
       return voice.end;
+    }
+
+    scheduleSustain(voice) {
+      const source = this.context.createBufferSource();
+      source.buffer = voice.note.sustainBuffer;
+      source.loop = true;
+      source.loopStart = sustainLoopStart;
+      source.loopEnd = source.buffer.duration - sustainLoopPadding;
+
+      const at = voice.at + sustainDelay;
+      const volume = this.context.createGain();
+      volume.gain.setValueAtTime(0, at);
+      volume.gain.linearRampToValueAtTime(1, at + sustainAttack);
+      source.connect(volume).connect(voice.volume);
+
+      voice.sustain = { source, volume, at };
+      voice.end = Infinity;
+      source.onended = () => {
+        source.disconnect();
+        volume.disconnect();
+        if (voice.sustain) this.removeVoice(voice);
+      };
+      source.start(at);
+    }
+
+    cancelSustain(voice, at) {
+      const { source } = voice.sustain;
+      voice.sustain = null;
+      voice.end = voice.at + voice.note.buffer.duration;
+      source.stop(at);
+    }
+
+    releaseSustain(note) {
+      const voice = this.latest;
+      if (voice?.note !== note || !voice.sustain) return;
+      const at = this.context.currentTime;
+      if (at < voice.sustain.at) this.cancelSustain(voice, at);
+      else this.fade(voice, at, sustainRelease);
+    }
+
+    removeVoice(voice) {
+      voice.volume.disconnect();
+      this.voices.delete(voice);
+      if (this.latest === voice) this.latest = null;
     }
 
     fade(voice, at, seconds) {
       if (!voice || voice.end <= at) return;
+      if (voice.sustain && at < voice.sustain.at) this.cancelSustain(voice, at);
       if (at < voice.at) {
         voice.source.stop(at);
         voice.end = at;
         return;
       }
 
+      const sustain = voice.sustain;
+      if (sustain && voice.fadeAt === Infinity && at < sustain.at + sustainAttack) {
+        // Hold the current level so an early release cannot make the long note swell.
+        sustain.volume.gain.cancelScheduledValues(at);
+        sustain.volume.gain.linearRampToValueAtTime((at - sustain.at) / sustainAttack, at);
+      }
       const duration = voice.end - voice.fadeAt;
       const gain = at < voice.fadeAt ? voice.amplitude : voice.amplitude * (voice.end - at) / duration;
       const end = Math.min(voice.end, at + seconds);
       voice.volume.gain.cancelScheduledValues(at);
       voice.volume.gain.setValueAtTime(gain, at);
       voice.volume.gain.linearRampToValueAtTime(0, end);
-      voice.source.stop(end);
+      (sustain?.source ?? voice.source).stop(end);
       voice.fadeAt = at;
       voice.amplitude = gain;
       voice.end = end;
@@ -141,25 +215,33 @@
     }
   }
 
-  function press(note, owner, source = "manual") {
-    if (note.heldBy.has(owner)) return false;
-    note.heldBy.add(owner);
+  function press(note, owner, source = "manual", sustain = false) {
+    if (note.heldBy.has(owner)) return null;
+    const input = { sustain };
+    note.heldBy.set(owner, input);
     note.button.setAttribute("aria-pressed", "true");
     window.fluteEffects?.emitHit({ note, button: note.button, pitch: note.pitch, code: note.code, source });
-    return true;
+    return input;
   }
 
   function release(note, owner, ripple = true, source = "manual") {
-    if (!note.heldBy.delete(owner) || note.heldBy.size > 0) return;
+    const input = note.heldBy.get(owner);
+    if (!input) return;
+    note.heldBy.delete(owner);
+    if (input.sustain && ![...note.heldBy.values()].some(pressed => pressed.sustain)) {
+      audio.releaseSustain(note);
+    }
+    if (note.heldBy.size > 0) return;
     note.button.setAttribute("aria-pressed", "false");
     window.fluteEffects?.emitRelease({ note, button: note.button, pitch: note.pitch, code: note.code, ripple, source });
   }
 
   function releaseInputs() {
+    inputGeneration++;
     clearTimeout(sweepTimeout);
     pointerNotes.clear();
     for (const note of notes) {
-      for (const owner of note.heldBy) {
+      for (const owner of note.heldBy.keys()) {
         if (owner !== replayOwner) release(note, owner, false);
       }
     }
@@ -178,27 +260,26 @@
     showStatus("音符加载失败，请确认 assets 文件夹与网页放在一起。");
   }
 
-  function playLive(note) {
+  function playerInput(note, owner, sustain = true) {
+    const input = press(note, owner, "manual", sustain);
+    if (!input) return;
     finishReplay(true);
 
+    const play = () => audio.play(note, undefined, sustain && note.heldBy.get(owner) === input);
     if (!audio.activating && audio.context?.state === "running" && note.buffer) {
-      audio.play(note);
+      play();
       return;
     }
 
     const generation = inputGeneration;
     audio.enable().then(() => {
-      if (generation === inputGeneration) audio.play(note);
+      if (generation === inputGeneration) play();
     }).catch(showAudioError);
-  }
-
-  function playerInput(note, owner) {
-    if (press(note, owner)) playLive(note);
   }
 
   function tap(note) {
     const owner = Symbol("tap");
-    playerInput(note, owner);
+    playerInput(note, owner, false);
     setTimeout(() => release(note, owner), 75);
   }
 
@@ -209,7 +290,6 @@
     }
 
     releaseInputs();
-    inputGeneration++;
     audio.stop();
     const session = { frame: 0 };
     replay = session;
@@ -317,6 +397,9 @@
   });
 
   window.addEventListener("blur", releaseInputs);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) releaseInputs();
+  });
   window.addEventListener("pointermove", movePointer, { passive: true });
   window.addEventListener("pointerup", stopPointer);
   window.addEventListener("pointercancel", stopPointer);
@@ -335,8 +418,7 @@
     if (previous && previous !== note) release(previous, event.pointerId);
     pointerNotes.set(event.pointerId, note);
     if (event.pointerType !== "mouse") keyboard.setPointerCapture(event.pointerId);
-    press(note, event.pointerId);
-    playLive(note);
+    playerInput(note, event.pointerId);
   });
 
   keyboard.addEventListener("click", event => {
@@ -389,6 +471,9 @@
     pressExternal,
     releaseExternal,
     releaseAllExternal,
-    stopAudio: () => audio.stop(),
+    stopAudio: () => {
+      inputGeneration++;
+      audio.stop();
+    },
   };
 })();
