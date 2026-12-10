@@ -176,6 +176,7 @@
     anchorPerfMs = performance.now();
     playing = true;
     syncUiState();
+    window.dispatchEvent(new CustomEvent("flute:playback-state", { detail: { playing: true, positionMs } }));
     rafId = requestAnimationFrame(tick);
   }
 
@@ -185,6 +186,7 @@
     cancelAnimationFrame(rafId);
     releaseAllHeld();
     syncUiState();
+    window.dispatchEvent(new CustomEvent("flute:playback-state", { detail: { playing: false, positionMs } }));
   }
 
   function stopPlayback(clearAudio = true) {
@@ -196,6 +198,7 @@
     nextEventIndex = 0;
     showLyric("");
     syncUiState();
+    window.dispatchEvent(new CustomEvent("flute:playback-state", { detail: { playing: false, positionMs: 0 } }));
   }
 
   function seekTo(ms) {
@@ -207,6 +210,7 @@
     anchorPosMs = clamped;
     anchorPerfMs = performance.now();
     syncUiState();
+    window.dispatchEvent(new CustomEvent("flute:playback-state", { detail: { playing, positionMs: clamped } }));
   }
 
   function setSpeed(nextSpeed) {
@@ -457,8 +461,12 @@
       if (!config) return;
       if (typeof config.defaultSpeed === "number") setSpeed(config.defaultSpeed);
       if (config.defaultSkin && window.fluteEffects) {
-        window.fluteEffects.setSkin(config.defaultSkin);
-        renderSkinMenu();
+        let hasSaved = false;
+        try { hasSaved = Boolean(localStorage.getItem("petit-planet-effect-skin")); } catch {}
+        if (!hasSaved) {
+          window.fluteEffects.setSkin(config.defaultSkin, { persist: false });
+          renderSkinMenu();
+        }
       }
     });
   }

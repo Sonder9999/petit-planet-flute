@@ -179,11 +179,11 @@ const app = new Elysia()
       return { error: error instanceof Error ? error.message : "曲谱解析失败" };
     }
   })
-  // Extension point reserved for future hit/click skins (e.g. Dream skin pack)
   .get("/api/skins", () => ({
     active: "default",
     skins: [
       { id: "default", name: "默认水波纹", builtIn: true },
+      { id: "dream", name: "静思浮梦", builtIn: true },
     ],
   }))
   .get("/*", async ({ path, set }) => {
@@ -199,6 +199,9 @@ const app = new Elysia()
     }
     const ext = extname(full).toLowerCase();
     set.headers["content-type"] = MIME_TYPES[ext] || "application/octet-stream";
+    if (path.startsWith("/assets/skins/")) {
+      set.headers["cache-control"] = "public, max-age=86400";
+    }
     return file;
   })
   .listen(PORT);
