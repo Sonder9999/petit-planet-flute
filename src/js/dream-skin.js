@@ -36,6 +36,7 @@
 
   const FALL_DURATION_MS = 1450;
   const CHORD_WINDOW_MS = 12;
+  const FREE_HOLD_DELAY_MS = 200;
 
   // Exact DreamHoldParticles.cs 10-layer schedule
   const HOLD_STYLES = [
@@ -94,6 +95,16 @@
               Number.isFinite(this.lastTime) &&
               this.lastTime < tailStart;
             this._tryAdd(note, true, tailStart, tailEligible, time, duration);
+          }
+        }
+      } else {
+        // Free-play mode: trigger Dream hit burst on newly pressed keys
+        for (const key of activeKeys) {
+          if (!this.previousKeys.has(key)) {
+            const laneIdx = KEY_TO_LANE.get(key);
+            if (laneIdx !== undefined) {
+              this.hits.push({ key, laneIdx, startMs: time, note: null, isTail: false });
+            }
           }
         }
       }
@@ -168,6 +179,8 @@
   const activeAutoKeys = new Set();
   const activeManualKeys = new Set();
   const activeKeysUnion = new Set();
+  const freeHoldStartMs = new Map(); // key -> perfNowMs (free-play long-press tracking)
+  const pendingFreeBurstKeys = new Set(); // ensures sub-frame taps still trigger a burst
   const visibleBuf = [];
   const holdingNotesBuf = [];
   const chordBuf = [];
@@ -691,12 +704,15 @@
     const effectTime = useSongClock ? displayTime : nowMs;
 
     syncActiveKeyUnion();
+    if (!useSongClock && pendingFreeBurstKeys.size > 0) {
+      for (const k of pendingFreeBurstKeys) activeKeysUnion.add(k);
+    }
 
     const visibleNotes = hasChart && (isPlaying || displayTime > 0)
       ? collectVisibleNotes(events, displayTime - ATLAS_DURATION_MS, displayTime + FALL_DURATION_MS)
       : [];
 
-    // Update exact MusicEffectTimeline (strictly chart-driven: only fires when hitting falling notes)
+    // Update exact MusicEffectTimeline (chart-driven when playing; free-play hit burst otherwise)
     effectTimeline.update(
       activeKeysUnion,
       useSongClock ? visibleNotes : [],
@@ -704,13 +720,14 @@
       effectTime,
       ATLAS_DURATION_MS
     );
+    pendingFreeBurstKeys.clear();
 
     // Layer 1: Hold beams & chord sync ribbons
     if (visibleNotes.length > 0) {
       drawBeamsAndSyncRibbons(visibleNotes, displayTime);
     }
 
-    // Layer 2: Continuous 10-layer hold particles (BELOW note sprites, ABOVE hold beams; chart hold notes only)
+    // Layer 2: Continuous 10-layer hold particles (BELOW note sprites, ABOVE hold beams)
     if (useSongClock) {
       holdingNotesBuf.length = 0;
       for (let i = 0; i < visibleNotes.length; i++) {
@@ -724,6 +741,16 @@
         const note = holdingNotesBuf[i];
         drawHoldingEffectAt(KEY_TO_LANE.get(note.key), displayTime - note.timeMs);
       }
+    } else if (freeHoldStartMs.size > 0) {
+      // Free-play long-press: enter Dream's 10-layer hold particles once held past sustainDelay
+      for (const [key, startMs] of freeHoldStartMs.entries()) {
+        const heldMs = nowMs - startMs;
+        if (heldMs < FREE_HOLD_DELAY_MS) continue;
+        const laneIdx = KEY_TO_LANE.get(key);
+        if (laneIdx !== undefined) {
+          drawHoldingEffectAt(laneIdx, heldMs - FREE_HOLD_DELAY_MS);
+        }
+      }
     }
 
     // Layer 3: Tap & hold note sprites (ABOVE hold particles)
@@ -734,7 +761,7 @@
     // Layer 4: 64-frame 60fps hit burst atlas
     drawHitBursts(effectTime);
 
-    if (isPlaying || effectTimeline.hits.length > 0) {
+    if (isPlaying || effectTimeline.hits.length > 0 || freeHoldStartMs.size > 0) {
       rafId = requestAnimationFrame(renderFrame);
     }
   }
@@ -752,7 +779,9 @@
 
   window.addEventListener("flute:playback-state", event => {
     if (!active) return;
-    if (!event?.detail?.playing) {
+    if (event?.detail?.playing) {
+      freeHoldStartMs.clear();
+    } else {
       activeAutoKeys.clear();
       if (event?.detail?.positionMs === 0) effectTimeline.clear();
     }
@@ -785,6 +814,8 @@
       activeAutoKeys.clear();
       activeManualKeys.clear();
       activeKeysUnion.clear();
+      freeHoldStartMs.clear();
+      pendingFreeBurstKeys.clear();
       if (ctx && canvas) {
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -800,28 +831,25 @@
         activeAutoKeys.add(key);
       } else {
         activeManualKeys.add(key);
+        pendingFreeBurstKeys.add(key);
+        if (!freeHoldStartMs.has(key)) {
+          freeHoldStartMs.set(key, performance.now());
+        }
       }
-      if (window.fluteAutoPlayer?.getState?.()?.playing || effectTimeline.hits.length > 0) {
-        wakeLoop();
-      }
+      wakeLoop();
     },
 
     onRelease(relCtx) {
       if (!active) return;
-      const isPlaying = Boolean(window.fluteAutoPlayer?.getState?.()?.playing);
-      if (!isPlaying && relCtx?.ripple && relCtx?.button) {
-        window.fluteEffects.spawnRipple?.(relCtx.button);
-      }
       const key = resolveKeyFromCtx(relCtx);
       if (!key) return;
       if (relCtx?.source === "auto") {
         activeAutoKeys.delete(key);
       } else {
         activeManualKeys.delete(key);
+        freeHoldStartMs.delete(key);
       }
-      if (isPlaying || effectTimeline.hits.length > 0) {
-        wakeLoop();
-      }
+      wakeLoop();
     },
   });
 })();
