@@ -232,7 +232,7 @@ kbd {
 
 .note[aria-pressed="true"] small { color: #ffe4a1; }
 
-/* Dream skin ("静思浮梦") overlay canvas & Dream emerald active disc tint */
+/* Transparent effects overlay canvas (flute keys remain controlled solely by #keys-toggle) */
 .fx-canvas {
   position: absolute;
   inset: 0;
@@ -240,16 +240,6 @@ kbd {
   width: 100%;
   height: 100%;
   pointer-events: none;
-}
-
-:root[data-effect-skin="dream"] .note[aria-pressed="true"] .disc {
-  background: radial-gradient(circle, #5ec9a8 0 52%, #7fe3c4 54% 72%, #c4faea 74% 88%, #7fe3c4 90%);
-  box-shadow: 0 0 18px rgba(127, 227, 196, 0.55), inset 0 0 0 max(1px, .2cqw) rgba(255, 252, 220, 0.65);
-  color: #164d3b;
-}
-
-:root[data-effect-skin="dream"] .note[aria-pressed="true"] small {
-  color: #1f5c47;
 }
 
 .wave {
