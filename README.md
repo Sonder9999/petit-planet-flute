@@ -5,17 +5,18 @@
 ## 功能特性
 
 - **七音竖笛演奏**：支持键盘（`A` `S` `D` `F` `J` `K` `L`）及鼠标/触控滑奏，`R` 键一键回放示例旋律。
-- **JSON / MIDI 自动演奏**：
-  - 内置 11 首与 `better-petit-planet` 同步的竖笛 JSON 曲库，开箱即播。
-  - 支持导入或直接拖入本地 `.json` / `.mid` / `.midi` 乐谱文件；MIDI 解析对齐主项目 `MidiScoreParser` 规则（忽略打击乐通道 9、自动移调至 C 大调、黑键就近吸附、7 键映射与多拍速处理）。
-  - 顶部控制岛提供播放/暂停、停止与动态频谱条；底部控制栏提供曲库选择、导入谱子、进度条拖拽跳转、倍速调节（`0.25x`–`2.00x`）以及实时歌词横幅。
-- **可扩展按键特效皮肤架构**：
-  - 内置 `window.fluteEffects` 皮肤注册表（默认启用「默认波纹」皮肤），自动响应手动演奏与自动演奏的按下/松开事件。
-  - 后续可直接通过 `window.fluteEffects.registerSkin({ id, name, onHit, onRelease })` 接入自定义点击/落键皮肤（如静思浮梦点击特效皮肤等），无需改动演奏核心代码。
-- **背景与 HUD 体验**：
-  - 默认加载《星布谷地》官网动态背景，同时支持自定义图片/视频/网页背景（拖拽导入、缩放、实时模糊）。
-  - Azur 动态壁纸前端入口已在代码与配置中注释保留，按需可随时恢复。
+- **上下分区的悬浮 HUD**：
+  - **顶部控制栏（场景与视图）**：背景来源切换（默认星布谷地 / 自定义背景）、当前背景专属参数（本地背景图、网址、缩放、模糊），右侧集成琴键显隐、主题切换（自动 / 浅色 / 深色）、全屏与隐藏控制栏。
+  - **底部控制栏（曲谱与演奏）**：播放/暂停、停止、频谱条、曲谱选择（向上展开；无曲库时直接触发本地导入）、进度条与时间、倍速调节（`0.25x`–`2.00x`）、导入谱面与按键特效皮肤切换，上方附带实时歌词横幅。
   - 鼠标长时间未悬停在控制栏上时自动淡出隐藏，移动鼠标即可重新呼出。
+- **JSON / MIDI 自动演奏**：
+  - 将 `.json` / `.mid` / `.midi` 乐谱放入 `data/songs/` 即可自动被曲库扫描加载，也支持在网页中点击导入或直接拖入窗口。
+  - MIDI 解析对齐主项目 `MidiScoreParser` 规则（忽略打击乐通道 9、自动移调至 C 大调、黑键就近吸附、7 键映射与多拍速处理）。
+- **可扩展按键特效皮肤架构**：
+  - 内置 `window.fluteEffects` 皮肤注册表（默认启用「默认水波纹」皮肤），自动响应手动演奏与自动演奏的按下/松开事件。
+  - 后续可直接通过 `window.fluteEffects.registerSkin({ id, name, onHit, onRelease })` 接入自定义点击/落键皮肤（如静思浮梦点击特效皮肤等），无需改动演奏核心代码。
+- **配置文件自定义**：
+  - 可复制 `config.example.json` 为 `config.json` 自定义默认背景、主题、演奏倍速、默认特效皮肤与琴键显隐；`config.json` 已加入 `.gitignore`，不会提交到仓库。
 
 ## 快捷键
 
@@ -32,11 +33,12 @@
 ```text
 music_play/
 ├── index.html
+├── config.example.json   # 标准配置模板（复制为 config.json 自定义）
 ├── package.json
 ├── server/
-│   └── index.ts          # ElysiaJS 后端（静态托管 + 曲库/解析/皮肤 API）
+│   └── index.ts          # ElysiaJS 后端（静态托管 + 配置/曲库/解析/皮肤 API）
 ├── data/
-│   └── songs/            # 内置 11 首竖笛 JSON 曲谱
+│   └── songs/            # 本地曲谱目录（支持 .json / .mid / .midi，不提交至 Git）
 ├── assets/
 │   ├── C5.wav ... B5.wav
 │   └── note-bank.js
@@ -50,8 +52,8 @@ music_play/
         ├── score-parser.js   # JSON / MIDI 通用解析器（浏览器 & Bun 双端）
         ├── effects.js        # 可扩展按键特效皮肤注册表
         ├── instrument.js     # Web Audio 竖笛发声引擎
-        ├── auto-player.js    # 自动演奏调度器与 HUD 联动
-        └── app.js            # 背景切换与 HUD 状态管理
+        ├── auto-player.js    # 自动演奏调度器与底部控制栏联动
+        └── app.js            # 背景切换、配置加载与顶部控制栏管理
 ```
 
 ## 本地运行（ElysiaJS + Bun）
@@ -68,7 +70,8 @@ bun run start   # 生产启动，默认监听 http://localhost:3000（支持 POR
 | 路由 | 说明 |
 | --- | --- |
 | `GET /api/health` | 服务健康检查 |
-| `GET /api/songs` | 获取内置曲库列表 |
-| `GET /api/songs/:id` | 获取并解析指定内置曲谱 |
+| `GET /api/config` | 读取合并后的运行时配置（`config.example.json` + 本地 `config.json`） |
+| `GET /api/songs` | 扫描并返回 `data/songs/` 中的曲谱列表 |
+| `GET /api/songs/:id` | 获取并解析指定曲谱（支持 JSON 与 MIDI） |
 | `POST /api/parse` | 解析上传的 `.json` / `.mid` / `.midi` 文件 |
 | `GET /api/skins` | 获取已注册的特效皮肤清单（预留扩展接口） |

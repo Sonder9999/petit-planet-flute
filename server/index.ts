@@ -5,7 +5,44 @@ import "../src/js/score-parser.js";
 
 const ROOT_DIR = resolve(import.meta.dir, "..");
 const SONGS_DIR = join(ROOT_DIR, "data", "songs");
+const CONFIG_EXAMPLE_PATH = join(ROOT_DIR, "config.example.json");
+const CONFIG_LOCAL_PATH = join(ROOT_DIR, "config.json");
 const PORT = Number(process.env.PORT || 3000);
+
+const FALLBACK_CONFIG = {
+  defaultSource: "planet",
+  defaultTheme: "system",
+  defaultSpeed: 1.0,
+  defaultSkin: "default",
+  showKeys: true,
+};
+
+async function readJsonSafe(filePath: string): Promise<Record<string, unknown> | null> {
+  try {
+    const raw = await readFile(filePath, "utf8");
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+async function loadAppConfig() {
+  const base = (await readJsonSafe(CONFIG_EXAMPLE_PATH)) ?? {};
+  const local = (await readJsonSafe(CONFIG_LOCAL_PATH)) ?? {};
+  const merged = { ...FALLBACK_CONFIG, ...base, ...local };
+  return {
+    defaultSource: typeof merged.defaultSource === "string" ? merged.defaultSource : "planet",
+    defaultTheme: typeof merged.defaultTheme === "string" ? merged.defaultTheme : "system",
+    defaultSpeed: typeof merged.defaultSpeed === "number" && Number.isFinite(merged.defaultSpeed)
+      ? Math.min(2.0, Math.max(0.25, merged.defaultSpeed))
+      : 1.0,
+    defaultSkin: typeof merged.defaultSkin === "string" ? merged.defaultSkin : "default",
+    showKeys: typeof merged.showKeys === "boolean" ? merged.showKeys : true,
+    // Hidden feature flag: only enabled when explicitly set to true in config.json
+    enableAzur: merged.enableAzur === true,
+  };
+}
 
 type ScoreParserApi = {
   parseJsonScore: (input: string | object, fileName?: string) => any;
@@ -69,8 +106,14 @@ async function listBuiltInSongs() {
   return songs;
 }
 
-async function loadSongById(id: string) {
-  if (!/^[a-zA-Z0-9._-]+$/.test(id)) return null;
+async function loadSongById(rawId: string) {
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch {
+    return null;
+  }
+  if (!id || id.includes("/") || id.includes("\\") || id.includes("..")) return null;
   const entries = await readdir(SONGS_DIR).catch(() => []);
   const matched = entries.find(name => {
     const ext = extname(name).toLowerCase();
@@ -100,6 +143,7 @@ function resolveStaticPath(reqPath: string) {
 
 const app = new Elysia()
   .get("/api/health", () => ({ ok: true, service: "petit-planet-music-play", runtime: "bun+elysia" }))
+  .get("/api/config", async () => loadAppConfig())
   .get("/api/songs", async () => {
     const songs = await listBuiltInSongs();
     return { songs };

@@ -8,12 +8,14 @@
   const wallpaper = byId("wallpaper");
   const picker = byId("background-picker");
 
-  // HUD root, island & rail
+  // HUD root, top wrap, island & rail
   const hud = byId("hud");
+  const hudTopWrap = byId("hud-top-wrap");
   const hudIsland = hud.querySelector(".hud-island");
   const hudRail = byId("hud-rail");
   const hudActions = byId("hud-actions");
   const hudRestoreBtn = byId("hud-restore-btn");
+  const azurSourceBtn = byId("azur-source-btn");
   const sourceButtons = [...document.querySelectorAll("#source-segments .seg-btn")];
   const islandAzurGroup = byId("island-azur-group");
   const azurPlayOrb = byId("azur-play-orb");
@@ -32,9 +34,9 @@
   const loadingRetry = byId("loading-retry");
   const loadingCancel = byId("loading-cancel");
 
-  // Bottom rail sections
-  const azurRailControls = byId("azur-rail-controls");
-  const customRailControls = byId("custom-rail-controls");
+  // Top bar source-specific sections
+  const azurTopControls = byId("azur-top-controls");
+  const customTopControls = byId("custom-top-controls");
   const azurResetBtn = byId("azur-reset-btn");
 
   // Azur rail widgets
@@ -77,12 +79,21 @@
     return null;
   }
 
-  const sources = new Map(
-    catalog.sources
-      .filter(s => s.id && s.id !== "custom" && validTypes.includes(s.type) && publicUrl(s.url))
-      .map(s => [s.id, s])
-  );
-  const defaultSource = sources.has(catalog.defaultSource) ? catalog.defaultSource : "planet";
+  let sources = new Map();
+  let defaultSource = "planet";
+
+  function refreshSourcesFromCatalog() {
+    sources = new Map(
+      catalog.sources
+        .filter(s => s.id && s.id !== "custom" && validTypes.includes(s.type) && publicUrl(s.url))
+        .map(s => [s.id, s])
+    );
+    defaultSource = sources.has(catalog.defaultSource) ? catalog.defaultSource : "planet";
+    if (azurSourceBtn) {
+      azurSourceBtn.hidden = !sources.has("azur");
+    }
+  }
+  refreshSourcesFromCatalog();
 
   const state = {
     source: defaultSource,
@@ -181,7 +192,7 @@
     scheduleHudIdle(delay);
   }
 
-  for (const bar of [hudIsland, hudRail]) {
+  for (const bar of [hudTopWrap, hudIsland, hudRail].filter(Boolean)) {
     bar.addEventListener("pointerenter", () => {
       pointerOverHud = true;
       clearTimeout(hudIdleTimer);
@@ -277,13 +288,13 @@
 
   // Strictly show only the controls that belong to the active background source.
   function syncControlsForActiveSource() {
-    const isAzur = activeSource === "azur";
+    const isAzur = activeSource === "azur" && sources.has("azur");
     const isCustom = activeSource === "custom";
 
     if (islandAzurGroup) islandAzurGroup.hidden = !isAzur;
-    if (azurRailControls) azurRailControls.hidden = !isAzur;
+    if (azurTopControls) azurTopControls.hidden = !isAzur;
     if (azurResetBtn) azurResetBtn.hidden = !isAzur;
-    customRailControls.hidden = !isCustom;
+    if (customTopControls) customTopControls.hidden = !isCustom;
 
     if (isCustom) {
       const isPage = state.custom?.type === "page";
@@ -314,7 +325,7 @@
 
   hud.addEventListener("click", event => {
     const wrap = event.target.closest(".popover-wrap");
-    if (!wrap) return;
+    if (!wrap || wrap.dataset.empty === "true") return;
     const trigger = event.target.closest(".popover-wrap > button");
     if (!trigger) return;
     const panel = wrap.querySelector(":scope > .dd-menu, :scope > .hud-popover");
@@ -1074,10 +1085,27 @@
   applyFit();
   syncFullscreenState();
 
-  readSetting("scene").then(saved => {
+  Promise.all([
+    window.fluteConfigReady ?? Promise.resolve(window.fluteConfig),
+    readSetting("scene"),
+  ]).then(([config, saved]) => {
+    refreshSourcesFromCatalog();
     if (userMutated) return;
+
+    // Apply config.json / config.example.json defaults first
+    if (config) {
+      if (sources.has(config.defaultSource)) state.source = config.defaultSource;
+      if (validThemes.includes(config.defaultTheme)) state.theme = config.defaultTheme;
+      if (typeof config.showKeys === "boolean") state.keysVisible = config.showKeys;
+    }
+
+    // Then apply persisted user settings from IndexedDB
     if (saved) {
-      if (sources.has(saved.source) || saved.source === "custom") state.source = saved.source;
+      if (sources.has(saved.source) || saved.source === "custom") {
+        state.source = saved.source;
+      } else {
+        state.source = defaultSource;
+      }
       if (validThemes.includes(saved.theme)) state.theme = saved.theme;
       if (typeof saved.keysVisible === "boolean") state.keysVisible = saved.keysVisible;
       if (typeof saved.hudVisible === "boolean") state.hudVisible = saved.hudVisible;
@@ -1099,7 +1127,7 @@
     applyBlur();
     applyFit();
 
-    if (state.source === "azur") {
+    if (state.source === "azur" && sources.has("azur")) {
       loadAzurSource({ silentIfInitial: true });
     } else if (state.source === "custom" && state.custom) {
       renderCustomSource({ persist: false });

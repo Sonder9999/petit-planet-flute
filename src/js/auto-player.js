@@ -7,6 +7,9 @@
   const playBtn = byId("auto-play-btn");
   const stopBtn = byId("auto-stop-btn");
   const eqBars = byId("auto-eq-bars");
+  const songWrap = byId("auto-song-wrap");
+  const songBtn = byId("auto-song-btn");
+  const songChevron = byId("auto-song-chevron");
   const songLabel = byId("auto-song-label");
   const songList = byId("auto-song-list");
   const progressBar = byId("auto-progress");
@@ -235,6 +238,31 @@
   // ==================== Built-in Song Catalog & Local File Import ====================
   function renderSongMenu() {
     if (!songList) return;
+    const hasSongs = songsCatalog.length > 0;
+
+    if (songWrap) songWrap.dataset.empty = String(!hasSongs);
+    if (songChevron) songChevron.hidden = !hasSongs;
+    if (songBtn) {
+      if (hasSongs) {
+        songBtn.setAttribute("aria-haspopup", "listbox");
+        songBtn.title = "选择曲谱或导入 JSON / MIDI";
+      } else {
+        songBtn.removeAttribute("aria-haspopup");
+        songBtn.setAttribute("aria-expanded", "false");
+        songBtn.title = "点击导入本地 JSON / MIDI 曲谱";
+      }
+    }
+
+    if (!timeline) {
+      songLabel.textContent = hasSongs ? "选择曲谱" : "导入曲谱";
+    }
+
+    if (!hasSongs) {
+      songList.hidden = true;
+      songList.replaceChildren();
+      return;
+    }
+
     const frag = document.createDocumentFragment();
 
     const importItem = document.createElement("button");
@@ -244,29 +272,28 @@
     importItem.innerHTML = "<span>+ 导入本地 JSON / MIDI…</span>";
     frag.append(importItem);
 
-    if (songsCatalog.length) {
-      const divider = document.createElement("div");
-      divider.className = "dd-menu-sep";
-      frag.append(divider);
+    const divider = document.createElement("div");
+    divider.className = "dd-menu-sep";
+    frag.append(divider);
 
-      for (const song of songsCatalog) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "dd-item";
-        btn.setAttribute("role", "option");
-        btn.dataset.songId = song.id;
-        const selected = song.id === currentSongId;
-        btn.classList.toggle("active", selected);
-        btn.setAttribute("aria-selected", String(selected));
+    for (const song of songsCatalog) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dd-item";
+      btn.setAttribute("role", "option");
+      btn.dataset.songId = song.id;
+      const selected = song.id === currentSongId;
+      btn.classList.toggle("active", selected);
+      btn.setAttribute("aria-selected", String(selected));
 
-        const nameSpan = document.createElement("span");
-        nameSpan.textContent = song.title;
-        const metaSpan = document.createElement("small");
-        metaSpan.className = "dd-meta";
-        metaSpan.textContent = formatTime(song.totalDurationMs);
-        btn.append(nameSpan, metaSpan);
-        frag.append(btn);
-      }
+      const nameSpan = document.createElement("span");
+      nameSpan.textContent = song.title;
+      const metaSpan = document.createElement("small");
+      metaSpan.className = "dd-meta";
+      const fmt = (song.format || "").toUpperCase();
+      metaSpan.textContent = fmt ? `${fmt} · ${formatTime(song.totalDurationMs)}` : formatTime(song.totalDurationMs);
+      btn.append(nameSpan, metaSpan);
+      frag.append(btn);
     }
 
     songList.replaceChildren(frag);
@@ -360,6 +387,15 @@
     seekTo(Number(progressBar.value));
   });
 
+  if (songBtn) {
+    songBtn.addEventListener("click", () => {
+      // When no built-in songs exist, do not open an empty menu — jump straight to file import
+      if (songsCatalog.length === 0) {
+        scorePicker.click();
+      }
+    });
+  }
+
   songList.addEventListener("click", event => {
     const item = event.target.closest("button.dd-item");
     if (!item) return;
@@ -415,6 +451,17 @@
   syncUiState();
   renderSkinMenu();
   fetchCatalog();
+
+  if (window.fluteConfigReady) {
+    window.fluteConfigReady.then(config => {
+      if (!config) return;
+      if (typeof config.defaultSpeed === "number") setSpeed(config.defaultSpeed);
+      if (config.defaultSkin && window.fluteEffects) {
+        window.fluteEffects.setSkin(config.defaultSkin);
+        renderSkinMenu();
+      }
+    });
+  }
 
   window.fluteAutoPlayer = {
     play: startPlayback,
