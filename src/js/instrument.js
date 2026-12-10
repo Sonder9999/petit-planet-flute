@@ -33,11 +33,26 @@
   class FluteAudio {
     voices = new Set();
     latest = null;
+    rawSamples = new Map();
+
+    fetchRawSample(path, label) {
+      let pending = this.rawSamples.get(path);
+      if (!pending) {
+        pending = fetch(path).then(response => {
+          if (!response.ok) throw new Error("HTTP " + response.status + " (" + label + ")");
+          return response.arrayBuffer();
+        });
+        pending.catch(() => {
+          if (this.rawSamples.get(path) === pending) this.rawSamples.delete(path);
+        });
+        this.rawSamples.set(path, pending);
+      }
+      return pending;
+    }
 
     async loadSample(path, pitch) {
-      const response = await fetch(path);
-      if (!response.ok) throw new Error("HTTP " + response.status + " (" + pitch + ")");
-      return await this.context.decodeAudioData(await response.arrayBuffer());
+      const arrayBuffer = await this.fetchRawSample(path, pitch);
+      return await this.context.decodeAudioData(arrayBuffer.slice(0));
     }
 
     async loadSustain(pitch) {
@@ -50,33 +65,60 @@
       }
     }
 
-    async enable() {
-      if (!this.context) {
-        const AudioContextCtor = window.AudioContext ?? window.webkitAudioContext;
-        this.context = new AudioContextCtor({ latencyHint: "interactive" });
+    initContext() {
+      if (this.context) return;
+      const AudioContextCtor = window.AudioContext ?? window.webkitAudioContext;
+      this.context = new AudioContextCtor({ latencyHint: "interactive" });
 
-        const limiter = this.context.createDynamicsCompressor();
-        limiter.threshold.value = -6;
-        limiter.knee.value = 4;
-        limiter.ratio.value = 7;
-        limiter.attack.value = 0.003;
-        limiter.release.value = 0.084;
-        const master = this.context.createGain();
-        master.gain.value = 0.90;
-        master.connect(limiter).connect(this.context.destination);
-        this.output = master;
+      const limiter = this.context.createDynamicsCompressor();
+      limiter.threshold.value = -6;
+      limiter.knee.value = 4;
+      limiter.ratio.value = 7;
+      limiter.attack.value = 0.003;
+      limiter.release.value = 0.084;
+      const master = this.context.createGain();
+      master.gain.value = 0.90;
+      master.connect(limiter).connect(this.context.destination);
+      this.output = master;
+    }
 
-        this.ready = Promise.all(notes.map(async note => {
+    ensureDecoded() {
+      if (!this.ready) {
+        this.initContext();
+        const decoding = Promise.all(notes.map(async note => {
           [note.buffer, note.sustainBuffer] = await Promise.all([
             this.loadSample("assets/" + note.pitch + ".wav", note.pitch),
             this.loadSustain(note.pitch),
           ]);
         }));
+        decoding.catch(() => {
+          if (this.ready === decoding) this.ready = null;
+        });
+        this.ready = decoding;
       }
+      return this.ready;
+    }
 
+    preload() {
+      if (location.protocol === "file:") return;
+      // Start downloading all 7 short + 7 sustain WAV files immediately on page load
+      for (const note of notes) {
+        this.fetchRawSample("assets/" + note.pitch + ".wav", note.pitch).catch(() => {});
+        this.fetchRawSample("assets/sustain/" + note.pitch + ".wav", note.pitch).catch(() => {});
+      }
+      // Also pre-decode in background if AudioContext can be created before first gesture
+      try {
+        this.ensureDecoded().catch(() => {});
+      } catch {
+        // Browsers that defer AudioContext creation until gesture will still reuse rawSamples
+      }
+    }
+
+    async enable() {
+      const ready = this.ensureDecoded();
       if (!this.activating) {
         const resumed = this.context.state === "running" ? undefined : this.context.resume();
-        this.activating = Promise.all([this.ready, resumed]).finally(() => {
+        this.activating = Promise.all([ready, resumed]).finally(() => {
           this.activating = null;
         });
       }
@@ -193,6 +235,7 @@
   }
 
   const audio = new FluteAudio();
+  audio.preload();
   const keyboard = document.querySelector(".keyboard");
   const message = document.getElementById("hud-toast");
   const noteByButton = new Map(notes.map(note => [note.button, note]));

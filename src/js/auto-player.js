@@ -35,6 +35,7 @@
 
   let songsCatalog = [];
   let staticCatalogMode = false;
+  const preloadedTimelines = new Map(); // songId -> Promise<Timeline>
   let timeline = null;
   let currentSongId = null;
   let currentLocalMidi = null; // { bytes: Uint8Array, fileName: string }
@@ -340,6 +341,39 @@
     return `${parsed.metadata.title}（${parts.join(" · ")}）`;
   }
 
+  async function fetchBuiltInTimeline(id) {
+    let parsed = null;
+    if (!staticCatalogMode) {
+      try {
+        const url = `/api/songs/${encodeURIComponent(id)}?algorithm=${encodeURIComponent(midiAlgorithm)}`;
+        const res = await fetch(url, { cache: "no-cache" });
+        if (res.ok) {
+          parsed = await res.json();
+        }
+      } catch {}
+    }
+    if (!parsed) {
+      parsed = await fetchStaticSong(id);
+      staticCatalogMode = true;
+    }
+    return parsed;
+  }
+
+  function preloadCatalogJsonSongs() {
+    if (location.protocol === "file:") return;
+    for (const song of songsCatalog) {
+      if ((song.format || "").toLowerCase() !== "json") continue;
+      if (preloadedTimelines.has(song.id)) continue;
+      const pending = fetchBuiltInTimeline(song.id);
+      pending.catch(() => {
+        if (preloadedTimelines.get(song.id) === pending) {
+          preloadedTimelines.delete(song.id);
+        }
+      });
+      preloadedTimelines.set(song.id, pending);
+    }
+  }
+
   async function fetchCatalog() {
     if (location.protocol === "file:") {
       renderSongMenu();
@@ -353,6 +387,7 @@
       staticCatalogMode = false;
       songsCatalog = data.songs;
       renderSongMenu();
+      preloadCatalogJsonSongs();
       return;
     } catch {}
 
@@ -363,6 +398,7 @@
       staticCatalogMode = true;
       songsCatalog = Array.isArray(data?.songs) ? data.songs : [];
       renderSongMenu();
+      preloadCatalogJsonSongs();
     } catch {
       renderSongMenu();
     }
@@ -386,19 +422,20 @@
 
   async function loadBuiltInSong(id, { preservePositionMs = null, resumePlayback = false } = {}) {
     try {
-      let parsed = null;
-      if (!staticCatalogMode) {
-        try {
-          const url = `/api/songs/${encodeURIComponent(id)}?algorithm=${encodeURIComponent(midiAlgorithm)}`;
-          const res = await fetch(url, { cache: "no-cache" });
-          if (res.ok) {
-            parsed = await res.json();
-          }
-        } catch {}
-      }
-      if (!parsed) {
-        parsed = await fetchStaticSong(id);
-        staticCatalogMode = true;
+      const entry = songsCatalog.find(song => song.id === id);
+      const isJson = !entry || (entry.format || "").toLowerCase() === "json";
+      let parsed;
+      if (isJson && preloadedTimelines.has(id)) {
+        parsed = await preloadedTimelines.get(id);
+      } else {
+        const pending = fetchBuiltInTimeline(id);
+        if (isJson) {
+          pending.catch(() => {
+            if (preloadedTimelines.get(id) === pending) preloadedTimelines.delete(id);
+          });
+          preloadedTimelines.set(id, pending);
+        }
+        parsed = await pending;
       }
       currentLocalMidi = null;
       setTimeline(parsed, id);
