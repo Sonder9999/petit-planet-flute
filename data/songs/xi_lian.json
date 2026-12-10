@@ -1,0 +1,3519 @@
+{
+  "metadata": {
+    "title": "昔涟",
+    "artist": "HOYO-MiX",
+    "bpm": 68.0,
+    "time_signature": "4/4",
+    "instrument": "recorder",
+    "key": "C",
+    "version": "1.0.0"
+  },
+  "key_mapping": {
+    "1": "A",
+    "2": "S",
+    "3": "D",
+    "4": "F",
+    "5": "J",
+    "6": "K",
+    "7": "L",
+    "do": "A",
+    "re": "S",
+    "mi": "D",
+    "fa": "F",
+    "so": "J",
+    "la": "K",
+    "ti": "L"
+  },
+  "sequence": [
+    {
+      "time_ms": 0,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 1,
+      "beat": 1.0,
+      "lyric": "Intro"
+    },
+    {
+      "time_ms": 221,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 1,
+      "beat": 1.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 882,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 1,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 1103,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 1,
+      "beat": 2.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 1765,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 1,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 1985,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 1,
+      "beat": 3.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 3529,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 2,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 3750,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 2,
+      "beat": 1.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 4412,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 2,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 4632,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 2,
+      "beat": 2.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 5074,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 2,
+      "beat": 2.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 5294,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 2,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 5515,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 2,
+      "beat": 3.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 7059,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 3,
+      "beat": 1.0,
+      "lyric": "曾"
+    },
+    {
+      "time_ms": 7500,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 3,
+      "beat": 1.5,
+      "lyric": "许"
+    },
+    {
+      "time_ms": 7721,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 3,
+      "beat": 1.75,
+      "lyric": "下"
+    },
+    {
+      "time_ms": 8382,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 3,
+      "beat": 2.5,
+      "lyric": "心"
+    },
+    {
+      "time_ms": 8603,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 3,
+      "beat": 2.75,
+      "lyric": "愿"
+    },
+    {
+      "time_ms": 10147,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 3,
+      "beat": 4.5,
+      "lyric": "等"
+    },
+    {
+      "time_ms": 10368,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 3,
+      "beat": 4.75,
+      "lyric": "待"
+    },
+    {
+      "time_ms": 10588,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 4,
+      "beat": 1.0,
+      "lyric": "你"
+    },
+    {
+      "time_ms": 11912,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 4,
+      "beat": 2.5,
+      "lyric": "的"
+    },
+    {
+      "time_ms": 12132,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 4,
+      "beat": 2.75,
+      "lyric": "出"
+    },
+    {
+      "time_ms": 12353,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 4,
+      "beat": 3.0,
+      "lyric": "现."
+    },
+    {
+      "time_ms": 14118,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 5,
+      "beat": 1.0,
+      "lyric": "褪"
+    },
+    {
+      "time_ms": 14559,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 5,
+      "beat": 1.5,
+      "lyric": "色"
+    },
+    {
+      "time_ms": 14779,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 5,
+      "beat": 1.75,
+      "lyric": "的"
+    },
+    {
+      "time_ms": 15441,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 5,
+      "beat": 2.5,
+      "lyric": "秋"
+    },
+    {
+      "time_ms": 15882,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 5,
+      "beat": 3.0,
+      "lyric": "千"
+    },
+    {
+      "time_ms": 16324,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 5,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 17206,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 5,
+      "beat": 4.5,
+      "lyric": "有"
+    },
+    {
+      "time_ms": 17426,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 5,
+      "beat": 4.75,
+      "lyric": "本"
+    },
+    {
+      "time_ms": 17647,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 6,
+      "beat": 1.0,
+      "lyric": "书"
+    },
+    {
+      "time_ms": 18971,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 6,
+      "beat": 2.5,
+      "lyric": "会"
+    },
+    {
+      "time_ms": 19412,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 6,
+      "beat": 3.0,
+      "lyric": "纪"
+    },
+    {
+      "time_ms": 19522,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 6,
+      "beat": 3.125,
+      "lyric": null
+    },
+    {
+      "time_ms": 20074,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 6,
+      "beat": 3.75,
+      "lyric": "念."
+    },
+    {
+      "time_ms": 20294,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 6,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 21176,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 7,
+      "beat": 1.0,
+      "lyric": "我"
+    },
+    {
+      "time_ms": 21618,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 7,
+      "beat": 1.5,
+      "lyric": "循"
+    },
+    {
+      "time_ms": 21838,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 7,
+      "beat": 1.75,
+      "lyric": "着"
+    },
+    {
+      "time_ms": 22500,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 7,
+      "beat": 2.5,
+      "lyric": "时"
+    },
+    {
+      "time_ms": 22721,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 7,
+      "beat": 2.75,
+      "lyric": "间"
+    },
+    {
+      "time_ms": 24265,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 7,
+      "beat": 4.5,
+      "lyric": "捡"
+    },
+    {
+      "time_ms": 24485,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 7,
+      "beat": 4.75,
+      "lyric": "起"
+    },
+    {
+      "time_ms": 24706,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 8,
+      "beat": 1.0,
+      "lyric": "梦"
+    },
+    {
+      "time_ms": 25809,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 8,
+      "beat": 2.25,
+      "lyric": "的"
+    },
+    {
+      "time_ms": 26029,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 8,
+      "beat": 2.5,
+      "lyric": "照"
+    },
+    {
+      "time_ms": 26250,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 8,
+      "beat": 2.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 26471,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 8,
+      "beat": 3.0,
+      "lyric": "片"
+    },
+    {
+      "time_ms": 27353,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 8,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 28235,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 9,
+      "beat": 1.0,
+      "lyric": "童"
+    },
+    {
+      "time_ms": 28676,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 9,
+      "beat": 1.5,
+      "lyric": "话"
+    },
+    {
+      "time_ms": 28897,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 9,
+      "beat": 1.75,
+      "lyric": "还"
+    },
+    {
+      "time_ms": 29559,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 9,
+      "beat": 2.5,
+      "lyric": "没"
+    },
+    {
+      "time_ms": 29779,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 9,
+      "beat": 2.75,
+      "lyric": "有"
+    },
+    {
+      "time_ms": 30441,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 9,
+      "beat": 3.5,
+      "lyric": "兑"
+    },
+    {
+      "time_ms": 30662,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 9,
+      "beat": 3.75,
+      "lyric": "现"
+    },
+    {
+      "time_ms": 31324,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 9,
+      "beat": 4.5,
+      "lyric": "却"
+    },
+    {
+      "time_ms": 31765,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 10,
+      "beat": 1.0,
+      "lyric": "需"
+    },
+    {
+      "time_ms": 32426,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 10,
+      "beat": 1.75,
+      "lyric": "要"
+    },
+    {
+      "time_ms": 32647,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 10,
+      "beat": 2.0,
+      "lyric": "说"
+    },
+    {
+      "time_ms": 33088,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 10,
+      "beat": 2.5,
+      "lyric": "再"
+    },
+    {
+      "time_ms": 33529,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 10,
+      "beat": 3.0,
+      "lyric": "见."
+    },
+    {
+      "time_ms": 37059,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 12,
+      "beat": 1.0,
+      "lyric": "如"
+    },
+    {
+      "time_ms": 37500,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 12,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 38603,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 12,
+      "beat": 2.75,
+      "lyric": "果"
+    },
+    {
+      "time_ms": 38713,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 12,
+      "beat": 2.875,
+      "lyric": "有"
+    },
+    {
+      "time_ms": 38824,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 12,
+      "beat": 3.0,
+      "lyric": "一"
+    },
+    {
+      "time_ms": 39265,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 12,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 39706,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 12,
+      "beat": 4.0,
+      "lyric": "天"
+    },
+    {
+      "time_ms": 40368,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 12,
+      "beat": 4.75,
+      "lyric": "岁"
+    },
+    {
+      "time_ms": 40588,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 13,
+      "beat": 1.0,
+      "lyric": "月"
+    },
+    {
+      "time_ms": 41029,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 13,
+      "beat": 1.5,
+      "lyric": "晕"
+    },
+    {
+      "time_ms": 41250,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 13,
+      "beat": 1.75,
+      "lyric": "开"
+    },
+    {
+      "time_ms": 41912,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 13,
+      "beat": 2.5,
+      "lyric": "书"
+    },
+    {
+      "time_ms": 42132,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 13,
+      "beat": 2.75,
+      "lyric": "页"
+    },
+    {
+      "time_ms": 43235,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 13,
+      "beat": 4.0,
+      "lyric": "请"
+    },
+    {
+      "time_ms": 43529,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 13,
+      "beat": 4.333,
+      "lyric": "把"
+    },
+    {
+      "time_ms": 43824,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 13,
+      "beat": 4.667,
+      "lyric": "我"
+    },
+    {
+      "time_ms": 44118,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 14,
+      "beat": 1.0,
+      "lyric": "模"
+    },
+    {
+      "time_ms": 44559,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 14,
+      "beat": 1.5,
+      "lyric": "糊"
+    },
+    {
+      "time_ms": 44779,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 14,
+      "beat": 1.75,
+      "lyric": "的"
+    },
+    {
+      "time_ms": 45441,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 14,
+      "beat": 2.5,
+      "lyric": "字"
+    },
+    {
+      "time_ms": 45662,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 14,
+      "beat": 2.75,
+      "lyric": "迹"
+    },
+    {
+      "time_ms": 46324,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 14,
+      "beat": 3.5,
+      "lyric": "当"
+    },
+    {
+      "time_ms": 46544,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 14,
+      "beat": 3.75,
+      "lyric": "作"
+    },
+    {
+      "time_ms": 47426,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 14,
+      "beat": 4.75,
+      "lyric": "笑"
+    },
+    {
+      "time_ms": 47647,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 15,
+      "beat": 1.0,
+      "lyric": "脸."
+    },
+    {
+      "time_ms": 50294,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 15,
+      "beat": 4.0,
+      "lyric": "很"
+    },
+    {
+      "time_ms": 50515,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 15,
+      "beat": 4.25,
+      "lyric": "久"
+    },
+    {
+      "time_ms": 51176,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 16,
+      "beat": 1.0,
+      "lyric": "前"
+    },
+    {
+      "time_ms": 52500,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 16,
+      "beat": 2.5,
+      "lyric": "想"
+    },
+    {
+      "time_ms": 52721,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 16,
+      "beat": 2.75,
+      "lyric": "象"
+    },
+    {
+      "time_ms": 53382,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 16,
+      "beat": 3.5,
+      "lyric": "今"
+    },
+    {
+      "time_ms": 53603,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 16,
+      "beat": 3.75,
+      "lyric": "天"
+    },
+    {
+      "time_ms": 54265,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 16,
+      "beat": 4.5,
+      "lyric": "画"
+    },
+    {
+      "time_ms": 54485,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 16,
+      "beat": 4.75,
+      "lyric": "面"
+    },
+    {
+      "time_ms": 55588,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 17,
+      "beat": 2.0,
+      "lyric": "哭"
+    },
+    {
+      "time_ms": 56029,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 17,
+      "beat": 2.5,
+      "lyric": "着"
+    },
+    {
+      "time_ms": 56250,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 17,
+      "beat": 2.75,
+      "lyric": "笑"
+    },
+    {
+      "time_ms": 56912,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 17,
+      "beat": 3.5,
+      "lyric": "着"
+    },
+    {
+      "time_ms": 57132,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 17,
+      "beat": 3.75,
+      "lyric": "告"
+    },
+    {
+      "time_ms": 57794,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 17,
+      "beat": 4.5,
+      "lyric": "别"
+    },
+    {
+      "time_ms": 58015,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 17,
+      "beat": 4.75,
+      "lyric": "陌"
+    },
+    {
+      "time_ms": 58456,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 18,
+      "beat": 1.25,
+      "lyric": "生"
+    },
+    {
+      "time_ms": 58676,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 18,
+      "beat": 1.5,
+      "lyric": "的"
+    },
+    {
+      "time_ms": 58897,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 18,
+      "beat": 1.75,
+      "lyric": "情"
+    },
+    {
+      "time_ms": 59118,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 18,
+      "beat": 2.0,
+      "lyric": "节"
+    },
+    {
+      "time_ms": 59559,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 18,
+      "beat": 2.5,
+      "lyric": "熟"
+    },
+    {
+      "time_ms": 59779,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 18,
+      "beat": 2.75,
+      "lyric": "悉"
+    },
+    {
+      "time_ms": 60000,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 18,
+      "beat": 3.0,
+      "lyric": "的"
+    },
+    {
+      "time_ms": 60221,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 18,
+      "beat": 3.25,
+      "lyric": "侧"
+    },
+    {
+      "time_ms": 60441,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 18,
+      "beat": 3.5,
+      "lyric": "脸"
+    },
+    {
+      "time_ms": 60662,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 18,
+      "beat": 3.75,
+      "lyric": "都"
+    },
+    {
+      "time_ms": 60882,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 18,
+      "beat": 4.0,
+      "lyric": "重"
+    },
+    {
+      "time_ms": 61103,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 18,
+      "beat": 4.25,
+      "lyric": "叠"
+    },
+    {
+      "time_ms": 61765,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 19,
+      "beat": 1.0,
+      "lyric": "oh~"
+    },
+    {
+      "time_ms": 62868,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 19,
+      "beat": 2.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 63088,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 19,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 63309,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 19,
+      "beat": 2.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 63529,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 19,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 63750,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 19,
+      "beat": 3.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 64412,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 19,
+      "beat": 4.0,
+      "lyric": "出"
+    },
+    {
+      "time_ms": 64632,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 19,
+      "beat": 4.25,
+      "lyric": "发"
+    },
+    {
+      "time_ms": 65294,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 20,
+      "beat": 1.0,
+      "lyric": "前"
+    },
+    {
+      "time_ms": 66618,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 20,
+      "beat": 2.5,
+      "lyric": "无"
+    },
+    {
+      "time_ms": 66838,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 20,
+      "beat": 2.75,
+      "lyric": "数"
+    },
+    {
+      "time_ms": 67500,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 20,
+      "beat": 3.5,
+      "lyric": "星"
+    },
+    {
+      "time_ms": 67721,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 20,
+      "beat": 3.75,
+      "lyric": "光"
+    },
+    {
+      "time_ms": 68382,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 20,
+      "beat": 4.5,
+      "lyric": "缱"
+    },
+    {
+      "time_ms": 68603,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 20,
+      "beat": 4.75,
+      "lyric": "绻"
+    },
+    {
+      "time_ms": 69706,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 21,
+      "beat": 2.0,
+      "lyric": "有"
+    },
+    {
+      "time_ms": 70147,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 21,
+      "beat": 2.5,
+      "lyric": "回"
+    },
+    {
+      "time_ms": 70588,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 21,
+      "beat": 3.0,
+      "lyric": "忆"
+    },
+    {
+      "time_ms": 71029,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 21,
+      "beat": 3.5,
+      "lyric": "落"
+    },
+    {
+      "time_ms": 71250,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 21,
+      "beat": 3.75,
+      "lyric": "在"
+    },
+    {
+      "time_ms": 71912,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 21,
+      "beat": 4.5,
+      "lyric": "指"
+    },
+    {
+      "time_ms": 72132,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 21,
+      "beat": 4.75,
+      "lyric": "尖"
+    },
+    {
+      "time_ms": 75441,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 22,
+      "beat": 4.5,
+      "lyric": "当"
+    },
+    {
+      "time_ms": 75662,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 22,
+      "beat": 4.75,
+      "lyric": "世"
+    },
+    {
+      "time_ms": 75882,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 23,
+      "beat": 1.0,
+      "lyric": "界"
+    },
+    {
+      "time_ms": 76103,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 23,
+      "beat": 1.25,
+      "lyric": "向"
+    },
+    {
+      "time_ms": 76324,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 23,
+      "beat": 1.5,
+      "lyric": "前"
+    },
+    {
+      "time_ms": 77206,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 23,
+      "beat": 2.5,
+      "lyric": "我"
+    },
+    {
+      "time_ms": 77426,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 23,
+      "beat": 2.75,
+      "lyric": "会"
+    },
+    {
+      "time_ms": 77647,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 23,
+      "beat": 3.0,
+      "lyric": "在"
+    },
+    {
+      "time_ms": 77868,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 23,
+      "beat": 3.25,
+      "lyric": "原"
+    },
+    {
+      "time_ms": 78088,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 23,
+      "beat": 3.5,
+      "lyric": "地"
+    },
+    {
+      "time_ms": 78971,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 23,
+      "beat": 4.5,
+      "lyric": "流"
+    },
+    {
+      "time_ms": 79191,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 23,
+      "beat": 4.75,
+      "lyric": "连."
+    },
+    {
+      "time_ms": 79412,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 24,
+      "beat": 1.0,
+      "lyric": "Interlude"
+    },
+    {
+      "time_ms": 79853,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 24,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 80074,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 24,
+      "beat": 1.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 80515,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 24,
+      "beat": 2.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 80956,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 24,
+      "beat": 2.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 81397,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 24,
+      "beat": 3.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 81618,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 24,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 81838,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 24,
+      "beat": 3.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 82059,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 24,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 82279,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 24,
+      "beat": 4.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 82941,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 25,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 83382,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 25,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 83603,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 25,
+      "beat": 1.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 84044,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 25,
+      "beat": 2.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 84485,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 25,
+      "beat": 2.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 84926,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 25,
+      "beat": 3.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 85147,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 25,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 85368,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 25,
+      "beat": 3.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 85588,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 25,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 85809,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 25,
+      "beat": 4.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 86471,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 26,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 86912,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 26,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 87132,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 26,
+      "beat": 1.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 87574,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 26,
+      "beat": 2.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 88015,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 26,
+      "beat": 2.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 88456,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 26,
+      "beat": 3.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 88676,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 26,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 88897,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 26,
+      "beat": 3.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 89118,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 26,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 89338,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 26,
+      "beat": 4.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 90000,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 27,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 90441,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 27,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 90662,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 27,
+      "beat": 1.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 91103,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 27,
+      "beat": 2.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 91544,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 27,
+      "beat": 2.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 91985,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 27,
+      "beat": 3.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 92206,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 27,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 92426,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 27,
+      "beat": 3.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 92647,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 27,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 92868,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 27,
+      "beat": 4.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 93971,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 28,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 94191,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 28,
+      "beat": 1.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 94853,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 28,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 95074,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 28,
+      "beat": 2.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 95515,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 28,
+      "beat": 3.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 95735,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 28,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 95956,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 28,
+      "beat": 3.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 96618,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 28,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 97279,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 29,
+      "beat": 1.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 97500,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 29,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 98162,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 29,
+      "beat": 2.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 98382,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 29,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 99044,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 29,
+      "beat": 3.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 99265,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 29,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 99485,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 29,
+      "beat": 3.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 100147,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 29,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 100588,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 30,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 102353,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 30,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 103897,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 30,
+      "beat": 4.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 104007,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 30,
+      "beat": 4.875,
+      "lyric": null
+    },
+    {
+      "time_ms": 104118,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 31,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 110294,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 32,
+      "beat": 4.0,
+      "lyric": "当"
+    },
+    {
+      "time_ms": 110735,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 32,
+      "beat": 4.5,
+      "lyric": "漪"
+    },
+    {
+      "time_ms": 111176,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 33,
+      "beat": 1.0,
+      "lyric": "涟"
+    },
+    {
+      "time_ms": 112500,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 33,
+      "beat": 2.5,
+      "lyric": "一"
+    },
+    {
+      "time_ms": 112721,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 33,
+      "beat": 2.75,
+      "lyric": "滴"
+    },
+    {
+      "time_ms": 113382,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 33,
+      "beat": 3.5,
+      "lyric": "一"
+    },
+    {
+      "time_ms": 113603,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 33,
+      "beat": 3.75,
+      "lyric": "点"
+    },
+    {
+      "time_ms": 114265,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 33,
+      "beat": 4.5,
+      "lyric": "出"
+    },
+    {
+      "time_ms": 114485,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 33,
+      "beat": 4.75,
+      "lyric": "现"
+    },
+    {
+      "time_ms": 115588,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 34,
+      "beat": 2.0,
+      "lyric": "轻"
+    },
+    {
+      "time_ms": 116029,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 34,
+      "beat": 2.5,
+      "lyric": "轻"
+    },
+    {
+      "time_ms": 116250,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 34,
+      "beat": 2.75,
+      "lyric": "去"
+    },
+    {
+      "time_ms": 116912,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 34,
+      "beat": 3.5,
+      "lyric": "向"
+    },
+    {
+      "time_ms": 117132,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 34,
+      "beat": 3.75,
+      "lyric": "天"
+    },
+    {
+      "time_ms": 117794,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 34,
+      "beat": 4.5,
+      "lyric": "边"
+    },
+    {
+      "time_ms": 118015,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 34,
+      "beat": 4.75,
+      "lyric": "不"
+    },
+    {
+      "time_ms": 118456,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 35,
+      "beat": 1.25,
+      "lyric": "管"
+    },
+    {
+      "time_ms": 118676,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 35,
+      "beat": 1.5,
+      "lyric": "多"
+    },
+    {
+      "time_ms": 118897,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 35,
+      "beat": 1.75,
+      "lyric": "遥"
+    },
+    {
+      "time_ms": 119118,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 35,
+      "beat": 2.0,
+      "lyric": "远"
+    },
+    {
+      "time_ms": 119559,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 35,
+      "beat": 2.5,
+      "lyric": "都"
+    },
+    {
+      "time_ms": 119779,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 35,
+      "beat": 2.75,
+      "lyric": "是"
+    },
+    {
+      "time_ms": 120000,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 35,
+      "beat": 3.0,
+      "lyric": "追"
+    },
+    {
+      "time_ms": 120221,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 35,
+      "beat": 3.25,
+      "lyric": "不"
+    },
+    {
+      "time_ms": 120441,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 35,
+      "beat": 3.5,
+      "lyric": "上"
+    },
+    {
+      "time_ms": 120662,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 35,
+      "beat": 3.75,
+      "lyric": "的"
+    },
+    {
+      "time_ms": 120882,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 35,
+      "beat": 4.0,
+      "lyric": "思"
+    },
+    {
+      "time_ms": 121103,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 35,
+      "beat": 4.25,
+      "lyric": "念"
+    },
+    {
+      "time_ms": 121765,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 36,
+      "beat": 1.0,
+      "lyric": "oh~"
+    },
+    {
+      "time_ms": 122868,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 36,
+      "beat": 2.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 123088,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 36,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 123309,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 36,
+      "beat": 2.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 123529,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 36,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 123750,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 36,
+      "beat": 3.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 124412,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 36,
+      "beat": 4.0,
+      "lyric": "会"
+    },
+    {
+      "time_ms": 124632,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 36,
+      "beat": 4.25,
+      "lyric": "不"
+    },
+    {
+      "time_ms": 125294,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 37,
+      "beat": 1.0,
+      "lyric": "会"
+    },
+    {
+      "time_ms": 126618,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 37,
+      "beat": 2.5,
+      "lyric": "可"
+    },
+    {
+      "time_ms": 126838,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 37,
+      "beat": 2.75,
+      "lyric": "能"
+    },
+    {
+      "time_ms": 127500,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 37,
+      "beat": 3.5,
+      "lyric": "还"
+    },
+    {
+      "time_ms": 127721,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 37,
+      "beat": 3.75,
+      "lyric": "能"
+    },
+    {
+      "time_ms": 128382,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 37,
+      "beat": 4.5,
+      "lyric": "相"
+    },
+    {
+      "time_ms": 128603,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 37,
+      "beat": 4.75,
+      "lyric": "见"
+    },
+    {
+      "time_ms": 129706,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 38,
+      "beat": 2.0,
+      "lyric": "再"
+    },
+    {
+      "time_ms": 130147,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 38,
+      "beat": 2.5,
+      "lyric": "回"
+    },
+    {
+      "time_ms": 130368,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 38,
+      "beat": 2.75,
+      "lyric": "头"
+    },
+    {
+      "time_ms": 131029,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 38,
+      "beat": 3.5,
+      "lyric": "只"
+    },
+    {
+      "time_ms": 131250,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 38,
+      "beat": 3.75,
+      "lyric": "看"
+    },
+    {
+      "time_ms": 131912,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 38,
+      "beat": 4.5,
+      "lyric": "一"
+    },
+    {
+      "time_ms": 132353,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 39,
+      "beat": 1.0,
+      "lyric": "眼."
+    },
+    {
+      "time_ms": 138529,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 40,
+      "beat": 4.0,
+      "lyric": "当"
+    },
+    {
+      "time_ms": 138750,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 40,
+      "beat": 4.25,
+      "lyric": "漪"
+    },
+    {
+      "time_ms": 139412,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 41,
+      "beat": 1.0,
+      "lyric": "涟"
+    },
+    {
+      "time_ms": 140735,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 41,
+      "beat": 2.5,
+      "lyric": "消"
+    },
+    {
+      "time_ms": 140956,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 41,
+      "beat": 2.75,
+      "lyric": "散"
+    },
+    {
+      "time_ms": 141618,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 41,
+      "beat": 3.5,
+      "lyric": "万"
+    },
+    {
+      "time_ms": 141838,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 41,
+      "beat": 3.75,
+      "lyric": "千"
+    },
+    {
+      "time_ms": 142500,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 41,
+      "beat": 4.5,
+      "lyric": "不"
+    },
+    {
+      "time_ms": 142721,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 41,
+      "beat": 4.75,
+      "lyric": "见"
+    },
+    {
+      "time_ms": 143824,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 42,
+      "beat": 2.0,
+      "lyric": "永"
+    },
+    {
+      "time_ms": 144265,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 42,
+      "beat": 2.5,
+      "lyric": "恒"
+    },
+    {
+      "time_ms": 144485,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 42,
+      "beat": 2.75,
+      "lyric": "和"
+    },
+    {
+      "time_ms": 145147,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 42,
+      "beat": 3.5,
+      "lyric": "瞬"
+    },
+    {
+      "time_ms": 145368,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 42,
+      "beat": 3.75,
+      "lyric": "间"
+    },
+    {
+      "time_ms": 146029,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 42,
+      "beat": 4.5,
+      "lyric": "都"
+    },
+    {
+      "time_ms": 146250,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 42,
+      "beat": 4.75,
+      "lyric": "被"
+    },
+    {
+      "time_ms": 146691,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 43,
+      "beat": 1.25,
+      "lyric": "爱"
+    },
+    {
+      "time_ms": 146912,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 43,
+      "beat": 1.5,
+      "lyric": "意"
+    },
+    {
+      "time_ms": 147132,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 43,
+      "beat": 1.75,
+      "lyric": "成"
+    },
+    {
+      "time_ms": 147353,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 43,
+      "beat": 2.0,
+      "lyric": "全"
+    },
+    {
+      "time_ms": 147794,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 43,
+      "beat": 2.5,
+      "lyric": "我"
+    },
+    {
+      "time_ms": 148015,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 43,
+      "beat": 2.75,
+      "lyric": "的"
+    },
+    {
+      "time_ms": 148235,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 43,
+      "beat": 3.0,
+      "lyric": "明"
+    },
+    {
+      "time_ms": 148456,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 43,
+      "beat": 3.25,
+      "lyric": "天"
+    },
+    {
+      "time_ms": 148676,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 43,
+      "beat": 3.5,
+      "lyric": "叫"
+    },
+    {
+      "time_ms": 148897,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 43,
+      "beat": 3.75,
+      "lyric": "做"
+    },
+    {
+      "time_ms": 149118,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 43,
+      "beat": 4.0,
+      "lyric": "昨"
+    },
+    {
+      "time_ms": 149338,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 43,
+      "beat": 4.25,
+      "lyric": "天"
+    },
+    {
+      "time_ms": 150000,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 44,
+      "beat": 1.0,
+      "lyric": "Hoo~"
+    },
+    {
+      "time_ms": 151103,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 44,
+      "beat": 2.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 151324,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 44,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 151544,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 44,
+      "beat": 2.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 151765,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 44,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 151985,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 44,
+      "beat": 3.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 152647,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 44,
+      "beat": 4.0,
+      "lyric": "要"
+    },
+    {
+      "time_ms": 152868,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 44,
+      "beat": 4.25,
+      "lyric": "相"
+    },
+    {
+      "time_ms": 153529,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 45,
+      "beat": 1.0,
+      "lyric": "信"
+    },
+    {
+      "time_ms": 154853,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 45,
+      "beat": 2.5,
+      "lyric": "浪"
+    },
+    {
+      "time_ms": 155074,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 45,
+      "beat": 2.75,
+      "lyric": "漫"
+    },
+    {
+      "time_ms": 155735,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 45,
+      "beat": 3.5,
+      "lyric": "一"
+    },
+    {
+      "time_ms": 155956,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 45,
+      "beat": 3.75,
+      "lyric": "如"
+    },
+    {
+      "time_ms": 156618,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 45,
+      "beat": 4.5,
+      "lyric": "初"
+    },
+    {
+      "time_ms": 156838,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 45,
+      "beat": 4.75,
+      "lyric": "见"
+    },
+    {
+      "time_ms": 157941,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 46,
+      "beat": 2.0,
+      "lyric": "请"
+    },
+    {
+      "time_ms": 158382,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 46,
+      "beat": 2.5,
+      "lyric": "笑"
+    },
+    {
+      "time_ms": 158603,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 46,
+      "beat": 2.75,
+      "lyric": "着"
+    },
+    {
+      "time_ms": 159265,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 46,
+      "beat": 3.5,
+      "lyric": "向"
+    },
+    {
+      "time_ms": 159485,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 46,
+      "beat": 3.75,
+      "lyric": "我"
+    },
+    {
+      "time_ms": 160147,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 46,
+      "beat": 4.5,
+      "lyric": "道"
+    },
+    {
+      "time_ms": 160368,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 46,
+      "beat": 4.75,
+      "lyric": "别."
+    },
+    {
+      "time_ms": 163676,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 47,
+      "beat": 4.5,
+      "lyric": "最"
+    },
+    {
+      "time_ms": 163897,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 47,
+      "beat": 4.75,
+      "lyric": "后"
+    },
+    {
+      "time_ms": 164118,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 48,
+      "beat": 1.0,
+      "lyric": "这"
+    },
+    {
+      "time_ms": 164338,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 48,
+      "beat": 1.25,
+      "lyric": "一"
+    },
+    {
+      "time_ms": 165441,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 48,
+      "beat": 2.5,
+      "lyric": "就"
+    },
+    {
+      "time_ms": 165662,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 48,
+      "beat": 2.75,
+      "lyric": "让"
+    },
+    {
+      "time_ms": 165882,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 48,
+      "beat": 3.0,
+      "lyric": "它"
+    },
+    {
+      "time_ms": 166103,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 48,
+      "beat": 3.25,
+      "lyric": "无"
+    },
+    {
+      "time_ms": 166324,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 48,
+      "beat": 3.5,
+      "lyric": "言."
+    },
+    {
+      "time_ms": 170735,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 49,
+      "beat": 4.5,
+      "lyric": "我"
+    },
+    {
+      "time_ms": 170956,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 49,
+      "beat": 4.75,
+      "lyric": "会"
+    },
+    {
+      "time_ms": 171176,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 50,
+      "beat": 1.0,
+      "lyric": "在"
+    },
+    {
+      "time_ms": 171397,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 50,
+      "beat": 1.25,
+      "lyric": "扉"
+    },
+    {
+      "time_ms": 171618,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 50,
+      "beat": 1.5,
+      "lyric": "页"
+    },
+    {
+      "time_ms": 172500,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 50,
+      "beat": 2.5,
+      "lyric": "等"
+    },
+    {
+      "time_ms": 172721,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 50,
+      "beat": 2.75,
+      "lyric": "待"
+    },
+    {
+      "time_ms": 172941,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 50,
+      "beat": 3.0,
+      "lyric": "你"
+    },
+    {
+      "time_ms": 173162,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 50,
+      "beat": 3.25,
+      "lyric": "续"
+    },
+    {
+      "time_ms": 173382,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 50,
+      "beat": 3.5,
+      "lyric": "写"
+    },
+    {
+      "time_ms": 174265,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 50,
+      "beat": 4.5,
+      "lyric": "起"
+    },
+    {
+      "time_ms": 174485,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 50,
+      "beat": 4.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 174926,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 51,
+      "beat": 1.25,
+      "lyric": "点."
+    },
+    {
+      "time_ms": 175147,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 51,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 175368,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 51,
+      "beat": 1.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 175588,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 51,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 175809,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 51,
+      "beat": 2.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 176250,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 51,
+      "beat": 2.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 176471,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 51,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 176691,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 51,
+      "beat": 3.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 178235,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 52,
+      "beat": 1.0,
+      "lyric": "Outro"
+    },
+    {
+      "time_ms": 178456,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 52,
+      "beat": 1.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 179118,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 52,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 179338,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 52,
+      "beat": 2.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 179779,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 52,
+      "beat": 2.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 180000,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 52,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 180221,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 52,
+      "beat": 3.25,
+      "lyric": null
+    },
+    {
+      "time_ms": 180331,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 52,
+      "beat": 3.375,
+      "lyric": null
+    }
+  ]
+}

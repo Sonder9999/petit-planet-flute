@@ -1,0 +1,14 @@
+{
+  "name": "petit-planet-music-play",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "星布谷地竖笛网页演奏器（支持 JSON / MIDI 自动演奏与 ElysiaJS 后端）",
+  "scripts": {
+    "dev": "bun --watch server/index.ts",
+    "start": "bun server/index.ts"
+  },
+  "dependencies": {
+    "elysia": "^1.2.0"
+  }
+}

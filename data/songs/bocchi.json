@@ -1,0 +1,4049 @@
+{
+  "metadata": {
+    "title": "ギターと孤独と蒼い惑星",
+    "artist": "結束バンド",
+    "bpm": 193.0,
+    "time_signature": "4/4",
+    "instrument": "recorder",
+    "key": "C",
+    "version": "1.0.0"
+  },
+  "key_mapping": {
+    "1": "A",
+    "2": "S",
+    "3": "D",
+    "4": "F",
+    "5": "J",
+    "6": "K",
+    "7": "L",
+    "do": "A",
+    "re": "S",
+    "mi": "D",
+    "fa": "F",
+    "so": "J",
+    "la": "K",
+    "ti": "L"
+  },
+  "sequence": [
+    {
+      "time_ms": 0,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 1,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 155,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 1,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 311,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 1,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 466,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 1,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 777,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 1,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 933,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 1,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 1088,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 1,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 1399,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 2,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 1710,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 2,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 2487,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 3,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 2642,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 3,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 2798,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 3,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 2953,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 3,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 3264,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 3,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 3575,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 3,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 3886,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 4,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 4197,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 4,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 4508,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 4,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 4663,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 4,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 4974,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 5,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 5130,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 5,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 5285,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 5,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 5440,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 5,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 5751,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 5,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 5907,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 5,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 6062,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 5,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 6373,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 6,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 6684,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 6,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 7461,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 7,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 7772,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 7,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 8083,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 7,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 8394,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 7,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 8549,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 7,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 8860,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 8,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 9171,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 8,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 9482,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 8,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 9948,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 9,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 10181,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 9,
+      "beat": 1.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 10570,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 9,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 10725,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 9,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 11036,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 9,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 11347,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 10,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 11658,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 10,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 11969,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 10,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 12124,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 10,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 12435,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 11,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 12746,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 11,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 12902,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 11,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 13057,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 11,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 13212,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 11,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 13368,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 11,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 13523,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 11,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 13679,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 12,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 13990,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 12,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 14301,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 12,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 14611,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 12,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 14922,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 13,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 15389,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 13,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 15544,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 13,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 16010,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 13,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 16166,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 14,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 16632,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 14,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 16788,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 14,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 17254,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 14,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 17409,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 15,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 18342,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 15,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 18653,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 16,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 18964,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 16,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 19275,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 16,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 19585,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 16,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 19896,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 17,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 20207,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 17,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 20518,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 17,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 20829,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 17,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 21140,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 18,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 21606,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 18,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 21684,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 18,
+      "beat": 2.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 21762,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 18,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 22383,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 19,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 22694,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 19,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 22850,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 19,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 23005,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 19,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 23161,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 19,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 23316,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 19,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 23472,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 19,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 23627,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 20,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 23938,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 20,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 24249,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 20,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 24560,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 20,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 24870,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 21,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 25337,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 21,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 25492,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 21,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 25959,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 21,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 26114,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 22,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 26580,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 22,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 26736,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 22,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 27202,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 22,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 27358,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 23,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 28290,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 23,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 28601,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 24,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 28912,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 24,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 29223,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 24,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 29534,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 24,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 29845,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 25,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 30155,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 25,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 30466,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 25,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 30777,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 25,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 31088,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 26,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 31554,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 26,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 31632,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 26,
+      "beat": 2.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 31710,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 26,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 32332,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 27,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 32798,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 27,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 32953,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 27,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 33420,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 27,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 33575,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 28,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 34041,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 28,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 34197,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 28,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 34663,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 28,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 34819,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 29,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 35130,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 29,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 35440,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 29,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 35751,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 29,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 36062,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 30,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 36528,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 30,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 36684,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 30,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 37150,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 30,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 37306,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 31,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 37772,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 31,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 37927,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 31,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 38394,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 31,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 38549,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 32,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 39016,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 32,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 39171,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 32,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 39637,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 32,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 39793,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 33,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 40104,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 33,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 40415,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 33,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 40725,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 33,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 41036,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 34,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 41347,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 34,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 41658,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 34,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 42124,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 34,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 42280,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 35,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 42746,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 35,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 42902,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 35,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 43368,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 35,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 43523,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 36,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 43990,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 36,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 44145,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 36,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 44611,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 36,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 44767,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 37,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 45078,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 37,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 45389,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 37,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 45699,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 37,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 46010,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 38,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 46321,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 38,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 46632,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 38,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 46943,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 38,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 47254,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 39,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 48187,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 39,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 48497,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 40,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 48653,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 40,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 48808,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 40,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 49430,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 40,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 49741,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 41,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 50207,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 41,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 50363,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 41,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 50984,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 42,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 51451,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 42,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 51606,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 42,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 52539,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 43,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 52850,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 43,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 53161,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 43,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 53472,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 44,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 53627,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 44,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 53782,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 44,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 53938,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 44,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 54093,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 44,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 54249,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 44,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 54404,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 44,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 54560,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 44,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 54715,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 45,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 55026,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 45,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 55337,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 45,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 55648,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 45,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 55959,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 46,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 56269,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 46,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 56580,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 46,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 56891,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 46,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 57202,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 47,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 57668,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 47,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 57824,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 47,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 57979,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 47,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 58135,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 47,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 58290,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 47,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 58446,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 48,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 58601,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 48,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 58912,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 48,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 59067,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 48,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 59223,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 48,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 59534,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 48,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 59689,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 49,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 59845,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 49,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 60155,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 49,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 60311,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 49,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 60466,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 49,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 60622,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 49,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 60777,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 49,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 60933,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 50,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 61244,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 50,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 61554,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 50,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 61865,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 50,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 62176,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 51,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 62798,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 51,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 63109,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 51,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 63420,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 52,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 63575,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 52,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 63731,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 52,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 64041,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 52,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 64197,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 52,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 64352,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 52,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 64663,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 53,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 64974,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 53,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 65285,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 53,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 65596,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 53,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 65907,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 54,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 66528,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 54,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 66995,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 54,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 67150,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 55,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 67772,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 55,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 68083,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 55,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 68394,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 56,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 68705,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 56,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 68860,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 56,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 69171,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 56,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 69326,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 56,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 69482,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 56,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 69948,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 57,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 70104,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 57,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 70570,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 57,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 70725,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 57,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 72746,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 59,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 73057,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 59,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 73368,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 60,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 73679,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 60,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 73834,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 60,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 74145,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 60,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 74301,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 60,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 74456,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 60,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 75078,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 61,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 75233,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 61,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 75544,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 61,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 75855,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 62,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 76010,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 62,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 76166,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 62,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 76321,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 62,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 76632,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 62,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 76788,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 62,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 76943,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 62,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 77254,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 63,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 77565,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 63,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 78342,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 64,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 78497,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 64,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 78653,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 64,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 78808,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 64,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 79119,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 64,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 79430,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 64,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 79741,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 65,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 80052,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 65,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 80363,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 65,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 80518,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 65,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 80829,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 66,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 80984,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 66,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 81140,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 66,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 81295,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 66,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 81606,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 66,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 81762,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 66,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 81917,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 66,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 82228,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 67,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 82539,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 67,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 83316,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 68,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 83472,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 68,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 83627,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 68,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 83782,
+      "chord": "4",
+      "key": "F",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 68,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 83938,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 68,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 84093,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 68,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 84249,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 68,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 84404,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 68,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 84560,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 69,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 84715,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 69,
+      "beat": 1.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 84870,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 69,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 85026,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 69,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 85337,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 69,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 85492,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 69,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 85648,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 69,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 85725,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 69,
+      "beat": 4.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 87047,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 71,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 87358,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 71,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 87513,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 71,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 87668,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 71,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 87824,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 71,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 87979,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 71,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 88135,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 71,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 88290,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 72,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 88601,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 72,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 88912,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 72,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 89223,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 72,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 89534,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 73,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 90000,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 73,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 90155,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 73,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 90622,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 73,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 90777,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 74,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 91244,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 74,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 91399,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 74,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 91865,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 74,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 92021,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 75,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 92953,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 75,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 93264,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 76,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 93575,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 76,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 93886,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 76,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 94197,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 76,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 94508,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 77,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 94819,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 77,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 95130,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 77,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 95440,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 77,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 95751,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 78,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 96218,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 78,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 96295,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 78,
+      "beat": 2.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 96373,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 78,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 96995,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 79,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 97306,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 79,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 97461,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 79,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 97617,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 79,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 97772,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 79,
+      "beat": 3.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 97927,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 79,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 98083,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 79,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 98238,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 80,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 98549,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 80,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 98860,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 80,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 99171,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 80,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 99482,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 81,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 99948,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 81,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 100104,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 81,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 100570,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 81,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 100725,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 82,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 101192,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 82,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 101347,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 82,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 101813,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 82,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 101969,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 83,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 102902,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 83,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 103212,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 84,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 103523,
+      "chord": "7",
+      "key": "L",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 84,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 103834,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 84,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 104145,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 84,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 104456,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 85,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 104767,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 85,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 105078,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 85,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 105389,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 85,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 105699,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 86,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 106166,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 86,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 106244,
+      "chord": "3",
+      "key": "D",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 86,
+      "beat": 2.75,
+      "lyric": null
+    },
+    {
+      "time_ms": 106321,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 86,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 106943,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 87,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 107409,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 87,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 107565,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 87,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 108031,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 87,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 108187,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 88,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 108653,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 88,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 108808,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 88,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 109430,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 89,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 109741,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 89,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 110052,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 89,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 110363,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 89,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 110674,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 90,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 111140,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 90,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 111295,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 90,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 111762,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 90,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 111917,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 91,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 112383,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 91,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 112539,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 91,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 113005,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 91,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 113161,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 92,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 113627,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 92,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 113782,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 92,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 114249,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 92,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 114404,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 93,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 114715,
+      "chord": "1",
+      "key": "A",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 93,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 115026,
+      "chord": "2",
+      "key": "S",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 93,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 115337,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 93,
+      "beat": 4.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 115648,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 94,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 115959,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 94,
+      "beat": 2.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 116269,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 94,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 116736,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 94,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 116891,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 95,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 117358,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 95,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 117513,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 95,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 117979,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 95,
+      "beat": 4.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 118135,
+      "chord": "6",
+      "key": "K",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 96,
+      "beat": 1.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 118601,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 96,
+      "beat": 2.5,
+      "lyric": null
+    },
+    {
+      "time_ms": 118756,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 96,
+      "beat": 3.0,
+      "lyric": null
+    },
+    {
+      "time_ms": 119223,
+      "chord": "5",
+      "key": "J",
+      "action": "press",
+      "duration_ms": 45,
+      "bar": 96,
+      "beat": 4.5,
+      "lyric": null
+    }
+  ]
+}
