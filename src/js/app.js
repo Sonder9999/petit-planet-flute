@@ -8,12 +8,14 @@
   const wallpaper = byId("wallpaper");
   const picker = byId("background-picker");
 
-  // HUD root, island & rail
+  // HUD root, top wrap, island & rail
   const hud = byId("hud");
+  const hudTopWrap = byId("hud-top-wrap");
   const hudIsland = hud.querySelector(".hud-island");
   const hudRail = byId("hud-rail");
   const hudActions = byId("hud-actions");
   const hudRestoreBtn = byId("hud-restore-btn");
+  const azurSourceBtn = byId("azur-source-btn");
   const sourceButtons = [...document.querySelectorAll("#source-segments .seg-btn")];
   const islandAzurGroup = byId("island-azur-group");
   const azurPlayOrb = byId("azur-play-orb");
@@ -32,9 +34,9 @@
   const loadingRetry = byId("loading-retry");
   const loadingCancel = byId("loading-cancel");
 
-  // Bottom rail sections
-  const azurRailControls = byId("azur-rail-controls");
-  const customRailControls = byId("custom-rail-controls");
+  // Top bar source-specific sections
+  const azurTopControls = byId("azur-top-controls");
+  const customTopControls = byId("custom-top-controls");
   const azurResetBtn = byId("azur-reset-btn");
 
   // Azur rail widgets
@@ -77,12 +79,21 @@
     return null;
   }
 
-  const sources = new Map(
-    catalog.sources
-      .filter(s => s.id && s.id !== "custom" && validTypes.includes(s.type) && publicUrl(s.url))
-      .map(s => [s.id, s])
-  );
-  const defaultSource = sources.has(catalog.defaultSource) ? catalog.defaultSource : "planet";
+  let sources = new Map();
+  let defaultSource = "planet";
+
+  function refreshSourcesFromCatalog() {
+    sources = new Map(
+      catalog.sources
+        .filter(s => s.id && s.id !== "custom" && validTypes.includes(s.type) && publicUrl(s.url))
+        .map(s => [s.id, s])
+    );
+    defaultSource = sources.has(catalog.defaultSource) ? catalog.defaultSource : "planet";
+    if (azurSourceBtn) {
+      azurSourceBtn.hidden = !sources.has("azur");
+    }
+  }
+  refreshSourcesFromCatalog();
 
   const state = {
     source: defaultSource,
@@ -181,7 +192,7 @@
     scheduleHudIdle(delay);
   }
 
-  for (const bar of [hudIsland, hudRail]) {
+  for (const bar of [hudTopWrap, hudIsland, hudRail].filter(Boolean)) {
     bar.addEventListener("pointerenter", () => {
       pointerOverHud = true;
       clearTimeout(hudIdleTimer);
@@ -277,15 +288,13 @@
 
   // Strictly show only the controls that belong to the active background source.
   function syncControlsForActiveSource() {
-    const isAzur = activeSource === "azur";
+    const isAzur = activeSource === "azur" && sources.has("azur");
     const isCustom = activeSource === "custom";
-    const isPlanet = activeSource === "planet";
 
-    islandAzurGroup.hidden = !isAzur;
-    azurRailControls.hidden = !isAzur;
-    azurResetBtn.hidden = !isAzur;
-    customRailControls.hidden = !isCustom;
-    hudActions.classList.toggle("is-solo", isPlanet);
+    if (islandAzurGroup) islandAzurGroup.hidden = !isAzur;
+    if (azurTopControls) azurTopControls.hidden = !isAzur;
+    if (azurResetBtn) azurResetBtn.hidden = !isAzur;
+    if (customTopControls) customTopControls.hidden = !isCustom;
 
     if (isCustom) {
       const isPage = state.custom?.type === "page";
@@ -316,7 +325,7 @@
 
   hud.addEventListener("click", event => {
     const wrap = event.target.closest(".popover-wrap");
-    if (!wrap) return;
+    if (!wrap || wrap.dataset.empty === "true") return;
     const trigger = event.target.closest(".popover-wrap > button");
     if (!trigger) return;
     const panel = wrap.querySelector(":scope > .dd-menu, :scope > .hud-popover");
@@ -340,6 +349,8 @@
   document.addEventListener("pointerdown", event => {
     if (!event.target.closest(".popover-wrap")) closeAllPopovers();
   });
+
+  window.addEventListener("hud:close-popovers", () => closeAllPopovers());
 
   // ==================== Brief Non-blocking Loading Toast ====================
   function showLoadingToast(title, sub, { error = false, retryFn = null, autoHideMs = 2800 } = {}) {
@@ -558,8 +569,8 @@
 
     const modeSeg = hud.querySelector('[data-azur-group="mode"]');
     const framingSeg = hud.querySelector('[data-azur-group="framing"]');
-    renderAzurSegmented(modeSeg, "mode", view.groups.mode);
-    renderAzurSegmented(framingSeg, "framing", view.groups.framing);
+    if (modeSeg) renderAzurSegmented(modeSeg, "mode", view.groups.mode);
+    if (framingSeg) renderAzurSegmented(framingSeg, "framing", view.groups.framing);
 
     for (const id of ["animation", "camera", "atmosphere", "lighting"]) {
       renderAzurDropdown(id, view.groups[id]);
@@ -567,29 +578,29 @@
 
     activeAzurCamera = view.groups.camera?.value ?? null;
 
-    if (view.bgm) {
+    if (view.bgm && azurPlayOrb && azurEqBars && azurBgmRange) {
       azurPlayOrb.setAttribute("aria-pressed", String(Boolean(view.bgm.playing)));
       azurEqBars.classList.toggle("playing", Boolean(view.bgm.playing));
       const vol = Math.round(Number(view.bgm.volume ?? 45));
-      azurBgmVal.textContent = vol + "%";
-      azurBgmPopVal.textContent = vol + "%";
+      if (azurBgmVal) azurBgmVal.textContent = vol + "%";
+      if (azurBgmPopVal) azurBgmPopVal.textContent = vol + "%";
       azurBgmRange.value = String(vol);
       updateRangeProgress(azurBgmRange);
     }
 
-    azurSpeedWrap.hidden = !view.speed;
-    if (view.speed) {
+    if (azurSpeedWrap) azurSpeedWrap.hidden = !view.speed;
+    if (view.speed && azurSpeedRange) {
       azurSpeedRange.min = view.speed.min;
       azurSpeedRange.max = view.speed.max;
       azurSpeedRange.step = view.speed.step;
       azurSpeedRange.value = view.speed.value;
       updateRangeProgress(azurSpeedRange);
       const formatted = Number(view.speed.value).toFixed(2) + "x";
-      azurSpeedVal.textContent = formatted;
-      azurSpeedPopVal.textContent = formatted;
+      if (azurSpeedVal) azurSpeedVal.textContent = formatted;
+      if (azurSpeedPopVal) azurSpeedPopVal.textContent = formatted;
     }
 
-    azurResetBtn.hidden = activeSource !== "azur" || !view.reset;
+    if (azurResetBtn) azurResetBtn.hidden = activeSource !== "azur" || !view.reset;
   }
 
   // ==================== Source Loaders (With Keep-Alive Reuse) ====================
@@ -865,22 +876,28 @@
     saveSettings();
   });
 
-  // Azur BGM play/pause & volume
-  azurPlayOrb.addEventListener("click", () => activeAzurSend?.("bgmToggle"));
-  azurBgmRange.addEventListener("input", () => {
-    const v = Number(azurBgmRange.value);
-    azurBgmVal.textContent = v + "%";
-    azurBgmPopVal.textContent = v + "%";
-    updateRangeProgress(azurBgmRange);
-    activeAzurSend?.("bgmVolume", v);
-  });
-  azurBgmBtn.addEventListener("wheel", event => {
-    event.preventDefault();
-    const delta = event.deltaY < 0 ? 5 : -5;
-    const next = Math.min(100, Math.max(0, Number(azurBgmRange.value) + delta));
-    azurBgmRange.value = String(next);
-    azurBgmRange.dispatchEvent(new Event("input"));
-  }, { passive: false });
+  // Azur BGM play/pause & volume (guarded while Azur UI is commented out)
+  if (azurPlayOrb) {
+    azurPlayOrb.addEventListener("click", () => activeAzurSend?.("bgmToggle"));
+  }
+  if (azurBgmRange) {
+    azurBgmRange.addEventListener("input", () => {
+      const v = Number(azurBgmRange.value);
+      if (azurBgmVal) azurBgmVal.textContent = v + "%";
+      if (azurBgmPopVal) azurBgmPopVal.textContent = v + "%";
+      updateRangeProgress(azurBgmRange);
+      activeAzurSend?.("bgmVolume", v);
+    });
+  }
+  if (azurBgmBtn && azurBgmRange) {
+    azurBgmBtn.addEventListener("wheel", event => {
+      event.preventDefault();
+      const delta = event.deltaY < 0 ? 5 : -5;
+      const next = Math.min(100, Math.max(0, Number(azurBgmRange.value) + delta));
+      azurBgmRange.value = String(next);
+      azurBgmRange.dispatchEvent(new Event("input"));
+    }, { passive: false });
+  }
 
   // Azur segmented buttons & dropdown items
   hud.addEventListener("click", event => {
@@ -897,26 +914,32 @@
   });
 
   // Azur speed slider + wheel
-  azurSpeedRange.addEventListener("input", () => {
-    const val = Number(azurSpeedRange.value);
-    const label = val.toFixed(2) + "x";
-    azurSpeedVal.textContent = label;
-    azurSpeedPopVal.textContent = label;
-    updateRangeProgress(azurSpeedRange);
-    activeAzurSend?.("speed", val);
-  });
-  azurSpeedBtn.addEventListener("wheel", event => {
-    event.preventDefault();
-    const step = Number(azurSpeedRange.step) || 0.05;
-    const min = Number(azurSpeedRange.min) || 0.5;
-    const max = Number(azurSpeedRange.max) || 1.5;
-    const delta = event.deltaY < 0 ? step : -step;
-    const next = Math.min(max, Math.max(min, Number(azurSpeedRange.value) + delta));
-    azurSpeedRange.value = next.toFixed(2);
-    azurSpeedRange.dispatchEvent(new Event("input"));
-  }, { passive: false });
+  if (azurSpeedRange) {
+    azurSpeedRange.addEventListener("input", () => {
+      const val = Number(azurSpeedRange.value);
+      const label = val.toFixed(2) + "x";
+      if (azurSpeedVal) azurSpeedVal.textContent = label;
+      if (azurSpeedPopVal) azurSpeedPopVal.textContent = label;
+      updateRangeProgress(azurSpeedRange);
+      activeAzurSend?.("speed", val);
+    });
+  }
+  if (azurSpeedBtn && azurSpeedRange) {
+    azurSpeedBtn.addEventListener("wheel", event => {
+      event.preventDefault();
+      const step = Number(azurSpeedRange.step) || 0.05;
+      const min = Number(azurSpeedRange.min) || 0.5;
+      const max = Number(azurSpeedRange.max) || 1.5;
+      const delta = event.deltaY < 0 ? step : -step;
+      const next = Math.min(max, Math.max(min, Number(azurSpeedRange.value) + delta));
+      azurSpeedRange.value = next.toFixed(2);
+      azurSpeedRange.dispatchEvent(new Event("input"));
+    }, { passive: false });
+  }
 
-  azurResetBtn.addEventListener("click", () => activeAzurSend?.("reset"));
+  if (azurResetBtn) {
+    azurResetBtn.addEventListener("click", () => activeAzurSend?.("reset"));
+  }
 
   // Azur parallax mouse forwarding
   stage.addEventListener("pointermove", event => {
@@ -1048,7 +1071,10 @@
     if (!event.dataTransfer?.types.includes("Files")) return;
     event.preventDefault();
     const file = event.dataTransfer.files[0];
-    if (file) chooseLocalFile(file);
+    if (!file) return;
+    // Let auto-player.js handle .json / .mid / .midi score files
+    if (/\.(json|mid|midi)$/i.test(file.name)) return;
+    chooseLocalFile(file);
   });
 
   // ==================== Boot ====================
@@ -1059,10 +1085,27 @@
   applyFit();
   syncFullscreenState();
 
-  readSetting("scene").then(saved => {
+  Promise.all([
+    window.fluteConfigReady ?? Promise.resolve(window.fluteConfig),
+    readSetting("scene"),
+  ]).then(([config, saved]) => {
+    refreshSourcesFromCatalog();
     if (userMutated) return;
+
+    // Apply config.json / config.example.json defaults first
+    if (config) {
+      if (sources.has(config.defaultSource)) state.source = config.defaultSource;
+      if (validThemes.includes(config.defaultTheme)) state.theme = config.defaultTheme;
+      if (typeof config.showKeys === "boolean") state.keysVisible = config.showKeys;
+    }
+
+    // Then apply persisted user settings from IndexedDB
     if (saved) {
-      if (sources.has(saved.source) || saved.source === "custom") state.source = saved.source;
+      if (sources.has(saved.source) || saved.source === "custom") {
+        state.source = saved.source;
+      } else {
+        state.source = defaultSource;
+      }
       if (validThemes.includes(saved.theme)) state.theme = saved.theme;
       if (typeof saved.keysVisible === "boolean") state.keysVisible = saved.keysVisible;
       if (typeof saved.hudVisible === "boolean") state.hudVisible = saved.hudVisible;
@@ -1084,7 +1127,7 @@
     applyBlur();
     applyFit();
 
-    if (state.source === "azur") {
+    if (state.source === "azur" && sources.has("azur")) {
       loadAzurSource({ silentIfInitial: true });
     } else if (state.source === "custom" && state.custom) {
       renderCustomSource({ persist: false });

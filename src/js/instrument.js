@@ -141,23 +141,18 @@
     }
   }
 
-  function press(note, owner) {
+  function press(note, owner, source = "manual") {
     if (note.heldBy.has(owner)) return false;
     note.heldBy.add(owner);
     note.button.setAttribute("aria-pressed", "true");
+    window.fluteEffects?.emitHit({ note, button: note.button, pitch: note.pitch, code: note.code, source });
     return true;
   }
 
-  function release(note, owner, ripple = true) {
+  function release(note, owner, ripple = true, source = "manual") {
     if (!note.heldBy.delete(owner) || note.heldBy.size > 0) return;
     note.button.setAttribute("aria-pressed", "false");
-    if (!ripple) return;
-
-    const ring = document.createElement("span");
-    ring.className = "wave";
-    ring.setAttribute("aria-hidden", "true");
-    note.button.append(ring);
-    ring.addEventListener("animationend", () => ring.remove(), { once: true });
+    window.fluteEffects?.emitRelease({ note, button: note.button, pitch: note.pitch, code: note.code, ripple, source });
   }
 
   function releaseInputs() {
@@ -352,9 +347,48 @@
     }
   });
 
+  function resolveNote(codeOrKey) {
+    if (!codeOrKey) return null;
+    const raw = String(codeOrKey).trim();
+    if (noteByKey.has(raw)) return noteByKey.get(raw);
+    const keyCode = raw.length === 1 ? "Key" + raw.toUpperCase() : raw;
+    if (noteByKey.has(keyCode)) return noteByKey.get(keyCode);
+    return notes.find(n => n.pitch === raw) || null;
+  }
+
+  function pressExternal(codeOrKey, owner) {
+    const note = resolveNote(codeOrKey);
+    if (!note) return false;
+    finishReplay(true);
+    if (!press(note, owner, "auto")) return false;
+    if (!audio.activating && audio.context?.state === "running" && note.buffer) {
+      audio.play(note);
+    } else {
+      audio.enable().then(() => audio.play(note)).catch(showAudioError);
+    }
+    return true;
+  }
+
+  function releaseExternal(codeOrKey, owner, ripple = true) {
+    const note = resolveNote(codeOrKey);
+    if (!note) return;
+    release(note, owner, ripple, "auto");
+  }
+
+  function releaseAllExternal(owner) {
+    for (const note of notes) {
+      if (note.heldBy.has(owner)) release(note, owner, false, "auto");
+    }
+  }
+
   window.fluteInstrument = {
+    enable: () => audio.enable(),
     releaseInputs,
     showStatus,
     toggleReplay,
+    pressExternal,
+    releaseExternal,
+    releaseAllExternal,
+    stopAudio: () => audio.stop(),
   };
 })();

@@ -11,174 +11,72 @@
   <script src="assets/note-bank.js" defer></script>
   <script src="src/js/config.js" defer></script>
   <script src="src/js/providers.js" defer></script>
+  <script src="src/js/score-parser.js" defer></script>
+  <script src="src/js/effects.js" defer></script>
   <script src="src/js/instrument.js" defer></script>
   <script src="src/js/app.js" defer></script>
+  <script src="src/js/auto-player.js" defer></script>
 </head>
 <body>
   <main class="stage" id="stage" tabindex="-1" aria-label="星布谷地竖笛">
-    <!-- Double-buffered wallpaper layers: active visible layer + silent background preload layer -->
+    <!-- Double-buffered wallpaper layers -->
     <div class="wallpaper" id="wallpaper" aria-hidden="true"></div>
     <input id="background-picker" type="file" accept="image/*,video/*" hidden>
+    <input id="score-picker" type="file" accept=".json,.mid,.midi" hidden>
 
-    <!-- AZUR-style floating HUD -->
+    <!-- Floating HUD -->
     <div class="hud" id="hud" data-theme="dark">
-      <!-- Top floating island -->
-      <header class="hud-island" role="toolbar" aria-label="背景来源与快捷控制">
-        <!-- Source switcher -->
-        <div class="seg-control seg-source" id="source-segments" role="radiogroup" aria-label="背景来源">
-          <button type="button" class="seg-btn active" data-source="planet" role="radio" aria-checked="true">星布谷地</button>
-          <button type="button" class="seg-btn" data-source="azur" role="radio" aria-checked="false">Azur</button>
-          <button type="button" class="seg-btn" data-source="custom" role="radio" aria-checked="false">自定义</button>
-        </div>
-
-        <!-- AZUR-only top controls (hidden whenever source !== azur or AZUR not yet active) -->
-        <div class="island-azur-group" id="island-azur-group" hidden>
-          <span class="hud-divider" aria-hidden="true"></span>
-
-          <button id="azur-play-orb" class="play-orb" type="button" title="播放/暂停背景音乐" aria-label="播放背景音乐" aria-pressed="false">
-            <svg class="icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M5.2 3.3a.8.8 0 0 1 1.22-.68l6.8 4.7a.8.8 0 0 1 0 1.36l-6.8 4.7a.8.8 0 0 1-1.22-.68V3.3z"/>
-            </svg>
-            <svg class="icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <rect x="4.3" y="3.2" width="2.4" height="9.6" rx="1"/>
-              <rect x="9.3" y="3.2" width="2.4" height="9.6" rx="1"/>
-            </svg>
-          </button>
-
-          <div class="eq-bars" id="azur-eq-bars" aria-hidden="true">
-            <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
-            <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
-            <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+      <!-- Top floating area: Scene / Background / Theme & View controls -->
+      <div class="hud-top-wrap" id="hud-top-wrap">
+        <header class="hud-island" role="toolbar" aria-label="背景场景与主题视图控制">
+          <!-- Background source switcher (Azur stays hidden unless enabled in config.json) -->
+          <div class="seg-control seg-source" id="source-segments" role="radiogroup" aria-label="背景来源">
+            <button type="button" class="seg-btn active" data-source="planet" role="radio" aria-checked="true">星布谷地</button>
+            <button type="button" class="seg-btn" id="azur-source-btn" data-source="azur" role="radio" aria-checked="false" hidden>Azur</button>
+            <button type="button" class="seg-btn" data-source="custom" role="radio" aria-checked="false">自定义</button>
           </div>
 
-          <div class="popover-wrap" data-popover="bgm-volume">
-            <button id="azur-bgm-btn" class="bgm-chip" type="button" title="调节背景音乐音量 · 点击或滚轮" aria-label="背景音乐音量" aria-expanded="false">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6.5 11.8V4.2l6.2-1.3v7.5"/>
-                <circle cx="4.6" cy="11.8" r="1.9"/>
-                <circle cx="10.8" cy="10.4" r="1.9"/>
+          <!-- Azur BGM & Mode controls (shown only when Azur is enabled & active) -->
+          <div class="island-azur-group" id="island-azur-group" hidden>
+            <span class="hud-divider" aria-hidden="true"></span>
+            <button id="azur-play-orb" class="play-orb" type="button" title="播放/暂停背景音乐" aria-label="播放或暂停背景音乐" aria-pressed="false">
+              <svg class="icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M5.2 3.3a.8.8 0 0 1 1.22-.68l6.8 4.7a.8.8 0 0 1 0 1.36l-6.8 4.7a.8.8 0 0 1-1.22-.68V3.3z"/>
               </svg>
-              <span id="azur-bgm-val">45%</span>
+              <svg class="icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="4.3" y="3.2" width="2.4" height="9.6" rx="1"/>
+                <rect x="9.3" y="3.2" width="2.4" height="9.6" rx="1"/>
+              </svg>
             </button>
-            <div class="hud-popover hud-popover-down" id="azur-bgm-popover" hidden>
-              <span class="pop-label">音量</span>
-              <input id="azur-bgm-range" type="range" min="0" max="100" step="1" value="45" style="--progress:45%">
-              <span id="azur-bgm-pop-val" class="pop-val">45%</span>
+
+            <div class="eq-bars" id="azur-eq-bars" aria-hidden="true">
+              <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+              <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+              <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
             </div>
-          </div>
 
-          <div class="seg-control seg-mode" data-azur-group="mode" role="radiogroup" aria-label="播放模式" hidden></div>
-        </div>
-
-        <span class="hud-divider" aria-hidden="true"></span>
-
-        <!-- Flute keyboard toggle -->
-        <button id="keys-toggle" class="pill-btn active" type="button" aria-controls="instrument-keys" aria-pressed="true" title="显示/隐藏竖笛琴键">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6.5 11.8V4.2l6.2-1.3v7.5"/>
-            <circle cx="4.6" cy="11.8" r="1.9"/>
-            <circle cx="10.8" cy="10.4" r="1.9"/>
-          </svg>
-          <span>琴键</span>
-        </button>
-      </header>
-
-      <!-- Non-blocking background loading popup (briefly shown, auto-switches when ready) -->
-      <div class="loading-toast" id="loading-toast" role="status" aria-live="polite" hidden>
-        <div class="loading-spinner" id="loading-spinner" aria-hidden="true"></div>
-        <div class="loading-copy">
-          <strong class="loading-title" id="loading-title">正在后台加载 Azur 动态壁纸…</strong>
-          <span class="loading-sub" id="loading-sub">加载完成后将自动切换</span>
-        </div>
-        <button id="loading-retry" class="loading-btn" type="button" hidden>重试</button>
-        <button id="loading-cancel" class="loading-close" type="button" aria-label="取消加载" title="取消">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-            <path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Bottom floating control rail -->
-      <div class="hud-rail-wrap">
-        <p class="hud-toast" id="hud-toast" role="status" aria-live="polite"></p>
-
-        <div class="hud-rail" id="hud-rail" role="toolbar" aria-label="背景参数与工具">
-          <!-- AZUR-only rail controls (hidden whenever not in AZUR mode) -->
-          <div class="rail-section" id="azur-rail-controls" hidden>
-            <div class="seg-control seg-framing" data-azur-group="framing" role="radiogroup" aria-label="镜头景别" hidden></div>
-
-            <!-- Animation dual-column dropdown -->
-            <div class="popover-wrap dd-wrap" data-popover="azur-animation" data-azur-dropdown="animation" hidden>
-              <button class="dd-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
-                <span class="chip-label">动画</span>
-                <span class="dd-val" data-azur-label="animation">—</span>
-                <svg class="dd-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
+            <div class="popover-wrap" data-popover="azur-bgm">
+              <button id="azur-bgm-btn" class="bgm-chip" type="button" title="背景音乐音量 · 点击或滚轮调节" aria-expanded="false">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6.5 11.8V4.2l6.2-1.3v7.5"/>
+                  <circle cx="4.6" cy="11.8" r="1.9"/>
+                  <circle cx="10.8" cy="10.4" r="1.9"/>
+                </svg>
+                <span id="azur-bgm-val">45%</span>
               </button>
-              <div class="dd-menu dd-menu-dual" role="dialog" aria-label="表情与动作选择" hidden>
-                <div class="dd-col">
-                  <div class="dd-col-head">
-                    <span class="dd-col-title">表情与状态</span>
-                    <span class="dd-col-badge">循环</span>
-                  </div>
-                  <div class="dd-col-list" data-azur-list="animation-loop" role="listbox" aria-label="表情与状态"></div>
-                </div>
-                <div class="dd-col-divider" aria-hidden="true"></div>
-                <div class="dd-col">
-                  <div class="dd-col-head">
-                    <span class="dd-col-title">触发动作</span>
-                    <span class="dd-col-badge">单次</span>
-                  </div>
-                  <div class="dd-col-list" data-azur-list="animation-action" role="menu" aria-label="触发动作"></div>
-                </div>
+              <div class="hud-popover hud-popover-down" id="azur-bgm-popover" hidden>
+                <span class="pop-label">BGM 音量</span>
+                <input id="azur-bgm-range" type="range" min="0" max="100" step="1" value="45" style="--progress:45%">
+                <span id="azur-bgm-pop-val" class="pop-val">45%</span>
               </div>
             </div>
 
-            <!-- Camera dropdown -->
-            <div class="popover-wrap dd-wrap" data-popover="azur-camera" data-azur-dropdown="camera" hidden>
-              <button class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
-                <span class="chip-label">运镜</span>
-                <span class="dd-val" data-azur-label="camera">—</span>
-                <svg class="dd-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
-              </button>
-              <div class="dd-menu" data-azur-list="camera" role="listbox" aria-label="运镜" hidden></div>
-            </div>
-
-            <!-- Atmosphere dropdown -->
-            <div class="popover-wrap dd-wrap" data-popover="azur-atmosphere" data-azur-dropdown="atmosphere" hidden>
-              <button class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
-                <span class="chip-label">氛围</span>
-                <span class="dd-val" data-azur-label="atmosphere">—</span>
-                <svg class="dd-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
-              </button>
-              <div class="dd-menu" data-azur-list="atmosphere" role="listbox" aria-label="氛围" hidden></div>
-            </div>
-
-            <!-- Lighting dropdown -->
-            <div class="popover-wrap dd-wrap" data-popover="azur-lighting" data-azur-dropdown="lighting" hidden>
-              <button class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
-                <span class="chip-label">光影</span>
-                <span class="dd-val" data-azur-label="lighting">—</span>
-                <svg class="dd-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
-              </button>
-              <div class="dd-menu" data-azur-list="lighting" role="listbox" aria-label="光影" hidden></div>
-            </div>
-
-            <!-- Speed slider chip -->
-            <div class="popover-wrap" data-popover="azur-speed" id="azur-speed-wrap" hidden>
-              <button id="azur-speed-btn" class="value-chip" type="button" title="动画速度 · 点击或滚轮调节" aria-expanded="false">
-                <span class="chip-label">速度</span>
-                <span id="azur-speed-val" class="chip-val">1.00x</span>
-              </button>
-              <div class="hud-popover hud-popover-up" id="azur-speed-popover" hidden>
-                <span class="pop-label">动画速度</span>
-                <input id="azur-speed-range" type="range" min="0.5" max="1.5" step="0.05" value="1.0" style="--progress:50%">
-                <span id="azur-speed-pop-val" class="pop-val">1.00x</span>
-              </div>
-            </div>
+            <div class="seg-control" data-azur-group="mode" role="radiogroup" aria-label="控制模式"></div>
           </div>
 
-          <!-- Custom-only rail controls (hidden whenever not in custom mode) -->
-          <div class="rail-section" id="custom-rail-controls" hidden>
+          <!-- Custom background controls (shown only in custom background mode) -->
+          <div class="rail-section" id="custom-top-controls" hidden>
+            <span class="hud-divider" aria-hidden="true"></span>
             <button id="pick-media" class="pill-btn" type="button" title="选择本地图片或视频 (B)" aria-keyshortcuts="B">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="2.5" width="12" height="11" rx="2"/>
@@ -196,7 +94,7 @@
                 </svg>
                 <span>网址</span>
               </button>
-              <div class="hud-popover hud-popover-up url-popover" id="custom-url-popover" hidden>
+              <div class="hud-popover hud-popover-down url-popover" id="custom-url-popover" hidden>
                 <form id="custom-url-form" class="url-form">
                   <select id="custom-type" class="url-select" aria-label="背景类型">
                     <option value="image">图片</option>
@@ -215,7 +113,7 @@
                 <span id="custom-fit-val" class="dd-val">铺满</span>
                 <svg class="dd-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
               </button>
-              <div class="dd-menu" id="custom-fit-menu" role="listbox" aria-label="画面缩放" hidden>
+              <div class="dd-menu dd-menu-down" id="custom-fit-menu" role="listbox" aria-label="画面缩放" hidden>
                 <button type="button" class="dd-item active" data-fit="cover" role="option" aria-selected="true"><span>铺满</span></button>
                 <button type="button" class="dd-item" data-fit="contain" role="option" aria-selected="false"><span>完整显示</span></button>
               </div>
@@ -226,7 +124,7 @@
                 <span class="chip-label">模糊</span>
                 <span id="custom-blur-val" class="chip-val">0px</span>
               </button>
-              <div class="hud-popover hud-popover-up" id="custom-blur-popover" hidden>
+              <div class="hud-popover hud-popover-down" id="custom-blur-popover" hidden>
                 <span class="pop-label">背景模糊</span>
                 <input id="custom-blur-range" type="range" min="0" max="24" step="1" value="0" style="--progress:0%">
                 <span id="custom-blur-pop-val" class="pop-val">0px</span>
@@ -234,8 +132,19 @@
             </div>
           </div>
 
-          <!-- Shared right-side action icon buttons (matching Azur reference) -->
-          <div class="hud-actions" id="hud-actions">
+          <span class="hud-divider" aria-hidden="true"></span>
+
+          <!-- Right-side view & theme controls -->
+          <div class="hud-actions is-solo" id="hud-actions">
+            <button id="keys-toggle" class="pill-btn active" type="button" aria-controls="instrument-keys" aria-pressed="true" title="显示/隐藏竖笛琴键">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6.5 11.8V4.2l6.2-1.3v7.5"/>
+                <circle cx="4.6" cy="11.8" r="1.9"/>
+                <circle cx="10.8" cy="10.4" r="1.9"/>
+              </svg>
+              <span>琴键</span>
+            </button>
+
             <button id="theme-toggle" class="icon-btn" type="button" title="控制栏主题：跟随系统" aria-label="切换控制栏亮暗色模式" data-mode="system">
               <svg class="icon-theme-auto" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="8" cy="8" r="5.5"/>
@@ -250,10 +159,10 @@
               </svg>
             </button>
 
-            <button id="azur-reset-btn" class="icon-btn" type="button" title="重置视角" aria-label="重置视角" hidden>
+            <button id="azur-reset-btn" class="icon-btn" type="button" title="重置 Azur 视角" aria-label="重置视角" hidden>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3.2 7.2A5 5 0 1 1 4.5 11.4"/>
-                <path d="M3 3.6v3.6h3.6"/>
+                <path d="M3.2 8a4.8 4.8 0 1 0 1.4-3.4L2.8 6.4"/>
+                <path d="M2.8 3.2v3.2H6"/>
               </svg>
             </button>
 
@@ -275,11 +184,175 @@
               </svg>
             </button>
           </div>
+        </header>
+
+        <!-- Azur scene parameters sub-bar (kept on top alongside background controls; shown only when Azur is active) -->
+        <div class="hud-sub-bar" id="azur-top-controls" role="toolbar" aria-label="Azur 场景参数" hidden>
+          <div class="seg-control" data-azur-group="framing" role="radiogroup" aria-label="景别"></div>
+
+          <div class="popover-wrap dd-wrap" data-popover="azur-animation" data-azur-dropdown="animation">
+            <button class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="chip-label">动画</span>
+              <span class="dd-val" data-azur-label="animation">—</span>
+              <svg class="dd-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
+            </button>
+            <div class="dd-menu dd-menu-down dd-menu-dual" role="listbox" aria-label="动画列表" hidden>
+              <div class="dd-col">
+                <div class="dd-col-head">
+                  <span class="dd-col-title">常态待机</span>
+                  <span class="dd-col-badge">循环</span>
+                </div>
+                <div class="dd-col-list" data-azur-list="animation-loop"></div>
+              </div>
+              <div class="dd-col-divider" aria-hidden="true"></div>
+              <div class="dd-col">
+                <div class="dd-col-head">
+                  <span class="dd-col-title">互动演绎</span>
+                  <span class="dd-col-badge">单次</span>
+                </div>
+                <div class="dd-col-list" data-azur-list="animation-action"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="popover-wrap dd-wrap" data-popover="azur-camera" data-azur-dropdown="camera">
+            <button class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="chip-label">运镜</span>
+              <span class="dd-val" data-azur-label="camera">—</span>
+              <svg class="dd-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
+            </button>
+            <div class="dd-menu dd-menu-down" data-azur-list="camera" role="listbox" aria-label="运镜" hidden></div>
+          </div>
+
+          <div class="popover-wrap dd-wrap" data-popover="azur-atmosphere" data-azur-dropdown="atmosphere">
+            <button class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="chip-label">氛围</span>
+              <span class="dd-val" data-azur-label="atmosphere">—</span>
+              <svg class="dd-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
+            </button>
+            <div class="dd-menu dd-menu-down" data-azur-list="atmosphere" role="listbox" aria-label="氛围" hidden></div>
+          </div>
+
+          <div class="popover-wrap dd-wrap" data-popover="azur-lighting" data-azur-dropdown="lighting">
+            <button class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="chip-label">光影</span>
+              <span class="dd-val" data-azur-label="lighting">—</span>
+              <svg class="dd-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
+            </button>
+            <div class="dd-menu dd-menu-down" data-azur-list="lighting" role="listbox" aria-label="光影" hidden></div>
+          </div>
+
+          <div class="popover-wrap" data-popover="azur-speed" id="azur-speed-wrap" hidden>
+            <button id="azur-speed-btn" class="value-chip" type="button" title="动画播放速度 · 点击或滚轮调节" aria-expanded="false">
+              <span class="chip-label">速度</span>
+              <span id="azur-speed-val" class="chip-val">1.00x</span>
+            </button>
+            <div class="hud-popover hud-popover-down" id="azur-speed-popover" hidden>
+              <span class="pop-label">动画速度</span>
+              <input id="azur-speed-range" type="range" min="0.5" max="1.5" step="0.05" value="1" style="--progress:50%">
+              <span id="azur-speed-pop-val" class="pop-val">1.00x</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Non-blocking background loading popup -->
+        <div class="loading-toast" id="loading-toast" role="status" aria-live="polite" hidden>
+          <div class="loading-spinner" id="loading-spinner" aria-hidden="true"></div>
+          <div class="loading-copy">
+            <strong class="loading-title" id="loading-title">正在加载背景…</strong>
+            <span class="loading-sub" id="loading-sub">加载完成后将自动切换</span>
+          </div>
+          <button id="loading-retry" class="loading-btn" type="button" hidden>重试</button>
+          <button id="loading-cancel" class="loading-close" type="button" aria-label="取消加载" title="取消">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom floating control rail: Score, Auto-Play & Effects -->
+      <div class="hud-rail-wrap">
+        <p class="lyric-banner" id="lyric-banner" hidden></p>
+        <p class="hud-toast" id="hud-toast" role="status" aria-live="polite"></p>
+
+        <div class="hud-rail" id="hud-rail" role="toolbar" aria-label="曲谱与自动演奏控制">
+          <div class="rail-section" id="autoplay-rail-controls">
+            <button id="auto-play-btn" class="play-orb" type="button" title="开始自动演奏" aria-label="播放或暂停自动演奏" aria-pressed="false">
+              <svg class="icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M5.2 3.3a.8.8 0 0 1 1.22-.68l6.8 4.7a.8.8 0 0 1 0 1.36l-6.8 4.7a.8.8 0 0 1-1.22-.68V3.3z"/>
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="4.3" y="3.2" width="2.4" height="9.6" rx="1"/>
+                <rect x="9.3" y="3.2" width="2.4" height="9.6" rx="1"/>
+              </svg>
+            </button>
+
+            <button id="auto-stop-btn" class="icon-btn" type="button" title="停止并归零" aria-label="停止自动演奏">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="4" y="4" width="8" height="8" rx="1.5"/>
+              </svg>
+            </button>
+
+            <div class="eq-bars" id="auto-eq-bars" aria-hidden="true">
+              <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+              <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+              <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+            </div>
+
+            <!-- Song selector: expands upward only when catalog has songs; directly imports when empty -->
+            <div class="popover-wrap dd-wrap" id="auto-song-wrap" data-popover="auto-song" data-empty="true">
+              <button id="auto-song-btn" class="dd-btn song-btn" type="button" aria-haspopup="listbox" aria-expanded="false" title="选择曲谱或导入 JSON / MIDI">
+                <span class="chip-label">曲谱</span>
+                <span id="auto-song-label" class="dd-val song-name">导入曲谱</span>
+                <svg class="dd-chevron" id="auto-song-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
+              </button>
+              <div class="dd-menu song-menu" id="auto-song-list" role="listbox" aria-label="曲谱列表" hidden></div>
+            </div>
+
+            <div class="player-timeline">
+              <input id="auto-progress" class="timeline-range" type="range" min="0" max="1" step="10" value="0" style="--progress:0%" aria-label="演奏进度" disabled>
+              <span id="auto-time" class="timeline-time">0:00 / 0:00</span>
+            </div>
+
+            <span class="hud-divider" aria-hidden="true"></span>
+
+            <div class="popover-wrap" data-popover="auto-speed">
+              <button id="auto-speed-btn" class="value-chip" type="button" title="演奏倍速 · 点击或滚轮调节" aria-expanded="false">
+                <span class="chip-label">倍速</span>
+                <span id="auto-speed-val" class="chip-val">1.00x</span>
+              </button>
+              <div class="hud-popover hud-popover-up" id="auto-speed-popover" hidden>
+                <span class="pop-label">演奏倍速</span>
+                <input id="auto-speed-range" type="range" min="0.25" max="2.0" step="0.05" value="1.0" style="--progress:42.86%">
+                <span id="auto-speed-pop-val" class="pop-val">1.00x</span>
+              </div>
+            </div>
+
+            <button id="auto-import-btn" class="pill-btn" type="button" title="导入本地 JSON / MIDI 曲谱（也支持直接拖入窗口）">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2.5v7.5"/>
+                <path d="M5 6.8L8 10l3-3.2"/>
+                <path d="M2.5 11.5v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1"/>
+              </svg>
+              <span>导入</span>
+            </button>
+
+            <!-- Reserved click/hit effect skin switcher (ready for Dream & custom skins) -->
+            <div class="popover-wrap dd-wrap" data-popover="effect-skin">
+              <button id="effect-skin-btn" class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false" title="切换点击特效皮肤">
+                <span class="chip-label">特效</span>
+                <span id="effect-skin-label" class="dd-val">默认水波纹</span>
+                <svg class="dd-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
+              </button>
+              <div class="dd-menu" id="effect-skin-menu" role="listbox" aria-label="特效皮肤" hidden></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Subtle restore button shown only when HUD is hidden -->
+    <!-- Subtle restore button shown only when HUD is manually hidden -->
     <button id="hud-restore-btn" class="hud-restore-btn" type="button" title="显示控制栏 (H)" aria-label="显示控制栏" hidden>
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M1.5 8c1.1-2.9 3.6-4.7 6.5-4.7s5.4 1.8 6.5 4.7c-1.1 2.9-3.6 4.7-6.5 4.7S2.6 10.9 1.5 8z"/>

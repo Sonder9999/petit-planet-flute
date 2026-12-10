@@ -14,3 +14,11 @@ tmp/
 temp/
 *.tmp
 node_modules/
+
+# Local runtime config (not committed; see config.example.json)
+config.json
+
+# Local test scores (not committed; keep data/songs/.gitkeep)
+data/songs/*.json
+data/songs/*.mid
+data/songs/*.midi
