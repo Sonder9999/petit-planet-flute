@@ -279,13 +279,11 @@
   function syncControlsForActiveSource() {
     const isAzur = activeSource === "azur";
     const isCustom = activeSource === "custom";
-    const isPlanet = activeSource === "planet";
 
-    islandAzurGroup.hidden = !isAzur;
-    azurRailControls.hidden = !isAzur;
-    azurResetBtn.hidden = !isAzur;
+    if (islandAzurGroup) islandAzurGroup.hidden = !isAzur;
+    if (azurRailControls) azurRailControls.hidden = !isAzur;
+    if (azurResetBtn) azurResetBtn.hidden = !isAzur;
     customRailControls.hidden = !isCustom;
-    hudActions.classList.toggle("is-solo", isPlanet);
 
     if (isCustom) {
       const isPage = state.custom?.type === "page";
@@ -340,6 +338,8 @@
   document.addEventListener("pointerdown", event => {
     if (!event.target.closest(".popover-wrap")) closeAllPopovers();
   });
+
+  window.addEventListener("hud:close-popovers", () => closeAllPopovers());
 
   // ==================== Brief Non-blocking Loading Toast ====================
   function showLoadingToast(title, sub, { error = false, retryFn = null, autoHideMs = 2800 } = {}) {
@@ -558,8 +558,8 @@
 
     const modeSeg = hud.querySelector('[data-azur-group="mode"]');
     const framingSeg = hud.querySelector('[data-azur-group="framing"]');
-    renderAzurSegmented(modeSeg, "mode", view.groups.mode);
-    renderAzurSegmented(framingSeg, "framing", view.groups.framing);
+    if (modeSeg) renderAzurSegmented(modeSeg, "mode", view.groups.mode);
+    if (framingSeg) renderAzurSegmented(framingSeg, "framing", view.groups.framing);
 
     for (const id of ["animation", "camera", "atmosphere", "lighting"]) {
       renderAzurDropdown(id, view.groups[id]);
@@ -567,29 +567,29 @@
 
     activeAzurCamera = view.groups.camera?.value ?? null;
 
-    if (view.bgm) {
+    if (view.bgm && azurPlayOrb && azurEqBars && azurBgmRange) {
       azurPlayOrb.setAttribute("aria-pressed", String(Boolean(view.bgm.playing)));
       azurEqBars.classList.toggle("playing", Boolean(view.bgm.playing));
       const vol = Math.round(Number(view.bgm.volume ?? 45));
-      azurBgmVal.textContent = vol + "%";
-      azurBgmPopVal.textContent = vol + "%";
+      if (azurBgmVal) azurBgmVal.textContent = vol + "%";
+      if (azurBgmPopVal) azurBgmPopVal.textContent = vol + "%";
       azurBgmRange.value = String(vol);
       updateRangeProgress(azurBgmRange);
     }
 
-    azurSpeedWrap.hidden = !view.speed;
-    if (view.speed) {
+    if (azurSpeedWrap) azurSpeedWrap.hidden = !view.speed;
+    if (view.speed && azurSpeedRange) {
       azurSpeedRange.min = view.speed.min;
       azurSpeedRange.max = view.speed.max;
       azurSpeedRange.step = view.speed.step;
       azurSpeedRange.value = view.speed.value;
       updateRangeProgress(azurSpeedRange);
       const formatted = Number(view.speed.value).toFixed(2) + "x";
-      azurSpeedVal.textContent = formatted;
-      azurSpeedPopVal.textContent = formatted;
+      if (azurSpeedVal) azurSpeedVal.textContent = formatted;
+      if (azurSpeedPopVal) azurSpeedPopVal.textContent = formatted;
     }
 
-    azurResetBtn.hidden = activeSource !== "azur" || !view.reset;
+    if (azurResetBtn) azurResetBtn.hidden = activeSource !== "azur" || !view.reset;
   }
 
   // ==================== Source Loaders (With Keep-Alive Reuse) ====================
@@ -865,22 +865,28 @@
     saveSettings();
   });
 
-  // Azur BGM play/pause & volume
-  azurPlayOrb.addEventListener("click", () => activeAzurSend?.("bgmToggle"));
-  azurBgmRange.addEventListener("input", () => {
-    const v = Number(azurBgmRange.value);
-    azurBgmVal.textContent = v + "%";
-    azurBgmPopVal.textContent = v + "%";
-    updateRangeProgress(azurBgmRange);
-    activeAzurSend?.("bgmVolume", v);
-  });
-  azurBgmBtn.addEventListener("wheel", event => {
-    event.preventDefault();
-    const delta = event.deltaY < 0 ? 5 : -5;
-    const next = Math.min(100, Math.max(0, Number(azurBgmRange.value) + delta));
-    azurBgmRange.value = String(next);
-    azurBgmRange.dispatchEvent(new Event("input"));
-  }, { passive: false });
+  // Azur BGM play/pause & volume (guarded while Azur UI is commented out)
+  if (azurPlayOrb) {
+    azurPlayOrb.addEventListener("click", () => activeAzurSend?.("bgmToggle"));
+  }
+  if (azurBgmRange) {
+    azurBgmRange.addEventListener("input", () => {
+      const v = Number(azurBgmRange.value);
+      if (azurBgmVal) azurBgmVal.textContent = v + "%";
+      if (azurBgmPopVal) azurBgmPopVal.textContent = v + "%";
+      updateRangeProgress(azurBgmRange);
+      activeAzurSend?.("bgmVolume", v);
+    });
+  }
+  if (azurBgmBtn && azurBgmRange) {
+    azurBgmBtn.addEventListener("wheel", event => {
+      event.preventDefault();
+      const delta = event.deltaY < 0 ? 5 : -5;
+      const next = Math.min(100, Math.max(0, Number(azurBgmRange.value) + delta));
+      azurBgmRange.value = String(next);
+      azurBgmRange.dispatchEvent(new Event("input"));
+    }, { passive: false });
+  }
 
   // Azur segmented buttons & dropdown items
   hud.addEventListener("click", event => {
@@ -897,26 +903,32 @@
   });
 
   // Azur speed slider + wheel
-  azurSpeedRange.addEventListener("input", () => {
-    const val = Number(azurSpeedRange.value);
-    const label = val.toFixed(2) + "x";
-    azurSpeedVal.textContent = label;
-    azurSpeedPopVal.textContent = label;
-    updateRangeProgress(azurSpeedRange);
-    activeAzurSend?.("speed", val);
-  });
-  azurSpeedBtn.addEventListener("wheel", event => {
-    event.preventDefault();
-    const step = Number(azurSpeedRange.step) || 0.05;
-    const min = Number(azurSpeedRange.min) || 0.5;
-    const max = Number(azurSpeedRange.max) || 1.5;
-    const delta = event.deltaY < 0 ? step : -step;
-    const next = Math.min(max, Math.max(min, Number(azurSpeedRange.value) + delta));
-    azurSpeedRange.value = next.toFixed(2);
-    azurSpeedRange.dispatchEvent(new Event("input"));
-  }, { passive: false });
+  if (azurSpeedRange) {
+    azurSpeedRange.addEventListener("input", () => {
+      const val = Number(azurSpeedRange.value);
+      const label = val.toFixed(2) + "x";
+      if (azurSpeedVal) azurSpeedVal.textContent = label;
+      if (azurSpeedPopVal) azurSpeedPopVal.textContent = label;
+      updateRangeProgress(azurSpeedRange);
+      activeAzurSend?.("speed", val);
+    });
+  }
+  if (azurSpeedBtn && azurSpeedRange) {
+    azurSpeedBtn.addEventListener("wheel", event => {
+      event.preventDefault();
+      const step = Number(azurSpeedRange.step) || 0.05;
+      const min = Number(azurSpeedRange.min) || 0.5;
+      const max = Number(azurSpeedRange.max) || 1.5;
+      const delta = event.deltaY < 0 ? step : -step;
+      const next = Math.min(max, Math.max(min, Number(azurSpeedRange.value) + delta));
+      azurSpeedRange.value = next.toFixed(2);
+      azurSpeedRange.dispatchEvent(new Event("input"));
+    }, { passive: false });
+  }
 
-  azurResetBtn.addEventListener("click", () => activeAzurSend?.("reset"));
+  if (azurResetBtn) {
+    azurResetBtn.addEventListener("click", () => activeAzurSend?.("reset"));
+  }
 
   // Azur parallax mouse forwarding
   stage.addEventListener("pointermove", event => {
@@ -1048,7 +1060,10 @@
     if (!event.dataTransfer?.types.includes("Files")) return;
     event.preventDefault();
     const file = event.dataTransfer.files[0];
-    if (file) chooseLocalFile(file);
+    if (!file) return;
+    // Let auto-player.js handle .json / .mid / .midi score files
+    if (/\.(json|mid|midi)$/i.test(file.name)) return;
+    chooseLocalFile(file);
   });
 
   // ==================== Boot ====================

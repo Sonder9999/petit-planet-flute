@@ -13,6 +13,7 @@ window.fluteBackgrounds = {
       url: "https://planet.mihoyo.com/home",
       provider: "planet",
     },
+    /* Azur 动态壁纸暂时在前端隐藏，保留配置以便后续随时恢复
     {
       id: "azur",
       name: "Azur 动态壁纸",
@@ -21,5 +22,6 @@ window.fluteBackgrounds = {
       url: "https://azur-wallpaper.hodaru.com/",
       provider: "azur",
     },
+    */
   ],
 };
