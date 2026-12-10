@@ -338,6 +338,16 @@
               <span>导入</span>
             </button>
 
+            <!-- Switchable MIDI conversion algorithm selector -->
+            <div class="popover-wrap dd-wrap" id="midi-algo-wrap" data-popover="midi-algo">
+              <button id="midi-algo-btn" class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false" title="切换 MIDI 转谱算法">
+                <span class="chip-label">算法</span>
+                <span id="midi-algo-label" class="dd-val">智能人声</span>
+                <svg class="dd-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
+              </button>
+              <div class="dd-menu" id="midi-algo-menu" role="listbox" aria-label="MIDI 算法" hidden></div>
+            </div>
+
             <!-- Reserved click/hit effect skin switcher (ready for Dream & custom skins) -->
             <div class="popover-wrap dd-wrap" data-popover="effect-skin">
               <button id="effect-skin-btn" class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false" title="切换点击特效皮肤">

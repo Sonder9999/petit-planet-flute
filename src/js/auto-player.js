@@ -26,11 +26,25 @@
   const skinLabel = byId("effect-skin-label");
   const skinMenu = byId("effect-skin-menu");
 
+  // MIDI algorithm selector controls
+  const midiAlgoLabel = byId("midi-algo-label");
+  const midiAlgoMenu = byId("midi-algo-menu");
+  const MIDI_ALGO_STORAGE_KEY = "petit-planet-midi-algorithm";
+
   const AUTO_OWNER = Symbol("auto-player");
 
   let songsCatalog = [];
   let timeline = null;
   let currentSongId = null;
+  let currentLocalMidi = null; // { bytes: Uint8Array, fileName: string }
+  let midiAlgorithm = (() => {
+    try {
+      const saved = localStorage.getItem(MIDI_ALGO_STORAGE_KEY);
+      return window.ScoreParser?.normalizeMidiAlgorithm?.(saved, "adaptive") || "adaptive";
+    } catch {
+      return "adaptive";
+    }
+  })();
 
   // Playback scheduler state
   let playing = false;
@@ -299,13 +313,32 @@
     songList.replaceChildren(frag);
   }
 
+  function formatMidiSummary(parsed) {
+    const stats = parsed?.metadata?.midiStats;
+    if (!stats) {
+      return `${parsed.metadata.title}（${parsed.noteCount} 音符）`;
+    }
+    const parts = [
+      `${stats.algorithmName}`,
+      `${parsed.noteCount} 音符`,
+      `${parsed.metadata.key} 调`,
+    ];
+    if (stats.melodyTrackName) {
+      parts.push(`主轨 ${stats.melodyTrackName}`);
+    }
+    if (typeof stats.blackKeySnapRatio === "number") {
+      parts.push(`黑键吸附 ${stats.blackKeySnapRatio}%`);
+    }
+    return `${parsed.metadata.title}（${parts.join(" · ")}）`;
+  }
+
   async function fetchCatalog() {
     if (location.protocol === "file:") {
       renderSongMenu();
       return;
     }
     try {
-      const res = await fetch("/api/songs", { cache: "no-cache" });
+      const res = await fetch(`/api/songs?algorithm=${encodeURIComponent(midiAlgorithm)}`, { cache: "no-cache" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
       songsCatalog = Array.isArray(data.songs) ? data.songs : [];
@@ -315,13 +348,21 @@
     }
   }
 
-  async function loadBuiltInSong(id) {
+  async function loadBuiltInSong(id, { preservePositionMs = null, resumePlayback = false } = {}) {
     try {
-      const res = await fetch(`/api/songs/${encodeURIComponent(id)}`, { cache: "no-cache" });
+      const url = `/api/songs/${encodeURIComponent(id)}?algorithm=${encodeURIComponent(midiAlgorithm)}`;
+      const res = await fetch(url, { cache: "no-cache" });
       if (!res.ok) throw new Error("加载曲谱失败");
       const parsed = await res.json();
+      currentLocalMidi = null;
       setTimeline(parsed, id);
-      toast(`已载入：${parsed.metadata.title}（${parsed.noteCount} 音符）`);
+      if (typeof preservePositionMs === "number" && preservePositionMs > 0) {
+        seekTo(Math.min(parsed.totalDurationMs, preservePositionMs));
+      }
+      if (resumePlayback) {
+        await startPlayback();
+      }
+      toast(`已载入：${formatMidiSummary(parsed)}`);
     } catch (error) {
       console.error(error);
       toast("曲谱加载失败，请确认 ElysiaJS 服务已启动");
@@ -337,18 +378,99 @@
       if (lower.endsWith(".json")) {
         const text = await file.text();
         parsed = window.ScoreParser.parseJsonScore(text, name);
+        currentLocalMidi = null;
       } else if (lower.endsWith(".mid") || lower.endsWith(".midi")) {
-        const buf = await file.arrayBuffer();
-        parsed = window.ScoreParser.parseMidiBytes(new Uint8Array(buf), name);
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        parsed = window.ScoreParser.parseMidiBytes(bytes, name, { algorithm: midiAlgorithm });
+        currentLocalMidi = { bytes, fileName: name };
       } else {
         toast("仅支持 .json / .mid / .midi 曲谱文件");
         return;
       }
       setTimeline(parsed, null);
-      toast(`已导入：${parsed.metadata.title}（${parsed.noteCount} 音符 · ${parsed.metadata.key} 调）`);
+      toast(`已导入：${formatMidiSummary(parsed)}`);
     } catch (error) {
       console.error("Score parse failed:", error);
       toast(error?.message || "曲谱解析失败");
+    }
+  }
+
+  // ==================== MIDI Algorithm Switcher ====================
+  function renderMidiAlgoMenu() {
+    const list = window.ScoreParser?.MIDI_ALGORITHMS || [];
+    const active = list.find(item => item.id === midiAlgorithm) || list[0];
+    if (midiAlgoLabel && active) {
+      midiAlgoLabel.textContent = active.name;
+    }
+    if (!midiAlgoMenu || !list.length) return;
+
+    const items = list.map(algo => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dd-item";
+      btn.dataset.midiAlgo = algo.id;
+      btn.setAttribute("role", "option");
+      const selected = algo.id === midiAlgorithm;
+      btn.classList.toggle("active", selected);
+      btn.setAttribute("aria-selected", String(selected));
+
+      const titleSpan = document.createElement("span");
+      titleSpan.textContent = algo.label;
+      const metaSpan = document.createElement("small");
+      metaSpan.className = "dd-meta";
+      metaSpan.textContent = algo.description;
+      btn.append(titleSpan, metaSpan);
+      return btn;
+    });
+    midiAlgoMenu.replaceChildren(...items);
+  }
+
+  async function setMidiAlgorithm(nextAlgo, { silent = false, persist = true } = {}) {
+    const normalized = window.ScoreParser?.normalizeMidiAlgorithm?.(nextAlgo, "adaptive") || "adaptive";
+    const changed = normalized !== midiAlgorithm;
+    midiAlgorithm = normalized;
+    if (persist) {
+      try {
+        localStorage.setItem(MIDI_ALGO_STORAGE_KEY, midiAlgorithm);
+      } catch {}
+    }
+    renderMidiAlgoMenu();
+    if (!changed) return;
+
+    fetchCatalog();
+
+    // Re-parse active MIDI song immediately while preserving playback progress
+    const isActiveMidi = timeline?.metadata?.sourceFormat === "midi";
+    if (isActiveMidi) {
+      const wasPlaying = playing;
+      const savedPos = positionMs;
+      if (currentSongId) {
+        await loadBuiltInSong(currentSongId, { preservePositionMs: savedPos, resumePlayback: wasPlaying });
+        return;
+      }
+      if (currentLocalMidi) {
+        try {
+          const parsed = window.ScoreParser.parseMidiBytes(
+            currentLocalMidi.bytes,
+            currentLocalMidi.fileName,
+            { algorithm: midiAlgorithm }
+          );
+          setTimeline(parsed, null);
+          if (savedPos > 0) seekTo(Math.min(parsed.totalDurationMs, savedPos));
+          if (wasPlaying) await startPlayback();
+          if (!silent) toast(`已切换算法：${formatMidiSummary(parsed)}`);
+          return;
+        } catch (error) {
+          console.error("Re-parse MIDI failed:", error);
+          toast(error?.message || "切换算法后重新解析失败");
+          return;
+        }
+      }
+    }
+
+    if (!silent) {
+      const info = (window.ScoreParser?.MIDI_ALGORITHMS || []).find(a => a.id === midiAlgorithm);
+      toast(`MIDI 算法已切换为：${info?.label || midiAlgorithm}`);
     }
   }
 
@@ -429,6 +551,15 @@
     window.dispatchEvent(new CustomEvent("hud:close-popovers"));
   });
 
+  if (midiAlgoMenu) {
+    midiAlgoMenu.addEventListener("click", event => {
+      const item = event.target.closest("button.dd-item[data-midi-algo]");
+      if (!item) return;
+      setMidiAlgorithm(item.dataset.midiAlgo);
+      window.dispatchEvent(new CustomEvent("hud:close-popovers"));
+    });
+  }
+
   window.addEventListener("flute:skins-changed", renderSkinMenu);
   window.addEventListener("flute:skin-selected", renderSkinMenu);
 
@@ -450,6 +581,7 @@
   setSpeed(1.0);
   syncUiState();
   renderSkinMenu();
+  renderMidiAlgoMenu();
   fetchCatalog();
 
   if (window.fluteConfigReady) {
@@ -460,6 +592,15 @@
         window.fluteEffects.setSkin(config.defaultSkin);
         renderSkinMenu();
       }
+      if (config.defaultMidiAlgorithm) {
+        let hasSaved = false;
+        try {
+          hasSaved = Boolean(localStorage.getItem(MIDI_ALGO_STORAGE_KEY));
+        } catch {}
+        if (!hasSaved) {
+          setMidiAlgorithm(config.defaultMidiAlgorithm, { silent: true, persist: false });
+        }
+      }
     });
   }
 
@@ -469,8 +610,10 @@
     stop: stopPlayback,
     seek: seekTo,
     setSpeed,
+    setMidiAlgorithm,
+    getMidiAlgorithm: () => midiAlgorithm,
     importScoreFile,
     loadBuiltInSong,
-    getState: () => ({ playing, speed, positionMs, timeline }),
+    getState: () => ({ playing, speed, positionMs, midiAlgorithm, timeline }),
   };
 })();
