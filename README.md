@@ -9,12 +9,13 @@
   - **顶部控制栏（场景与视图）**：背景来源切换（默认星布谷地 / 自定义背景）、当前背景专属参数（本地背景图、网址、缩放、模糊），右侧集成琴键显隐、主题切换（自动 / 浅色 / 深色）、全屏与隐藏控制栏。
   - **底部控制栏（曲谱与演奏）**：播放/暂停、停止、频谱条、曲谱选择（向上展开；无曲库时直接触发本地导入）、进度条与时间、倍速调节（`0.25x`–`2.00x`）、导入谱面与按键特效皮肤切换，上方附带实时歌词横幅。
   - 鼠标长时间未悬停在控制栏上时自动淡出隐藏，移动鼠标即可重新呼出。
-- **JSON / MIDI 自动演奏**：
+- **JSON / MIDI 自动演奏（双算法可切换）**：
   - 将 `.json` / `.mid` / `.midi` 乐谱放入 `data/songs/` 即可自动被曲库扫描加载，也支持在网页中点击导入或直接拖入窗口。
-  - MIDI 解析对齐主项目 `MidiScoreParser` 规则（忽略打击乐通道 9、自动移调至 C 大调、黑键就近吸附、7 键映射与多拍速处理）。
-- **可扩展按键特效皮肤架构**：
-  - 内置 `window.fluteEffects` 皮肤注册表（默认启用「默认水波纹」皮肤），自动响应手动演奏与自动演奏的按下/松开事件。
-  - 后续可直接通过 `window.fluteEffects.registerSkin({ id, name, onHit, onRelease })` 接入自定义点击/落键皮肤（如静思浮梦点击特效皮肤等），无需改动演奏核心代码。
+  - 底部控制栏支持实时切换 **智能人声（推荐）**（主旋律识别、人声优先/空窗伴奏、分段移调）与 **经典全局**（全轨合并 Skyline、全曲单一全局移调）两种 MIDI 转谱算法，切换后自动按当前进度重解析。
+- **按键特效皮肤与下落谱面（内置静思浮梦）**：
+  - 内置「默认水波纹」与「静思浮梦」双皮肤，可在底部控制栏一键切换并自动记忆选择，也可通过 `config.json` 的 `defaultSkin` 指定默认皮肤。
+  - **静思浮梦皮肤**完整移植并针对 Web 优化自 `better-petit-planet` 主项目：包含七轨下落音符（单键 / 长按双贴图）、翠绿长按光柱、和弦同步丝带、10 层长按持续粒子以及 64 帧 60fps 点击炸开序列帧图集（WebP 压缩优化 + `ImageBitmap` 预解码 + 空闲自动休眠）。
+  - 可通过 `window.fluteEffects.registerSkin({ id, name, onActivate, onDeactivate, onHit, onRelease })` 继续扩展更多自定义皮肤。
 - **配置文件自定义**：
   - 可复制 `config.example.json` 为 `config.json` 自定义默认背景、主题、演奏倍速、默认特效皮肤与琴键显隐；`config.json` 已加入 `.gitignore`，不会提交到仓库。
 
@@ -41,7 +42,8 @@ music_play/
 │   └── songs/            # 本地曲谱目录（支持 .json / .mid / .midi，不提交至 Git）
 ├── assets/
 │   ├── C5.wav ... B5.wav
-│   └── note-bank.js
+│   ├── note-bank.js
+│   └── skins/dream/     # 静思浮梦皮肤贴图与 64 帧 WebP 击打炸开图集
 └── src/
     ├── styles/
     │   ├── instrument.css
@@ -51,6 +53,7 @@ music_play/
         ├── providers.js
         ├── score-parser.js   # JSON / MIDI 通用解析器（浏览器 & Bun 双端）
         ├── effects.js        # 可扩展按键特效皮肤注册表
+        ├── dream-skin.js    # 静思浮梦皮肤 Canvas 2D 渲染器（下落音符/光柱/粒子/击打炸开）
         ├── instrument.js     # Web Audio 竖笛发声引擎
         ├── auto-player.js    # 自动演奏调度器与底部控制栏联动
         └── app.js            # 背景切换、配置加载与顶部控制栏管理
@@ -74,4 +77,5 @@ bun run start   # 生产启动，默认监听 http://localhost:3000（支持 POR
 | `GET /api/songs` | 扫描并返回 `data/songs/` 中的曲谱列表 |
 | `GET /api/songs/:id` | 获取并解析指定曲谱（支持 JSON 与 MIDI） |
 | `POST /api/parse` | 解析上传的 `.json` / `.mid` / `.midi` 文件 |
-| `GET /api/skins` | 获取已注册的特效皮肤清单（预留扩展接口） |
+| `GET /api/midi/algorithms` | 获取可用的 MIDI 转谱算法列表（`adaptive` / `classic`） |
+| `GET /api/skins` | 获取已注册的特效皮肤清单（`default` / `dream`） |

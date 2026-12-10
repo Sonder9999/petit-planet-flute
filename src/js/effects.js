@@ -1,11 +1,20 @@
 "use strict";
 
 // Extensible hit/click visual effects & skin registry.
-// Future custom skins (e.g. Dream click/hold particle skin) can register via:
-//   window.fluteEffects.registerSkin({ id, name, onHit, onRelease })
+// Custom skins can register via:
+//   window.fluteEffects.registerSkin({ id, name, onActivate, onDeactivate, onHit, onRelease })
 (() => {
+  const STORAGE_KEY = "petit-planet-effect-skin";
   const skins = new Map();
   let activeSkinId = "default";
+  let pendingPreferredSkinId = null;
+
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) pendingPreferredSkinId = saved;
+  } catch {
+    // Ignore storage restriction in private/file mode
+  }
 
   function defaultRipple(noteEl) {
     if (!noteEl) return;
@@ -19,24 +28,63 @@
   skins.set("default", {
     id: "default",
     name: "默认水波纹",
+    onActivate() {},
+    onDeactivate() {},
     onHit() {},
     onRelease(ctx) {
       if (ctx.ripple) defaultRipple(ctx.button);
     },
   });
 
+  function applySkin(id, { persist = false } = {}) {
+    if (!skins.has(id)) return false;
+    const prevId = activeSkinId;
+    if (prevId !== id) {
+      try {
+        skins.get(prevId)?.onDeactivate?.();
+      } catch (error) {
+        console.error("[fluteEffects] onDeactivate error:", error);
+      }
+      activeSkinId = id;
+      document.documentElement.dataset.effectSkin = id;
+      try {
+        skins.get(id)?.onActivate?.();
+      } catch (error) {
+        console.error("[fluteEffects] onActivate error:", error);
+      }
+    } else {
+      document.documentElement.dataset.effectSkin = id;
+    }
+
+    if (persist) {
+      pendingPreferredSkinId = id;
+      try {
+        localStorage.setItem(STORAGE_KEY, id);
+      } catch {
+        // Ignore storage failure
+      }
+    }
+
+    window.dispatchEvent(new CustomEvent("flute:skin-selected", { detail: { id } }));
+    return true;
+  }
+
   function registerSkin(skin) {
     if (!skin?.id || !skin?.name) return;
     skins.set(skin.id, skin);
     window.dispatchEvent(new CustomEvent("flute:skins-changed"));
+
+    if (pendingPreferredSkinId && pendingPreferredSkinId === skin.id && activeSkinId !== skin.id) {
+      applySkin(skin.id, { persist: false });
+    }
   }
 
-  function setSkin(id) {
-    if (!skins.has(id)) return false;
-    activeSkinId = id;
-    document.documentElement.dataset.effectSkin = id;
-    window.dispatchEvent(new CustomEvent("flute:skin-selected", { detail: { id } }));
-    return true;
+  function setSkin(id, options = { persist: true }) {
+    if (!skins.has(id)) {
+      pendingPreferredSkinId = id;
+      return false;
+    }
+    return applySkin(id, options);
   }
 
   function getActiveSkin() {

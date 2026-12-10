@@ -5,6 +5,29 @@
   const MIN_TAP_MS = 20;
   const MAX_TAP_MS = 500;
   const MAJOR_SCALE = new Set([0, 2, 4, 5, 7, 9, 11]);
+  const MAJOR_SCALE_ARR = [0, 2, 4, 5, 7, 9, 11];
+
+  const MIDI_ALGORITHMS = [
+    {
+      id: "adaptive",
+      name: "智能人声",
+      label: "智能人声（推荐）",
+      description: "主旋律识别 · 人声优先/空窗伴奏 · 分段移调",
+    },
+    {
+      id: "classic",
+      name: "经典全局",
+      label: "经典全局",
+      description: "全轨合并 Skyline · 全曲单一全局移调",
+    },
+  ];
+
+  const VALID_MIDI_ALGORITHMS = new Set(MIDI_ALGORITHMS.map(a => a.id));
+
+  function normalizeMidiAlgorithm(raw, fallback = "adaptive") {
+    const val = typeof raw === "string" ? raw.trim().toLowerCase() : "";
+    return VALID_MIDI_ALGORITHMS.has(val) ? val : fallback;
+  }
 
   const LANE_INFO = {
     A: { key: "A", code: "KeyA", pitch: "C5", degree: "1", index: 0 },
@@ -33,6 +56,7 @@
   };
 
   const KEY_NAMES = ["C", "B", "Bb", "A", "Ab", "G", "Gb", "F", "E", "Eb", "D", "Db"];
+  const VOCAL_NAME_RE = /(vocal|melody|voice|lead|sing|主旋律|人声|ボーカル|メロディ)/i;
 
   function mod12(n) {
     return ((n % 12) + 12) % 12;
@@ -91,16 +115,20 @@
     const events = sanitizeEvents(rawEvents, options);
     const last = events[events.length - 1];
     const totalDurationMs = last ? last.timeMs + Math.max(last.durationMs, 350) : 0;
+    const metaOut = {
+      title: metadata.title || "未命名曲谱",
+      artist: metadata.artist || "",
+      bpm: Number.isFinite(Number(metadata.bpm)) && Number(metadata.bpm) > 0 ? Number(metadata.bpm) : 120,
+      timeSignature: metadata.timeSignature || metadata.time_signature || "4/4",
+      instrument: metadata.instrument || "recorder",
+      key: metadata.key || "C",
+      sourceFormat: metadata.sourceFormat || "json",
+    };
+    if (metadata.midiStats) {
+      metaOut.midiStats = metadata.midiStats;
+    }
     return {
-      metadata: {
-        title: metadata.title || "未命名曲谱",
-        artist: metadata.artist || "",
-        bpm: Number.isFinite(Number(metadata.bpm)) && Number(metadata.bpm) > 0 ? Number(metadata.bpm) : 120,
-        timeSignature: metadata.timeSignature || metadata.time_signature || "4/4",
-        instrument: metadata.instrument || "recorder",
-        key: metadata.key || "C",
-        sourceFormat: metadata.sourceFormat || "json",
-      },
+      metadata: metaOut,
       totalDurationMs,
       noteCount: events.length,
       events,
@@ -200,52 +228,303 @@
     return value;
   }
 
-  function findBestTransposeShiftToC(notes) {
+  function findBestShiftFromHistogram(hist) {
     let bestShift = 0;
     let bestScore = -1;
+    let bestDist = 99;
     for (let shift = 0; shift < 12; shift++) {
       let score = 0;
-      for (const n of notes) {
-        if (MAJOR_SCALE.has(mod12(n.noteNumber + shift))) score++;
+      for (const pitch of MAJOR_SCALE_ARR) {
+        score += hist[mod12(pitch - shift)];
       }
-      if (score > bestScore) {
+      const dist = Math.min(shift, 12 - shift);
+      if (score > bestScore || (score === bestScore && dist < bestDist)) {
         bestScore = score;
         bestShift = shift;
+        bestDist = dist;
       }
     }
-    return bestShift;
+    return { shift: bestShift, inScaleCount: bestScore };
   }
 
-  function extractSkylineMelody(timedNotes, chordWindowMs = 35, minIntervalMs = 25) {
-    const sorted = [...timedNotes].sort((a, b) => a.startMs - b.startMs || b.noteNumber - a.noteNumber);
-    const result = [];
-    let i = 0;
-    while (i < sorted.length) {
-      const baseTime = sorted[i].startMs;
-      let highest = sorted[i];
-      let j = i + 1;
-      while (j < sorted.length && sorted[j].startMs - baseTime <= chordWindowMs) {
-        if (sorted[j].noteNumber > highest.noteNumber) highest = sorted[j];
-        j++;
+  function findBestTransposeShiftToC(notes) {
+    const hist = new Array(12).fill(0);
+    for (const n of notes) hist[mod12(n.noteNumber)]++;
+    return findBestShiftFromHistogram(hist).shift;
+  }
+
+  function extractSkylineMelody(timedNotes, chordWindowMs = 80, minIntervalMs = 110) {
+    if (timedNotes.length <= 1) return timedNotes;
+    const window = Math.max(0, Math.min(300, chordWindowMs));
+    const minInterval = Math.max(0, Math.min(500, minIntervalMs));
+    const ordered = [...timedNotes].sort(
+      (a, b) => a.startMs - b.startMs || b.noteNumber - a.noteNumber || b.durationMs - a.durationMs
+    );
+
+    const skyline = [];
+    for (let i = 0; i < ordered.length;) {
+      let best = ordered[i];
+      const start = best.startMs;
+      i++;
+      while (i < ordered.length && ordered[i].startMs - start <= window) {
+        const cand = ordered[i++];
+        if (
+          cand.noteNumber > best.noteNumber ||
+          (cand.noteNumber === best.noteNumber && cand.durationMs > best.durationMs)
+        ) {
+          best = cand;
+        }
       }
-      if (!result.length || highest.startMs - result[result.length - 1].startMs >= minIntervalMs) {
-        result.push(highest);
+      skyline.push({ ...best, startMs: start });
+    }
+
+    // Sustained melody notes mask lower accompaniment onsets for up to 600ms
+    const result = [skyline[0]];
+    for (let i = 1; i < skyline.length; i++) {
+      const note = skyline[i];
+      const prev = result[result.length - 1];
+      const gap = note.startMs - prev.startMs;
+      if (gap < minInterval) {
+        if (note.noteNumber > prev.noteNumber && gap <= window) {
+          result[result.length - 1] = { ...note, startMs: prev.startMs };
+        }
+        continue;
       }
-      i = j;
+      if (gap >= Math.min(prev.durationMs - 20, 600) || note.noteNumber >= prev.noteNumber) {
+        result.push(note);
+      }
     }
     return result;
   }
 
   /**
-   * Parses Standard MIDI File bytes (.mid / .midi) using the same 7-key mapping
-   * rules as BetterPetitPlanet's MidiScoreParser.
+   * Adaptive algorithm helper: score each non-percussion track for vocal/melody likelihood.
+   */
+  function scoreMelodyTracks(timedNotes) {
+    const byTrack = new Map();
+    for (const n of timedNotes) {
+      let arr = byTrack.get(n.trackIndex);
+      if (!arr) {
+        arr = [];
+        byTrack.set(n.trackIndex, arr);
+      }
+      arr.push(n);
+    }
+
+    const candidates = [];
+    for (const [trackIndex, tnotes] of byTrack.entries()) {
+      if (tnotes.length < 15) continue;
+      tnotes.sort((a, b) => a.startMs - b.startMs);
+
+      const onsetCounts = new Map();
+      let inVocalRange = 0;
+      const pitches = new Array(tnotes.length);
+      for (let i = 0; i < tnotes.length; i++) {
+        const n = tnotes[i];
+        onsetCounts.set(n.startMs, (onsetCounts.get(n.startMs) || 0) + 1);
+        if (n.noteNumber >= 55 && n.noteNumber <= 81) inVocalRange++;
+        pitches[i] = n.noteNumber;
+      }
+
+      let monoOnsets = 0;
+      for (const c of onsetCounts.values()) {
+        if (c === 1) monoOnsets++;
+      }
+      const monophony = onsetCounts.size ? monoOnsets / onsetCounts.size : 0;
+      const vocalRangeRatio = inVocalRange / tnotes.length;
+
+      let stepwiseCount = 0;
+      for (let i = 1; i < tnotes.length; i++) {
+        const diff = Math.abs(tnotes[i].noteNumber - tnotes[i - 1].noteNumber);
+        if (diff >= 1 && diff <= 5) stepwiseCount++;
+      }
+      const stepwiseRatio = tnotes.length > 1 ? stepwiseCount / (tnotes.length - 1) : 0;
+
+      pitches.sort((a, b) => a - b);
+      const medianPitch = pitches[pitches.length >> 1];
+      const trackName = tnotes[0].trackName || "";
+      const keywordBonus = VOCAL_NAME_RE.test(trackName) ? 1.0 : 0.0;
+      const bassPenalty = medianPitch < 52 ? -1.0 : 0.0;
+
+      const score =
+        monophony * 2.5 +
+        vocalRangeRatio * 2.0 +
+        stepwiseRatio * 2.0 +
+        keywordBonus * 3.0 +
+        bassPenalty;
+
+      candidates.push({
+        trackIndex,
+        trackName: trackName || `Track ${trackIndex}`,
+        noteCount: tnotes.length,
+        monophony: Math.round(monophony * 1000) / 1000,
+        vocalRangeRatio: Math.round(vocalRangeRatio * 1000) / 1000,
+        stepwiseRatio: Math.round(stepwiseRatio * 1000) / 1000,
+        medianPitch,
+        score: Math.round(score * 100) / 100,
+      });
+    }
+
+    candidates.sort((a, b) => b.score - a.score || b.noteCount - a.noteCount);
+    return { candidates, distinctTrackCount: byTrack.size };
+  }
+
+  /**
+   * Adaptive algorithm helper: Vocal-Priority + Instrumental-Fallback.
+   */
+  function selectAdaptiveMelodyNotes(timedNotes, options = {}) {
+    const gapThresholdMs = options.vocalGapThresholdMs ?? 2000;
+    const padMs = options.vocalPadMs ?? 250;
+    const { candidates, distinctTrackCount } = scoreMelodyTracks(timedNotes);
+
+    const top = candidates[0] || null;
+    const hasDedicatedVocalTrack =
+      Boolean(top) &&
+      distinctTrackCount >= 2 &&
+      top.monophony >= 0.8 &&
+      top.vocalRangeRatio >= 0.55 &&
+      top.score >= 4.2;
+
+    if (!hasDedicatedVocalTrack) {
+      const sky = extractSkylineMelody(timedNotes, options.chordWindowMs ?? 80, options.minIntervalMs ?? 110);
+      return {
+        chosen: sky,
+        mode: "piano-skyline",
+        melodyTrack: null,
+        vocalNoteCount: 0,
+        fallbackNoteCount: sky.length,
+        vocalSegmentCount: 0,
+        tracks: candidates,
+      };
+    }
+
+    const vocalNotes = timedNotes
+      .filter(n => n.trackIndex === top.trackIndex)
+      .sort((a, b) => a.startMs - b.startMs);
+    const otherNotes = timedNotes.filter(n => n.trackIndex !== top.trackIndex);
+
+    // Merge active vocal phrases
+    const intervals = [];
+    for (const n of vocalNotes) {
+      const s = Math.max(0, n.startMs - padMs);
+      const e = n.startMs + n.durationMs + padMs;
+      if (intervals.length && s <= intervals[intervals.length - 1][1] + gapThresholdMs) {
+        intervals[intervals.length - 1][1] = Math.max(intervals[intervals.length - 1][1], e);
+      } else {
+        intervals.push([s, e]);
+      }
+    }
+
+    function isInVocalInterval(ms) {
+      for (let i = 0; i < intervals.length; i++) {
+        if (ms >= intervals[i][0] && ms <= intervals[i][1]) return true;
+      }
+      return false;
+    }
+
+    const vocalClean = extractSkylineMelody(vocalNotes, 40, 90);
+    const fallbackRaw = otherNotes.filter(n => !isInVocalInterval(n.startMs));
+    const fallbackClean = fallbackRaw.length
+      ? extractSkylineMelody(fallbackRaw, options.chordWindowMs ?? 80, options.minIntervalMs ?? 110)
+      : [];
+
+    const merged = [...vocalClean, ...fallbackClean].sort((a, b) => a.startMs - b.startMs);
+    return {
+      chosen: merged,
+      mode: "vocal-priority",
+      melodyTrack: top,
+      vocalNoteCount: vocalClean.length,
+      fallbackNoteCount: fallbackClean.length,
+      vocalSegmentCount: intervals.length,
+      tracks: candidates,
+    };
+  }
+
+  /**
+   * Adaptive algorithm helper: sliding-window segment key tracking with hysteresis.
+   */
+  function buildSegmentKeyTracker(allNotes, { windowMs = 12000, stepMs = 4000, switchMargin = 0.1, singleKeyThreshold = 0.88 } = {}) {
+    if (!allNotes.length) {
+      return { getShift: () => 0, segments: [{ timeMs: 0, shift: 0, key: "C" }] };
+    }
+
+    // If the entire song already fits a single major key strongly (e.g. >= 88%),
+    // keep one stable key to avoid false switches on brief chromatic riffs.
+    const globalHist = new Array(12).fill(0);
+    for (const n of allNotes) globalHist[mod12(n.noteNumber)]++;
+    const globalBest = findBestShiftFromHistogram(globalHist);
+    if (globalBest.inScaleCount / allNotes.length >= singleKeyThreshold) {
+      const key = KEY_NAMES[mod12(globalBest.shift)] || "C";
+      return {
+        getShift: () => globalBest.shift,
+        segments: [{ timeMs: 0, shift: globalBest.shift, key }],
+      };
+    }
+
+    let maxTime = 0;
+    for (const n of allNotes) {
+      if (n.startMs > maxTime) maxTime = n.startMs;
+    }
+
+    // Initialize from first window (fallback to global if too sparse)
+    const firstWindow = allNotes.filter(n => n.startMs < windowMs);
+    let currentShift = findBestTransposeShiftToC(firstWindow.length >= 8 ? firstWindow : allNotes);
+
+    const grid = [];
+    const halfWin = windowMs / 2;
+    for (let t = 0; t <= maxTime + stepMs; t += stepMs) {
+      const hist = new Array(12).fill(0);
+      let count = 0;
+      const lo = t - halfWin;
+      const hi = t + halfWin;
+      for (const n of allNotes) {
+        if (n.startMs >= lo && n.startMs < hi) {
+          hist[mod12(n.noteNumber)]++;
+          count++;
+        }
+      }
+
+      if (count >= 8) {
+        let currentInScale = 0;
+        for (const p of MAJOR_SCALE_ARR) currentInScale += hist[mod12(p - currentShift)];
+        const currentRate = currentInScale / count;
+
+        const best = findBestShiftFromHistogram(hist);
+        const bestRate = best.inScaleCount / count;
+        if (best.shift !== currentShift && bestRate - currentRate >= switchMargin) {
+          currentShift = best.shift;
+        }
+      }
+      grid.push({ timeMs: t, shift: currentShift, key: KEY_NAMES[mod12(currentShift)] || "C" });
+    }
+
+    const segments = [];
+    for (const item of grid) {
+      if (!segments.length || segments[segments.length - 1].shift !== item.shift) {
+        segments.push(item);
+      }
+    }
+
+    function getShift(ms) {
+      const idx = Math.min(grid.length - 1, Math.max(0, Math.round(ms / stepMs)));
+      return grid[idx].shift;
+    }
+
+    return { getShift, segments };
+  }
+
+  /**
+   * Parses Standard MIDI File bytes (.mid / .midi) with switchable algorithms:
+   *  - "adaptive": Vocal-Priority + Instrumental-Fallback + Segment Key Tracking
+   *  - "classic":  Global single-key transpose + full-track Skyline
    */
   function parseMidiBytes(buffer, fileName = "", options = {}) {
+    const algorithm = normalizeMidiAlgorithm(options.algorithm, "adaptive");
     const {
       ignorePercussion = true,
       autoTransposeToC = true,
       snapBlackKeys = true,
-      melodyOnly = false,
+      melodyOnly = true,
       defaultTapMs = 85,
       minHoldMs = 320,
     } = options;
@@ -266,7 +545,7 @@
     let offset = 8 + headerLength;
     const tempoChanges = [{ tick: 0, usPerBeat: 500000 }]; // default 120 BPM
     const rawNotes = [];
-    let trackTitle = "";
+    let firstTrackTitle = "";
     let timeSignature = "4/4";
 
     for (let t = 0; t < trackCount && offset + 8 <= bytes.length; t++) {
@@ -280,6 +559,7 @@
       const state = { pos: chunkStart };
       let tick = 0;
       let runningStatus = 0;
+      let currentTrackName = "";
       const activeNotes = new Map();
 
       while (state.pos < chunkEnd) {
@@ -305,10 +585,13 @@
             if (usPerBeat > 0) tempoChanges.push({ tick, usPerBeat });
           } else if (metaType === 0x58 && len >= 2 && state.pos + 2 <= chunkEnd) {
             timeSignature = `${bytes[state.pos]}/${1 << bytes[state.pos + 1]}`;
-          } else if (metaType === 0x03 && !trackTitle && len > 0) {
+          } else if (metaType === 0x03 && len > 0) {
             try {
               const decoded = new TextDecoder("utf-8", { fatal: false }).decode(bytes.subarray(state.pos, dataEnd)).trim();
-              if (decoded) trackTitle = decoded;
+              if (decoded) {
+                if (!currentTrackName) currentTrackName = decoded;
+                if (!firstTrackTitle) firstTrackTitle = decoded;
+              }
             } catch {}
           }
           state.pos = dataEnd;
@@ -335,6 +618,9 @@
               if (stack && stack.length) {
                 const start = stack.shift();
                 rawNotes.push({
+                  trackIndex: t,
+                  trackName: currentTrackName,
+                  channel,
                   noteNumber: start.noteNumber,
                   startTick: start.startTick,
                   endTick: Math.max(start.startTick + 1, tick),
@@ -351,6 +637,9 @@
       for (const stack of activeNotes.values()) {
         for (const start of stack) {
           rawNotes.push({
+            trackIndex: t,
+            trackName: currentTrackName,
+            channel: 0,
             noteNumber: start.noteNumber,
             startTick: start.startTick,
             endTick: Math.max(start.startTick + ppq / 4, tick),
@@ -387,20 +676,76 @@
       return seg.ms + ((t - seg.tick) * seg.usPerBeat) / (ppq * 1000);
     }
 
-    const transposeShift = autoTransposeToC ? findBestTransposeShiftToC(rawNotes) : 0;
     const timed = rawNotes.map(n => {
       const startMs = Math.max(0, Math.round(tickToMs(n.startTick)));
       const endMs = Math.max(startMs + 1, Math.round(tickToMs(n.endTick)));
-      return { noteNumber: n.noteNumber, startMs, durationMs: endMs - startMs };
+      return {
+        trackIndex: n.trackIndex,
+        trackName: n.trackName,
+        channel: n.channel,
+        noteNumber: n.noteNumber,
+        startMs,
+        durationMs: endMs - startMs,
+      };
     });
 
-    const chosen = melodyOnly ? extractSkylineMelody(timed) : timed;
+    let chosen;
+    let getShiftForMs;
+    let keyLabel;
+    let midiStats;
+
+    if (algorithm === "adaptive") {
+      const selection = selectAdaptiveMelodyNotes(timed, options);
+      chosen = selection.chosen;
+      const tracker = autoTransposeToC
+        ? buildSegmentKeyTracker(timed)
+        : { getShift: () => 0, segments: [{ timeMs: 0, shift: 0, key: "C" }] };
+      getShiftForMs = tracker.getShift;
+      const uniqueKeys = [];
+      for (const seg of tracker.segments) {
+        if (!uniqueKeys.length || uniqueKeys[uniqueKeys.length - 1] !== seg.key) {
+          uniqueKeys.push(seg.key);
+        }
+      }
+      keyLabel = uniqueKeys.join("→") || "C";
+      midiStats = {
+        algorithm: "adaptive",
+        algorithmName: "智能人声",
+        mode: selection.mode,
+        melodyTrackName: selection.melodyTrack ? selection.melodyTrack.trackName : null,
+        melodyTrackIndex: selection.melodyTrack ? selection.melodyTrack.trackIndex : null,
+        vocalNoteCount: selection.vocalNoteCount,
+        fallbackNoteCount: selection.fallbackNoteCount,
+        vocalSegmentCount: selection.vocalSegmentCount,
+        keyProgression: uniqueKeys,
+      };
+    } else {
+      const globalShift = autoTransposeToC ? findBestTransposeShiftToC(rawNotes) : 0;
+      getShiftForMs = () => globalShift;
+      chosen = melodyOnly ? extractSkylineMelody(timed, 80, 110) : timed;
+      keyLabel = KEY_NAMES[mod12(globalShift)] || "C";
+      midiStats = {
+        algorithm: "classic",
+        algorithmName: "经典全局",
+        mode: melodyOnly ? "global-skyline" : "all-notes",
+        melodyTrackName: null,
+        melodyTrackIndex: null,
+        vocalNoteCount: 0,
+        fallbackNoteCount: chosen.length,
+        vocalSegmentCount: 0,
+        keyProgression: [keyLabel],
+      };
+    }
+
     const mapped = [];
+    let blackKeySnapped = 0;
     for (const n of chosen) {
-      const pc = mod12(n.noteNumber + transposeShift);
+      const shift = getShiftForMs(n.startMs);
+      const pc = mod12(n.noteNumber + shift);
       let laneKey = WHITE_KEY_MAP[pc];
       if (!laneKey && snapBlackKeys && Object.prototype.hasOwnProperty.call(BLACK_KEY_SNAP, pc)) {
         laneKey = WHITE_KEY_MAP[BLACK_KEY_SNAP[pc]];
+        blackKeySnapped++;
       }
       if (!laneKey) continue;
       const lane = LANE_INFO[laneKey];
@@ -418,9 +763,12 @@
       throw new Error("MIDI 音符映射到 7 键后为空");
     }
 
+    midiStats.blackKeySnapped = blackKeySnapped;
+    midiStats.blackKeySnapRatio = Math.round((blackKeySnapped / mapped.length) * 1000) / 10; // percentage
+
     const initialBpm = Math.round((60_000_000 / (segments[0]?.usPerBeat || 500000)) * 10) / 10;
     const cleanFileName = fileName ? fileName.replace(/\.[^.]+$/, "") : "";
-    const title = cleanFileName || trackTitle || "未命名 MIDI";
+    const title = cleanFileName || firstTrackTitle || "未命名 MIDI";
 
     return buildTimeline(
       {
@@ -429,15 +777,22 @@
         bpm: initialBpm,
         timeSignature,
         instrument: "recorder",
-        key: KEY_NAMES[mod12(transposeShift)] || "C",
+        key: keyLabel,
         sourceFormat: "midi",
+        midiStats,
       },
       mapped,
       { alignToZero: true }
     );
   }
 
-  const api = { parseJsonScore, parseMidiBytes, LANE_INFO };
+  const api = {
+    parseJsonScore,
+    parseMidiBytes,
+    MIDI_ALGORITHMS,
+    normalizeMidiAlgorithm,
+    LANE_INFO,
+  };
   globalThis.ScoreParser = api;
   if (typeof module !== "undefined" && module.exports) {
     module.exports = api;
