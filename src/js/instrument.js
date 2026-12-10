@@ -34,12 +34,16 @@
     voices = new Set();
     latest = null;
 
+    async loadSample(path, pitch) {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error("HTTP " + response.status + " (" + pitch + ")");
+      return await this.context.decodeAudioData(await response.arrayBuffer());
+    }
+
     async loadSustain(pitch) {
       if (location.protocol === "file:") return null;
       try {
-        const response = await fetch("assets/sustain/" + pitch + ".wav");
-        if (!response.ok) throw new Error("HTTP " + response.status);
-        return await this.context.decodeAudioData(await response.arrayBuffer());
+        return await this.loadSample("assets/sustain/" + pitch + ".wav", pitch);
       } catch (error) {
         console.warn("Flute sustain sample could not be loaded:", pitch, error);
         return null;
@@ -63,10 +67,8 @@
         this.output = master;
 
         this.ready = Promise.all(notes.map(async note => {
-          const encoded = window.petitPlanetNotes[note.pitch];
-          const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
           [note.buffer, note.sustainBuffer] = await Promise.all([
-            this.context.decodeAudioData(bytes.buffer),
+            this.loadSample("assets/" + note.pitch + ".wav", note.pitch),
             this.loadSustain(note.pitch),
           ]);
         }));

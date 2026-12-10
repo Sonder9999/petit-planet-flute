@@ -22,6 +22,7 @@ config.json
 data/songs/*.json
 data/songs/*.mid
 data/songs/*.midi
+!data/songs/index.json
 !data/songs/one_last_kiss.json
 !data/songs/see_you_again.json
 !data/songs/dao_xiang.json

@@ -79,6 +79,7 @@ async function listBuiltInSongs(algorithm?: string) {
   const resolvedAlgo = parser.normalizeMidiAlgorithm(algorithm, "adaptive");
   const songs = [];
   for (const name of entries.sort()) {
+    if (name.toLowerCase() === "index.json") continue;
     const ext = extname(name).toLowerCase();
     if (![".json", ".mid", ".midi"].includes(ext)) continue;
     const id = name.slice(0, -ext.length);
@@ -122,6 +123,7 @@ async function loadSongById(rawId: string, algorithm?: string) {
   if (!id || id.includes("/") || id.includes("\\") || id.includes("..")) return null;
   const entries = await readdir(SONGS_DIR).catch(() => []);
   const matched = entries.find(name => {
+    if (name.toLowerCase() === "index.json") return false;
     const ext = extname(name).toLowerCase();
     return [".json", ".mid", ".midi"].includes(ext) && name.slice(0, -ext.length) === id;
   });

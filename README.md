@@ -1,6 +1,8 @@
 # 星布谷地 · 竖笛 (Petit Planet Flute)
 
-基于 Web Audio API 的《星布谷地》七音竖笛网页演奏器，集成 **ElysiaJS (Bun)** 后端、**JSON / MIDI 自动演奏引擎**（与 `better-petit-planet` 主项目乐谱格式完全兼容）、毛玻璃悬浮 HUD 以及可扩展的按键特效皮肤架构。
+在线体验：**[https://petit-flute.hodaru.com](https://petit-flute.hodaru.com)**
+
+基于 Web Audio API 的《星布谷地》七音竖笛网页演奏器，支持纯静态部署（Cloudflare Pages / GitHub Pages）与 **ElysiaJS (Bun)** 本地服务双模式运行，集成 **JSON / MIDI 自动演奏引擎**（与 `better-petit-planet` 主项目乐谱格式完全兼容）、毛玻璃悬浮 HUD 以及可扩展的按键特效皮肤架构。
 
 ## 功能特性
 
@@ -34,15 +36,17 @@
 ```text
 music_play/
 ├── index.html
+├── favicon.svg
+├── LICENSE
 ├── config.example.json   # 标准配置模板（复制为 config.json 自定义）
 ├── package.json
 ├── server/
-│   └── index.ts          # ElysiaJS 后端（静态托管 + 配置/曲库/解析/皮肤 API）
+│   └── index.ts          # ElysiaJS 后端（可选；静态托管 + 配置/曲库/解析/皮肤 API）
 ├── data/
-│   └── songs/            # 本地曲谱目录（支持 .json / .mid / .midi，不提交至 Git）
+│   └── songs/            # 曲谱目录（内置 3 首公开示例 JSON + index.json 静态清单）
 ├── assets/
-│   ├── C5.wav ... B5.wav
-│   ├── note-bank.js
+│   ├── C5.wav ... B5.wav # 竖笛短音采样
+│   ├── sustain/          # 竖笛长按延音循环采样
 │   └── skins/dream/     # 静思浮梦皮肤贴图与 64 帧 WebP 击打炸开图集
 └── src/
     ├── styles/
@@ -79,3 +83,7 @@ bun run start   # 生产启动，默认监听 http://localhost:3000（支持 POR
 | `POST /api/parse` | 解析上传的 `.json` / `.mid` / `.midi` 文件 |
 | `GET /api/midi/algorithms` | 获取可用的 MIDI 转谱算法列表（`adaptive` / `classic`） |
 | `GET /api/skins` | 获取已注册的特效皮肤清单（`default` / `dream`） |
+
+## 开源协议与免责声明
+
+本项目代码基于 [MIT License](LICENSE) 开源，仅供个人学习与非商业粉丝二创交流使用。游戏相关音画素材及示例曲谱原曲版权归各自版权方所有。

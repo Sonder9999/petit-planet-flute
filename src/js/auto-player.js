@@ -34,6 +34,7 @@
   const AUTO_OWNER = Symbol("auto-player");
 
   let songsCatalog = [];
+  let staticCatalogMode = false;
   let timeline = null;
   let currentSongId = null;
   let currentLocalMidi = null; // { bytes: Uint8Array, fileName: string }
@@ -348,19 +349,57 @@
       const res = await fetch(`/api/songs?algorithm=${encodeURIComponent(midiAlgorithm)}`, { cache: "no-cache" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
-      songsCatalog = Array.isArray(data.songs) ? data.songs : [];
+      if (!Array.isArray(data?.songs)) throw new Error("Invalid API response");
+      staticCatalogMode = false;
+      songsCatalog = data.songs;
+      renderSongMenu();
+      return;
+    } catch {}
+
+    try {
+      const res = await fetch("./data/songs/index.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      staticCatalogMode = true;
+      songsCatalog = Array.isArray(data?.songs) ? data.songs : [];
       renderSongMenu();
     } catch {
       renderSongMenu();
     }
   }
 
+  async function fetchStaticSong(id) {
+    const entry = songsCatalog.find(song => song.id === id);
+    const fileName = entry?.fileName || `${id}.json`;
+    const res = await fetch(`./data/songs/${encodeURIComponent(fileName)}`, { cache: "no-cache" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const lower = fileName.toLowerCase();
+    if (lower.endsWith(".json")) {
+      return window.ScoreParser.parseJsonScore(await res.text(), fileName);
+    }
+    if (lower.endsWith(".mid") || lower.endsWith(".midi")) {
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      return window.ScoreParser.parseMidiBytes(bytes, fileName, { algorithm: midiAlgorithm });
+    }
+    throw new Error("不支持的曲谱格式");
+  }
+
   async function loadBuiltInSong(id, { preservePositionMs = null, resumePlayback = false } = {}) {
     try {
-      const url = `/api/songs/${encodeURIComponent(id)}?algorithm=${encodeURIComponent(midiAlgorithm)}`;
-      const res = await fetch(url, { cache: "no-cache" });
-      if (!res.ok) throw new Error("加载曲谱失败");
-      const parsed = await res.json();
+      let parsed = null;
+      if (!staticCatalogMode) {
+        try {
+          const url = `/api/songs/${encodeURIComponent(id)}?algorithm=${encodeURIComponent(midiAlgorithm)}`;
+          const res = await fetch(url, { cache: "no-cache" });
+          if (res.ok) {
+            parsed = await res.json();
+          }
+        } catch {}
+      }
+      if (!parsed) {
+        parsed = await fetchStaticSong(id);
+        staticCatalogMode = true;
+      }
       currentLocalMidi = null;
       setTimeline(parsed, id);
       if (typeof preservePositionMs === "number" && preservePositionMs > 0) {
@@ -372,7 +411,7 @@
       toast(`已载入：${formatMidiSummary(parsed)}`);
     } catch (error) {
       console.error(error);
-      toast("曲谱加载失败，请确认 ElysiaJS 服务已启动");
+      toast("曲谱加载失败，请稍后重试或手动导入本地曲谱");
     }
   }
 

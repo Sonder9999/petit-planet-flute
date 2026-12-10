@@ -1,0 +1,40 @@
+{
+  "songs": [
+    {
+      "id": "one_last_kiss",
+      "fileName": "one_last_kiss.json",
+      "format": "json",
+      "title": "One Last Kiss",
+      "artist": "宇多田光",
+      "bpm": 110,
+      "key": "C",
+      "instrument": "recorder",
+      "noteCount": 733,
+      "totalDurationMs": 256032
+    },
+    {
+      "id": "see_you_again",
+      "fileName": "see_you_again.json",
+      "format": "json",
+      "title": "See You Again",
+      "artist": "Wiz Khalifa, Charlie Puth",
+      "bpm": 80,
+      "key": "C",
+      "instrument": "recorder",
+      "noteCount": 536,
+      "totalDurationMs": 223475
+    },
+    {
+      "id": "dao_xiang",
+      "fileName": "dao_xiang.json",
+      "format": "json",
+      "title": "稻香",
+      "artist": "周杰伦",
+      "bpm": 82,
+      "key": "C",
+      "instrument": "recorder",
+      "noteCount": 549,
+      "totalDurationMs": 208155
+    }
+  ]
+}
